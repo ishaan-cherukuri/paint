@@ -212,5 +212,59 @@ Key APIs:
 - **Whether a precomputed map bundle legally is a "Derivative Database":** NOT CONFIRMED (legal judgement). The conservative reading of ODbL 4.4/4.6 above treats it as one.
 - **NiMARE docs explicitly describing "term A not B vs term B not A":** NOT CONFIRMED. Searching NiMARE readthedocs for "MKDAChi2" returned 10 pages; none describes that exact pattern. Section 6 derives it from NiMARE's decoder source and the `fit(dataset1, dataset2)` API.
 - **neuroquery 1.1.0 Python 3.12 testing:** only `requires_python>=3.10` is confirmed. The package declares no minor-version classifiers, and I did not run neuroquery on 3.12. (nilearn and nibabel did run on 3.12.)
-- **NeuroStore releases** (the newer source that NiMARE and neurosynth-data now recommend): license not checked. If you switch from the v7 files, check it separately.
+- **NeuroStore releases** (the newer source that NiMARE and neurosynth-data now recommend): data license NOT CONFIRMED. Checked 2026-12-12; see the addendum, section A3. No data license is stated anywhere I could find, so re-check before switching from the v7 files.
 - **"Dec 2026" versions** are as of 2026-12-12 from PyPI's JSON API. Later releases are possible.
+
+---
+
+## Licensing addendum (docs & licensing review, 2026-12-12)
+
+Added for `DATA_LICENSE` and `docs/REVIEW.md`. Each item was fetched or run on 2026-12-12.
+
+### A1. Harvard-Oxford: the nilearn description vs the FSL license (resolved: CC BY-SA 4.0)
+
+- nilearn **0.13.1** (the version pinned in `pipeline/pyproject.toml`; section 7 above cited 0.14.1) has the same line in `nilearn/datasets/description/harvard_oxford.rst`: "License: See https://fsl.fmrib.ox.ac.uk/fsl/docs/#/license?id=fsl-license". nilearn states no license of its own. <https://raw.githubusercontent.com/nilearn/nilearn/0.13.1/nilearn/datasets/description/harvard_oxford.rst>
+- That FSL page opens with the main FSL licence ("Most of FSL is covered by a _free for non-commercial purposes_ license"; "You are not permitted under this Licence to use this Software commercially"). This is where the "non-commercial" impression comes from.
+- The same page, under "The Standard Space Atlases", says: "The Cerebellum and Harvard-Oxford atlases, whilst not being the property of Oxford, are released under the CC BY-SA 4.0 licence (please see https://creativecommons.org/licenses/by-sa/4.0/ regarding details). For any licencing issues, please contact the relevant primary co-ordinator: ... Harvard-Oxford: steve@fmrib.ox.ac.uk". It goes on: "The JHU, Juelich, Striatum and Thalamus atlases ... are released under the terms of the main FSL licence above ... These atlases should therefore not be used for commercial purposes". <https://fsl.fmrib.ox.ac.uk/fsl/docs/license.md>
+- `ptb-download` gets the atlas files from FSL's GitLab repository `fsl/data_atlases` (`pipeline/paint_pipeline/download.py`, `FSL_ATLAS_RAW`). The GitLab API's file listing for that repo contains no LICENSE or README, and the project metadata has `readme_url: null`. So the FSL license page is the only license statement. <https://git.fmrib.ox.ac.uk/api/v4/projects/fsl%2Fdata_atlases/repository/tree?per_page=100>
+- The downloaded `HarvardOxford-Cortical.xml` and `HarvardOxford-Subcortical.xml` contain no license or copyright text (checked with grep).
+- **Conclusion:** Harvard-Oxford is CC BY-SA 4.0. The non-commercial clause covers the FSL software and the JHU, Juelich, Striatum and Thalamus atlases, not Harvard-Oxford. No change to the verdict in section 7. The nilearn "discrepancy" is only an indirect link to a page that covers several licences.
+
+### A2. ODbL clauses used in DATA_LICENSE (quoted from neurosynth-data `LICENSE.txt`)
+
+- **2.4**: "The individual items of the Contents contained in this Database may be covered by other rights, including copyright ... and this License does not cover any rights (other than Database Rights or in contract) in individual Contents contained in the Database." This is why the Harvard-Oxford label grids can stay CC BY-SA 4.0 inside an ODbL bundle.
+- **4.2**: "a. Do so only under the terms of this License ...; b. Include a copy of this License ... or its Uniform Resource Identifier (URI) with the Database or Derivative Database, including both in the Database or Derivative Database and in any relevant documentation; and c. Keep intact any copyright or Database Right notices ... d. If it is not possible to put the required notices in a particular file due to its structure, then You must include the notices in a location (such as a relevant directory) where users would be likely to look for it."
+- **4.4d**: "You must not add Contents to Derivative Databases under Section 4.4 a that are incompatible with the rights granted under this License." Whether CC BY-SA 4.0 label contents are "incompatible" is **NOT CONFIRMED** (legal judgement). Both licences allow modification and commercial use with attribution and share-alike.
+- **4.6**: the machine-readable copy "must be available ... free of charge if distributed over the internet".
+<https://raw.githubusercontent.com/neurosynth/neurosynth-data/master/LICENSE.txt>
+
+### A3. NeuroStore (the replacement that neurosynth-data recommends)
+
+- The neurosynth-data README (re-fetched) still opens with: "neurosynth-data (DEPRECATED) **USE THIS INSTEAD: https://neurostore.org/api/neurostore-studyset-releases/** THE NEUROSTORE RELEASE IS LARGER AND MORE DETAILED; THE FILES IN THIS REPOSITORY SHOULD ONLY BE USED FOR REPRODUCING OLD ANALYSES. DO NOT CREATE NEW ANALYSES WITH THIS DATA." The same README still says "All data are released under the Open Database License (ODbL)". The deprecation is advice; the licence is unchanged. <https://github.com/neurosynth/neurosynth-data/blob/master/README.md>
+- `GET https://neurostore.org/api/neurostore-studyset-releases/` returns 9 releases (nightly and monthly, for example `2026-12` with 69,693 studies). Each entry has `version`, `release_type`, `built_at`, `study_count`, `note_count`, `archive_name`, `archive_checksum` and `download_path`. There is **no license field**.
+- The NeuroStore code repository `neurostuff/neurostore` is BSD-2-Clause ("Copyright (c) 2025, The NeuroStore Ecosystem"; GitHub API `license.spdx_id: BSD-2-Clause`). That is a **software** licence for the application, not a data licence. <https://github.com/neurostuff/neurostore> · <https://raw.githubusercontent.com/neurostuff/neurostore/master/LICENSE>
+- The repo's ADR 0017 says each paper's licence is stored per study and "Whether an abstract or text whose licence does not allow redistribution should be hidden is not decided." <https://github.com/neurostuff/neurostore/blob/master/docs/adr/0017-paper-links-and-licences.md>
+- I found no data-licence statement in the release code (`store/backend/neurostore/services/neurostore_studyset_releases.py`) or in `RELEASE_DEPLOYMENT.md`.
+- **Conclusion:** the NeuroStore release data licence is **NOT CONFIRMED**. It is not stated as ODbL, and the releases contain material whose per-paper licences vary. Do not switch the game to NeuroStore data without a written licence from the maintainers.
+
+### A4. NeuroQuery OSF licence text
+
+- OSF licence `563c1cf88c5e4a3877f9e967` is the BSD 3-Clause template "Copyright (c) {{year}}, {{copyrightHolders}} All rights reserved ...". Node `5qjpb` has `node_license: {copyright_holders: ["Jérôme Dockès"], year: "2020"}`, which fills in to "Copyright (c) 2020, Jérôme Dockès". The node title currently reads "NeuroQuery" (section 1b called it "NeuroQuery meta-analysis of neuroimaging studies"). <https://api.osf.io/v2/licenses/563c1cf88c5e4a3877f9e967/> · <https://api.osf.io/v2/nodes/5qjpb/>
+
+### A5. nilearn LICENSE at 0.13.1 (glass-brain schematics)
+
+- The text is three-clause BSD, "Copyright (c) The nilearn developers." Clause 3 reads "Neither the name of the University nor the names of its contributors ..." (a leftover from the BSD template; reproduced verbatim in DATA_LICENSE). <https://raw.githubusercontent.com/nilearn/nilearn/0.13.1/LICENSE>
+
+### A6. Font licences (from the installed npm packages' LICENSE files)
+
+- `@fontsource/instrument-serif` 5.3.1: "Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)", OFL-1.1.
+- `@fontsource-variable/hanken-grotesk` 5.3.1: "Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)", OFL-1.1.
+- `@fontsource/ibm-plex-mono` 5.3.2: "Copyright 2017 IBM Corp. All rights reserved.", OFL-1.1.
+- None of the three LICENSE files declares a Reserved Font Name; the word appears only in the OFL definitions. The OFL FAQ link in each file is <http://scripts.sil.org/OFL>.
+
+### A7. Data checks behind docs/REVIEW.md (run on the local `data/` copies)
+
+- In `data-neurosynth_version-7_vocab-terms_source-abstract_type-tfidf_features.npz` (14,371 × 3,228), the smallest non-zero tf-idf is 0.01143. So the pipeline's `TFIDF_THRESHOLD = 0.001` selects every study whose abstract contains the term at all. Non-zero counts equal the puzzle `n_studies` for arithmetic 96, fear 363, pain 516, happy 225, memory 2,744, self 1,206, foot 83, visual 3,110 and attention 1,831. (The Neurosynth FAQ describes tagging terms "that occur at a high frequency in that article", but with this threshold the rule is in effect "the word occurs".)
+- "self": every study with "self referential" (166), "self report" (77) or "self reported" (184) also has non-zero "self". 245 of the 1,206 "self" studies have "self report"/"self reported" but not "self referential".
+- "happy": all 75 "happy faces" studies are among the 225 "happy" studies.
+- NeuroQuery `similar_words` (`weight_in_brain_map`), local model: drawing = visual 17.0, face 16.4, cerebellum 11.9, parietal 11.0, sma 4.9, motor 2.9; trust = amygdala 6.1, face 2.1, caudate 1.7. The top similar documents for each term are studies of that term, for example "The Neural Basis of Mark Making: A Functional MRI Study of Drawing" and "What motivates repayment? Neural correlates of reciprocity in the Trust Game".

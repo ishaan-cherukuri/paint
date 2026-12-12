@@ -1,0 +1,238 @@
+# In-app copy: How to Play and About
+
+This is the final text for two pages, `#/how` and `#/about`. Put it into `web/src` as written.
+Text in *[brackets]* is a note for the developer, not copy. Facts were checked against
+`pipeline/SCHEMA.md`, `pipeline/reports/calibration.md`, `docs/SOURCES.md` and the current
+`web/src` code (2026-12-12). If the code changes (keys, storage, shortcuts), update this file too.
+
+---
+
+## Page 1: How to Play
+
+### How to Play
+
+**One brain a day.** Every day there is one new word from brain science, such as *fear* or
+*reading*. Everyone gets the same word. A new puzzle unlocks at midnight New York time (Eastern
+Time), and you get one try per day.
+
+**Your job:** paint where brain-imaging studies report activity for that word.
+
+#### The three views
+
+You paint on three see-through ("glass") pictures of the same brain. Each picture squashes the
+whole brain flat, the way an X-ray does, so a spot deep inside shows up in all three.
+
+- **Side view (sagittal).** The brain seen from the side, with the nose pointing right. The left
+  and right halves are stacked on top of each other.
+- **Back view (coronal).** The brain seen from behind, so the brain's left side is on your left.
+  Front and back are stacked.
+- **Top view (axial).** The brain seen from above, with the nose at the top. The brain's left
+  side is on your left.
+
+*[Developer: the left-on-left layout matches SCHEMA.md. The current copy in app.tsx says "the
+front"; change it to "from behind".]*
+
+You can paint one, two or all three views. A view you leave empty scores 0, so it pays to paint
+all three. Paint outside the brain outline doesn't count.
+
+#### The answer
+
+Scientists combined thousands of published brain-imaging studies into one map for each word.
+To make the answer, we look straight through the brain in each view and keep the **strongest 5%**
+of the brain's area: about one-twentieth of each picture. Tiny specks smaller than 5 squares are
+dropped.
+
+#### Scoring
+
+For each view, we measure how much your painting overlaps the answer:
+
+> overlap score = 2 × (squares in both your painting and the answer) ÷ (your squares + answer squares)
+
+That gives 1 for a perfect match and 0 for no overlap. Your score is the average of the three
+views × 100, rounded.
+
+**Example.** In one view the answer has 20 squares. You paint 30 squares, and 15 of them are in
+the answer. That view scores 2 × 15 ÷ (30 + 20) = 0.6. If your other two views score 0.8 and 0.4,
+your total is (0.6 + 0.8 + 0.4) ÷ 3 × 100 = **60**.
+
+**What's a good score?** Measured on our first 40 puzzles:
+
+| If you... | You'd score about |
+|---|---|
+| paint random blobs | 5 |
+| paint the whole brain | 10 (always exactly 10) |
+| nail the shape but spill one square past every edge | 75 |
+| match the answer perfectly | 100 |
+
+Painting more isn't safer. Extra squares count against you.
+
+#### Controls
+
+- **Mouse, pen or finger:** drag on a view to paint.
+- **Brush / Eraser** buttons switch tools. The size control sets the brush size.
+- **Undo, Redo, Clear.** Clear wipes all three views, and Undo brings it back.
+- Your painting is saved on this device as you go, so you can close the tab and come back the same
+  day.
+
+**Keyboard**
+
+| Key | Does |
+|---|---|
+| Tab | Move between the three views |
+| Arrow keys | Move the cursor 1 square |
+| Shift + arrow keys | Move the cursor 4 squares |
+| Space or Enter (hold) | Paint; keep holding and use the arrows to paint a line |
+| E | Switch between eraser and brush |
+| B | Brush |
+| [ and ] | Smaller and bigger brush (sizes 1 to 8) |
+| Ctrl/⌘ + Z | Undo |
+| Shift + Ctrl/⌘ + Z (or Ctrl/⌘ + Y) | Redo |
+| Esc | Leave the view |
+
+When you're happy, press **Submit**. After that, you'll see the real map and how your painting
+compared. Come back tomorrow to keep your streak going.
+
+---
+
+## Page 2: About, Data and Privacy
+
+### About
+
+Paint the Brain is a free daily game about where things happen in the brain, or more exactly,
+where brain-imaging studies *report* activity. It was made by a high-school student as a learning
+project. It is not affiliated with or endorsed by Neurosynth, NeuroQuery, FSL or nilearn.
+
+### Where the maps come from
+
+Each puzzle's map comes from one of two open research projects. The puzzle tells you which one.
+
+**Neurosynth** gathers brain coordinates from more than 14,000 published brain-imaging studies.
+For today's word, it splits the studies into two groups: those whose abstract (the short
+summary) uses the word, and all the others. It then tests, at every point in the brain, whether
+activity was reported more often in the first group. The map shows how strong that difference is
+(a "z-score"). Neurosynth calls this an *association test* map.
+
+**NeuroQuery** is a computer model trained on 13,459 neuroscience papers. Given a word, it
+*predicts* where studies that mention that word tend to report activity. Its map is a prediction
+built partly from related words. Its authors stress that it is not a statistical test.
+
+### Please read this before you draw conclusions
+
+- **A map is not a job description.** If an area lights up for "fear", that doesn't mean the area
+  *is* the fear center, or that it only does fear. Most brain areas take part in many different
+  tasks. Working backward from "this area was active" to "so the person felt fear" is called
+  *reverse inference*, and it is risky. These maps make some of those guesses a bit safer than a
+  single study does, but they can't prove what an area does.
+- **Words are rough labels.** The maps are built from the words in papers, not from what each
+  study actually measured. A paper can say "pain" about hurt feelings, or "self" in "self-report
+  questionnaire".
+- **Published studies aren't the whole truth.** The maps reflect what researchers chose to study
+  and report.
+- **This is a game, not medical advice.** Nothing here can tell you anything about your own brain
+  or health. If you're worried about your health, talk to a doctor or a trusted adult.
+
+### Credits and licenses
+
+*[Developer: show the Neurosynth notice below on this page **and** next to every revealed map,
+with both names as links. This is ODbL clause 4.3.]*
+
+**Neurosynth.** Contains information from [Neurosynth](https://github.com/neurosynth/neurosynth-data),
+which is made available here under the
+[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1.0/).
+Yarkoni T, Poldrack RA, Nichols TE, Van Essen DC, Wager TD (2011). Large-scale automated synthesis
+of human functional neuroimaging data. *Nature Methods* 8(8):665–670. doi:10.1038/nmeth.1635
+
+**NeuroQuery.** Some puzzles use the NeuroQuery model, Copyright (c) 2020, Jérôme Dockès, released
+under the BSD 3-Clause License (full notice below). Dockès J, Poldrack RA, Primet R, Gözükan H,
+Yarkoni T, Suchanek F, Thirion B, Varoquaux G (2020). NeuroQuery, comprehensive meta-analysis of
+human brain mapping. *eLife* 9:e53385. doi:10.7554/eLife.53385
+
+**Brain region names.** From the Harvard-Oxford cortical and subcortical structural atlases
+(Harvard Center for Morphometric Analysis; distributed with FSL, University of Oxford), licensed
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We split the cortical
+labels into left and right and flattened them to match each view. The atlas doesn't cover the
+cerebellum or some boundary areas, so those show as unlabeled.
+
+**Brain outlines.** The glass-brain drawings are adapted from
+[nilearn](https://nilearn.github.io), Copyright (c) The nilearn developers, BSD 3-Clause License
+(full notice below).
+
+**Built with** NiMARE (Salo et al. 2023, *Aperture Neuro* 3:1–32, doi:10.52294/001c.87681),
+nilearn, NumPy, SciPy and nibabel, and with Preact and Vite for the site.
+
+**Fonts.** Instrument Serif (© 2022 The Instrument Serif Project Authors), Hanken Grotesk (© 2021
+The Hanken Grotesk Project Authors) and IBM Plex Mono (© 2017 IBM Corp.), all under the SIL Open
+Font License 1.1.
+
+**The puzzle data is open.** Our puzzle files are a database made from Neurosynth, so they are
+shared under the same license, the ODbL 1.0. Download them here:
+[puzzles/index.json](puzzles/index.json) lists every puzzle, and each day's file is at
+`puzzles/YYYY-MM-DD.json`. *[Developer: link with `import.meta.env.BASE_URL + 'puzzles/index.json'`.
+This link is how we meet ODbL clause 4.6.]* The game's code is MIT-licensed.
+
+*[Developer: below the credits, put a collapsible "Full license notices" section with the two
+BSD-3 notices (NeuroQuery and nilearn), copied verbatim from `DATA_LICENSE` sections 2 and 4.]*
+
+### Privacy
+
+**Short version:** no accounts, no cookies, no ads, no analytics, no tracking. Your results never
+leave your device unless you share them yourself.
+
+**What the site downloads.** Only its own files, from the same website: the page, its code,
+styles and fonts, the puzzle list (`puzzles/index.json`) and today's puzzle
+(`puzzles/YYYY-MM-DD.json`). It doesn't contact any other server. The fonts are stored with the
+site, not loaded from a font service.
+
+**What is saved on your device.** The game uses your browser's local storage (not cookies). Every
+key starts with `ptb:v1:`:
+
+| Key | What it holds | When it's removed |
+|---|---|---|
+| `ptb:v1:progress:YYYY-MM-DD` | Your unfinished painting for that day, as three compact grids (one per view) | When you submit |
+| `ptb:v1:history` | For each day you played: puzzle number, the word, your total score, your score for each view, the painting you submitted, and the time you submitted | Only when you clear it |
+
+Your streak and stats are worked out from `ptb:v1:history`; they aren't stored separately. If
+your browser blocks storage (some private modes), the game still works, but forgets everything
+when you close the tab.
+
+**Sharing.** The Share button only builds a short text: puzzle number, word, score, streak and
+colored squares for each view's score. It never includes where you painted. Depending on your
+device, the text is copied to your clipboard or put in your device's share menu, and it goes
+nowhere unless you paste or send it.
+
+**Deleting your data.** In your browser's settings, clear the site data (sometimes called
+"cookies and site data") for this site. That removes every `ptb:v1:` key, including your
+history and streak. *[Developer: we recommend adding a "Delete my data on this device" button
+here that calls `save.resetAll()`. Today that exists only in the dev panel.]*
+
+### Who made this
+
+Paint the Brain was made by Ishaan Cherukuri, a high-school student, for fun and for learning.
+It's not a scientific or medical tool. If you spot a mistake in a definition or explanation,
+please say so. Getting the science right matters more than the game.
+
+---
+
+## Network and storage audit (for developers, not copy)
+
+Checked on 2026-12-12 by grepping all of `web/src` (non-test files), `web/index.html` and
+`web/vite.config.ts`, and the production bundle from `pnpm build`:
+
+- **Network:** the only `fetch` calls are `fetch(BASE + 'puzzles/index.json')` and
+  `fetch(BASE + 'puzzles/<date>.json')` in `web/src/app.tsx`. The two dynamic `import()` calls
+  (`./dev/DevPanel.tsx`, used only when `import.meta.env.DEV`, and `../generated/glass.ts`) load
+  the site's own chunks. There are no `XMLHttpRequest`, `sendBeacon`, `WebSocket` or
+  `EventSource` calls, no `<script>` or `<link>` to another origin in `index.html`, no cookies,
+  and no `sessionStorage` or `indexedDB`. Fonts are bundled from `@fontsource` packages.
+  The only `http(s)://` strings in `dist/assets/*.js` are the XML namespace identifiers for SVG,
+  XHTML and MathML, which are not requests. The SVG `xmlns` in `styles.css` is part of an inline
+  `data:` URI.
+- **Storage:** `web/src/lib/storage.ts` is the only module that touches `localStorage`, with
+  prefix `ptb:v1:`. `web/src/lib/save.ts` writes exactly two kinds of key, `progress:<date>` and
+  `history` (fields: `number`, `term`, `score`, `views`, `painting`, `submittedAt`).
+- **Clipboard and share sheet:** `web/src/reveal/Reveal.tsx` calls `navigator.clipboard.writeText`
+  or `navigator.share({ text })` with the text from `buildShareText` (`web/src/lib/share.ts`),
+  only after the user clicks.
+- **Dev only:** the `?date=YYYY-MM-DD` override (`getActiveDate`, honoured only when
+  `import.meta.env.DEV`) and the dev panel ("Reset This Date", "Reset All Local Data") are not in
+  production builds.
