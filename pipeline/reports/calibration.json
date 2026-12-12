@@ -11,7 +11,7 @@
  "min_answer_component": 5,
  "project_then_threshold_no_speck_removal": {
   "n": 40,
-  "n_pass": 29,
+  "n_pass": 33,
   "stats": {
    "perfect": {
     "min": 100.0,
@@ -19,8 +19,8 @@
     "max": 100.0
    },
    "dilated": {
-    "min": 62.0,
-    "median": 74.0,
+    "min": 67.0,
+    "median": 75.0,
     "max": 82.0
    },
    "whole_brain": {
@@ -29,41 +29,29 @@
     "max": 10.0
    },
    "random_blobs": {
-    "min": 3.35,
-    "median": 5.5,
+    "min": 2.6,
+    "median": 5.45,
     "max": 7.75
    }
   },
   "failures": {
+   "addiction": [
+    "dilated 67 <= 70"
+   ],
    "attention": [
     "dilated 70 <= 70"
    ],
-   "empathy": [
-    "dilated 62 <= 70"
+   "autobiographical-memory": [
+    "dilated 67 <= 70"
    ],
    "guilt": [
     "dilated 70 <= 70"
-   ],
-   "hypnosis": [
-    "dilated 66 <= 70"
    ],
    "learning": [
     "dilated 69 <= 70"
    ],
    "pain": [
     "dilated 70 <= 70"
-   ],
-   "smell": [
-    "dilated 68 <= 70"
-   ],
-   "social": [
-    "dilated 66 <= 70"
-   ],
-   "taste": [
-    "dilated 64 <= 70"
-   ],
-   "walking": [
-    "dilated 68 <= 70"
    ],
    "working-memory": [
     "dilated 70 <= 70"
@@ -88,16 +76,20 @@
      },
      "whole_brain": {
       "min": 30.0,
-      "median": 43.0,
+      "median": 42.0,
       "max": 55.0
      },
      "random_blobs": {
       "min": 17.55,
-      "median": 29.975,
-      "max": 39.4
+      "median": 29.175,
+      "max": 42.95
      }
     },
     "failures": {
+     "addiction": [
+      "whole-brain 55 >= 25",
+      "random-blobs 42.95 >= 15"
+     ],
      "arithmetic": [
       "whole-brain 49 >= 25",
       "random-blobs 34.85 >= 15"
@@ -105,6 +97,14 @@
      "attention": [
       "whole-brain 42 >= 25",
       "random-blobs 27.15 >= 15"
+     ],
+     "autobiographical-memory": [
+      "whole-brain 50 >= 25",
+      "random-blobs 35.45 >= 15"
+     ],
+     "cooperation": [
+      "whole-brain 40 >= 25",
+      "random-blobs 23.9 >= 15"
      ],
      "creativity": [
       "whole-brain 37 >= 25",
@@ -122,13 +122,13 @@
       "whole-brain 47 >= 25",
       "random-blobs 34.6 >= 15"
      ],
+     "drawing": [
+      "whole-brain 39 >= 25",
+      "random-blobs 23.9 >= 15"
+     ],
      "emotion": [
       "whole-brain 42 >= 25",
       "random-blobs 32.05 >= 15"
-     ],
-     "empathy": [
-      "whole-brain 55 >= 25",
-      "random-blobs 39.4 >= 15"
      ],
      "eye-movements": [
       "whole-brain 44 >= 25",
@@ -158,6 +158,10 @@
       "whole-brain 42 >= 25",
       "random-blobs 28.75 >= 15"
      ],
+     "happy": [
+      "whole-brain 54 >= 25",
+      "random-blobs 40.05 >= 15"
+     ],
      "humor": [
       "whole-brain 49 >= 25",
       "random-blobs 33.05 >= 15"
@@ -165,10 +169,6 @@
      "hunger": [
       "whole-brain 30 >= 25",
       "random-blobs 21.25 >= 15"
-     ],
-     "hypnosis": [
-      "whole-brain 46 >= 25",
-      "random-blobs 32.05 >= 15"
      ],
      "language": [
       "whole-brain 35 >= 25",
@@ -226,33 +226,21 @@
       "whole-brain 45 >= 25",
       "random-blobs 30.1 >= 15"
      ],
-     "smell": [
-      "whole-brain 48 >= 25",
-      "random-blobs 32.05 >= 15"
-     ],
-     "social": [
-      "whole-brain 44 >= 25",
-      "random-blobs 27.15 >= 15"
-     ],
      "swallowing": [
       "whole-brain 38 >= 25",
       "random-blobs 26.25 >= 15"
-     ],
-     "taste": [
-      "whole-brain 46 >= 25",
-      "random-blobs 38.3 >= 15"
      ],
      "touch": [
       "whole-brain 41 >= 25",
       "random-blobs 28.6 >= 15"
      ],
+     "trust": [
+      "whole-brain 41 >= 25",
+      "random-blobs 23.7 >= 15"
+     ],
      "visual": [
       "whole-brain 34 >= 25",
       "random-blobs 21.65 >= 15"
-     ],
-     "walking": [
-      "whole-brain 48 >= 25",
-      "random-blobs 33.5 >= 15"
      ],
      "working-memory": [
       "whole-brain 40 >= 25",
@@ -261,6 +249,27 @@
     }
    },
    "puzzles": [
+    {
+     "id": "addiction",
+     "perfect": 100,
+     "dilated": 79,
+     "whole_brain": 55,
+     "random_blobs": 42.95,
+     "blob_radius": {
+      "sagittal": 23.453,
+      "coronal": 18.89,
+      "axial": 22.44
+     },
+     "answer_cells": {
+      "sagittal": 2079,
+      "coronal": 1448,
+      "axial": 1873
+     },
+     "failures": [
+      "whole-brain 55 >= 25",
+      "random-blobs 42.95 >= 15"
+     ]
+    },
     {
      "id": "arithmetic",
      "perfect": 100,
@@ -301,6 +310,48 @@
      "failures": [
       "whole-brain 42 >= 25",
       "random-blobs 27.15 >= 15"
+     ]
+    },
+    {
+     "id": "autobiographical-memory",
+     "perfect": 100,
+     "dilated": 79,
+     "whole_brain": 50,
+     "random_blobs": 35.45,
+     "blob_radius": {
+      "sagittal": 15.807,
+      "coronal": 21.996,
+      "axial": 16.812
+     },
+     "answer_cells": {
+      "sagittal": 1365,
+      "coronal": 1667,
+      "axial": 1665
+     },
+     "failures": [
+      "whole-brain 50 >= 25",
+      "random-blobs 35.45 >= 15"
+     ]
+    },
+    {
+     "id": "cooperation",
+     "perfect": 100,
+     "dilated": 81,
+     "whole_brain": 40,
+     "random_blobs": 23.9,
+     "blob_radius": {
+      "sagittal": 14.884,
+      "coronal": 15.908,
+      "axial": 20.73
+     },
+     "answer_cells": {
+      "sagittal": 974,
+      "coronal": 1118,
+      "axial": 1510
+     },
+     "failures": [
+      "whole-brain 40 >= 25",
+      "random-blobs 23.9 >= 15"
      ]
     },
     {
@@ -388,6 +439,27 @@
      ]
     },
     {
+     "id": "drawing",
+     "perfect": 100,
+     "dilated": 85,
+     "whole_brain": 39,
+     "random_blobs": 23.9,
+     "blob_radius": {
+      "sagittal": 16.116,
+      "coronal": 18.635,
+      "axial": 18.915
+     },
+     "answer_cells": {
+      "sagittal": 927,
+      "coronal": 1371,
+      "axial": 1180
+     },
+     "failures": [
+      "whole-brain 39 >= 25",
+      "random-blobs 23.9 >= 15"
+     ]
+    },
+    {
      "id": "emotion",
      "perfect": 100,
      "dilated": 86,
@@ -406,27 +478,6 @@
      "failures": [
       "whole-brain 42 >= 25",
       "random-blobs 32.05 >= 15"
-     ]
-    },
-    {
-     "id": "empathy",
-     "perfect": 100,
-     "dilated": 81,
-     "whole_brain": 55,
-     "random_blobs": 39.4,
-     "blob_radius": {
-      "sagittal": 17.939,
-      "coronal": 13.866,
-      "axial": 10.925
-     },
-     "answer_cells": {
-      "sagittal": 1720,
-      "coronal": 1712,
-      "axial": 1916
-     },
-     "failures": [
-      "whole-brain 55 >= 25",
-      "random-blobs 39.4 >= 15"
      ]
     },
     {
@@ -577,6 +628,27 @@
      ]
     },
     {
+     "id": "happy",
+     "perfect": 100,
+     "dilated": 78,
+     "whole_brain": 54,
+     "random_blobs": 40.05,
+     "blob_radius": {
+      "sagittal": 14.003,
+      "coronal": 20.217,
+      "axial": 25.42
+     },
+     "answer_cells": {
+      "sagittal": 1647,
+      "coronal": 1444,
+      "axial": 2231
+     },
+     "failures": [
+      "whole-brain 54 >= 25",
+      "random-blobs 40.05 >= 15"
+     ]
+    },
+    {
      "id": "humor",
      "perfect": 100,
      "dilated": 80,
@@ -616,27 +688,6 @@
      "failures": [
       "whole-brain 30 >= 25",
       "random-blobs 21.25 >= 15"
-     ]
-    },
-    {
-     "id": "hypnosis",
-     "perfect": 100,
-     "dilated": 81,
-     "whole_brain": 46,
-     "random_blobs": 32.05,
-     "blob_radius": {
-      "sagittal": 19.811,
-      "coronal": 17.508,
-      "axial": 18.923
-     },
-     "answer_cells": {
-      "sagittal": 1411,
-      "coronal": 1278,
-      "axial": 1514
-     },
-     "failures": [
-      "whole-brain 46 >= 25",
-      "random-blobs 32.05 >= 15"
      ]
     },
     {
@@ -934,48 +985,6 @@
      ]
     },
     {
-     "id": "smell",
-     "perfect": 100,
-     "dilated": 79,
-     "whole_brain": 48,
-     "random_blobs": 32.05,
-     "blob_radius": {
-      "sagittal": 15.181,
-      "coronal": 17.832,
-      "axial": 20.783
-     },
-     "answer_cells": {
-      "sagittal": 1342,
-      "coronal": 1299,
-      "axial": 1863
-     },
-     "failures": [
-      "whole-brain 48 >= 25",
-      "random-blobs 32.05 >= 15"
-     ]
-    },
-    {
-     "id": "social",
-     "perfect": 100,
-     "dilated": 84,
-     "whole_brain": 44,
-     "random_blobs": 27.15,
-     "blob_radius": {
-      "sagittal": 16.381,
-      "coronal": 20.475,
-      "axial": 8.176
-     },
-     "answer_cells": {
-      "sagittal": 1213,
-      "coronal": 1455,
-      "axial": 1337
-     },
-     "failures": [
-      "whole-brain 44 >= 25",
-      "random-blobs 27.15 >= 15"
-     ]
-    },
-    {
      "id": "swallowing",
      "perfect": 100,
      "dilated": 85,
@@ -994,27 +1003,6 @@
      "failures": [
       "whole-brain 38 >= 25",
       "random-blobs 26.25 >= 15"
-     ]
-    },
-    {
-     "id": "taste",
-     "perfect": 100,
-     "dilated": 83,
-     "whole_brain": 46,
-     "random_blobs": 38.3,
-     "blob_radius": {
-      "sagittal": 19.199,
-      "coronal": 19.207,
-      "axial": 22.04
-     },
-     "answer_cells": {
-      "sagittal": 1214,
-      "coronal": 1323,
-      "axial": 1686
-     },
-     "failures": [
-      "whole-brain 46 >= 25",
-      "random-blobs 38.3 >= 15"
      ]
     },
     {
@@ -1039,6 +1027,27 @@
      ]
     },
     {
+     "id": "trust",
+     "perfect": 100,
+     "dilated": 83,
+     "whole_brain": 41,
+     "random_blobs": 23.7,
+     "blob_radius": {
+      "sagittal": 14.799,
+      "coronal": 17.77,
+      "axial": 16.371
+     },
+     "answer_cells": {
+      "sagittal": 1108,
+      "coronal": 1064,
+      "axial": 1484
+     },
+     "failures": [
+      "whole-brain 41 >= 25",
+      "random-blobs 23.7 >= 15"
+     ]
+    },
+    {
      "id": "visual",
      "perfect": 100,
      "dilated": 89,
@@ -1057,27 +1066,6 @@
      "failures": [
       "whole-brain 34 >= 25",
       "random-blobs 21.65 >= 15"
-     ]
-    },
-    {
-     "id": "walking",
-     "perfect": 100,
-     "dilated": 80,
-     "whole_brain": 48,
-     "random_blobs": 33.5,
-     "blob_radius": {
-      "sagittal": 14.766,
-      "coronal": 18.974,
-      "axial": 11.549
-     },
-     "answer_cells": {
-      "sagittal": 1308,
-      "coronal": 1466,
-      "axial": 1738
-     },
-     "failures": [
-      "whole-brain 48 >= 25",
-      "random-blobs 33.5 >= 15"
      ]
     },
     {
@@ -1106,7 +1094,7 @@
   "project_then_threshold": {
    "summary": {
     "n": 40,
-    "n_pass": 34,
+    "n_pass": 40,
     "stats": {
      "perfect": {
       "min": 100.0,
@@ -1114,8 +1102,8 @@
       "max": 100.0
      },
      "dilated": {
-      "min": 67.0,
-      "median": 75.5,
+      "min": 71.0,
+      "median": 76.5,
       "max": 84.0
      },
      "whole_brain": {
@@ -1124,33 +1112,32 @@
       "max": 10.0
      },
      "random_blobs": {
-      "min": 3.6,
-      "median": 5.35,
+      "min": 2.6,
+      "median": 5.325,
       "max": 7.75
      }
     },
-    "failures": {
-     "empathy": [
-      "dilated 67 <= 70"
-     ],
-     "hypnosis": [
-      "dilated 68 <= 70"
-     ],
-     "smell": [
-      "dilated 70 <= 70"
-     ],
-     "social": [
-      "dilated 68 <= 70"
-     ],
-     "taste": [
-      "dilated 67 <= 70"
-     ],
-     "walking": [
-      "dilated 70 <= 70"
-     ]
-    }
+    "failures": {}
    },
    "puzzles": [
+    {
+     "id": "addiction",
+     "perfect": 100,
+     "dilated": 75,
+     "whole_brain": 10,
+     "random_blobs": 3.95,
+     "blob_radius": {
+      "sagittal": 6.628,
+      "coronal": 8.058,
+      "axial": 8.406
+     },
+     "answer_cells": {
+      "sagittal": 239,
+      "coronal": 218,
+      "axial": 254
+     },
+     "failures": []
+    },
     {
      "id": "arithmetic",
      "perfect": 100,
@@ -1183,6 +1170,42 @@
      "answer_cells": {
       "sagittal": 239,
       "coronal": 219,
+      "axial": 254
+     },
+     "failures": []
+    },
+    {
+     "id": "autobiographical-memory",
+     "perfect": 100,
+     "dilated": 72,
+     "whole_brain": 10,
+     "random_blobs": 5.65,
+     "blob_radius": {
+      "sagittal": 6.383,
+      "coronal": 4.146,
+      "axial": 4.222
+     },
+     "answer_cells": {
+      "sagittal": 239,
+      "coronal": 219,
+      "axial": 256
+     },
+     "failures": []
+    },
+    {
+     "id": "cooperation",
+     "perfect": 100,
+     "dilated": 75,
+     "whole_brain": 10,
+     "random_blobs": 5.5,
+     "blob_radius": {
+      "sagittal": 7.919,
+      "coronal": 6.05,
+      "axial": 4.652
+     },
+     "answer_cells": {
+      "sagittal": 239,
+      "coronal": 218,
       "axial": 254
      },
      "failures": []
@@ -1260,6 +1283,24 @@
      "failures": []
     },
     {
+     "id": "drawing",
+     "perfect": 100,
+     "dilated": 79,
+     "whole_brain": 10,
+     "random_blobs": 2.6,
+     "blob_radius": {
+      "sagittal": 8.722,
+      "coronal": 6.433,
+      "axial": 7.442
+     },
+     "answer_cells": {
+      "sagittal": 239,
+      "coronal": 218,
+      "axial": 254
+     },
+     "failures": []
+    },
+    {
      "id": "emotion",
      "perfect": 100,
      "dilated": 79,
@@ -1276,26 +1317,6 @@
       "axial": 254
      },
      "failures": []
-    },
-    {
-     "id": "empathy",
-     "perfect": 100,
-     "dilated": 67,
-     "whole_brain": 10,
-     "random_blobs": 5.05,
-     "blob_radius": {
-      "sagittal": 4.618,
-      "coronal": 4.107,
-      "axial": 4.37
-     },
-     "answer_cells": {
-      "sagittal": 239,
-      "coronal": 221,
-      "axial": 255
-     },
-     "failures": [
-      "dilated 67 <= 70"
-     ]
     },
     {
      "id": "eye-movements",
@@ -1424,6 +1445,24 @@
      "failures": []
     },
     {
+     "id": "happy",
+     "perfect": 100,
+     "dilated": 78,
+     "whole_brain": 10,
+     "random_blobs": 5.7,
+     "blob_radius": {
+      "sagittal": 7.527,
+      "coronal": 5.997,
+      "axial": 6.383
+     },
+     "answer_cells": {
+      "sagittal": 241,
+      "coronal": 218,
+      "axial": 254
+     },
+     "failures": []
+    },
+    {
      "id": "humor",
      "perfect": 100,
      "dilated": 74,
@@ -1458,26 +1497,6 @@
       "axial": 254
      },
      "failures": []
-    },
-    {
-     "id": "hypnosis",
-     "perfect": 100,
-     "dilated": 68,
-     "whole_brain": 10,
-     "random_blobs": 6.05,
-     "blob_radius": {
-      "sagittal": 4.853,
-      "coronal": 4.514,
-      "axial": 4.406
-     },
-     "answer_cells": {
-      "sagittal": 239,
-      "coronal": 218,
-      "axial": 257
-     },
-     "failures": [
-      "dilated 68 <= 70"
-     ]
     },
     {
      "id": "language",
@@ -1732,46 +1751,6 @@
      "failures": []
     },
     {
-     "id": "smell",
-     "perfect": 100,
-     "dilated": 70,
-     "whole_brain": 10,
-     "random_blobs": 5.45,
-     "blob_radius": {
-      "sagittal": 7.024,
-      "coronal": 4.886,
-      "axial": 5.352
-     },
-     "answer_cells": {
-      "sagittal": 239,
-      "coronal": 222,
-      "axial": 256
-     },
-     "failures": [
-      "dilated 70 <= 70"
-     ]
-    },
-    {
-     "id": "social",
-     "perfect": 100,
-     "dilated": 68,
-     "whole_brain": 10,
-     "random_blobs": 5.4,
-     "blob_radius": {
-      "sagittal": 3.613,
-      "coronal": 6.283,
-      "axial": 3.613
-     },
-     "answer_cells": {
-      "sagittal": 239,
-      "coronal": 219,
-      "axial": 254
-     },
-     "failures": [
-      "dilated 68 <= 70"
-     ]
-    },
-    {
      "id": "swallowing",
      "perfect": 100,
      "dilated": 75,
@@ -1790,26 +1769,6 @@
      "failures": []
     },
     {
-     "id": "taste",
-     "perfect": 100,
-     "dilated": 67,
-     "whole_brain": 10,
-     "random_blobs": 5.3,
-     "blob_radius": {
-      "sagittal": 4.222,
-      "coronal": 4.334,
-      "axial": 4.146
-     },
-     "answer_cells": {
-      "sagittal": 239,
-      "coronal": 218,
-      "axial": 254
-     },
-     "failures": [
-      "dilated 67 <= 70"
-     ]
-    },
-    {
      "id": "touch",
      "perfect": 100,
      "dilated": 77,
@@ -1819,6 +1778,24 @@
       "sagittal": 8.722,
       "coronal": 4.918,
       "axial": 7.399
+     },
+     "answer_cells": {
+      "sagittal": 239,
+      "coronal": 218,
+      "axial": 254
+     },
+     "failures": []
+    },
+    {
+     "id": "trust",
+     "perfect": 100,
+     "dilated": 78,
+     "whole_brain": 10,
+     "random_blobs": 3.75,
+     "blob_radius": {
+      "sagittal": 6.956,
+      "coronal": 6.257,
+      "axial": 5.499
      },
      "answer_cells": {
       "sagittal": 239,
@@ -1844,26 +1821,6 @@
       "axial": 255
      },
      "failures": []
-    },
-    {
-     "id": "walking",
-     "perfect": 100,
-     "dilated": 70,
-     "whole_brain": 10,
-     "random_blobs": 5.15,
-     "blob_radius": {
-      "sagittal": 6.257,
-      "coronal": 4.918,
-      "axial": 4.853
-     },
-     "answer_cells": {
-      "sagittal": 239,
-      "coronal": 218,
-      "axial": 254
-     },
-     "failures": [
-      "dilated 70 <= 70"
-     ]
     },
     {
      "id": "working-memory",

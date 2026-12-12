@@ -259,6 +259,19 @@ def main(argv: list[str] | None = None) -> None:
     md += [
         "## Choice",
         "",
+        "The choice was first made on the original 40-puzzle schedule, before the calibration",
+        "gate existed (`calibration_pre_gate.md`): `threshold_then_project` 0/40 (median",
+        "whole-brain 43, random blobs 30.0) and `project_then_threshold` 29/40 without speck",
+        "removal, 34/40 with it (all failures on the dilated case, 67-70).",
+        "`threshold_then_project` fails structurally, not marginally: OR-ing 5% of the brain's",
+        "voxels along each ray covers roughly a quarter of the silhouette (whole-brain Dice",
+        "2a/(1+a) = 0.42 means a = 0.27), so painting everything or random blobs scores far too",
+        "well. `project_then_threshold` keeps exactly 5% of the silhouette, so whole-brain",
+        "painting scores 2(0.05)/1.05 = 10 for every puzzle. Its only weakness is fragmented",
+        "maps, where one-cell slop around many small blobs costs a near-perfect painting more",
+        "than 30 points; speck removal (`MIN_ANSWER_COMPONENT`, applied to every puzzle) fixes",
+        "the worst of it and `ptb-build`'s calibration gate drops the rest.",
+        "",
         f"Rule: most passing puzzles, tie -> higher median dilated score. **Chosen: "
         f"`{chosen}`** ({summaries[chosen]['n_pass']}/{len(caches)} pass, median dilated "
         f"{summaries[chosen]['stats']['dilated']['median']:g}).",

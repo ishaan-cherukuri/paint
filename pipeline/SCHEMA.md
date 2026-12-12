@@ -69,7 +69,10 @@ y = -126 + 2(108 - r).
 - `answer`: the target cells, always a subset of `brain`.
   - `project_then_threshold` (default): maximum-intensity projection of the positive z map
     inside the brain, then the top `top_fraction` of silhouette cells by projected z
-    (positive values only; ties broken by cell index).
+    (positive values only; ties broken by cell index), with specks removed: 8-connected answer
+    components smaller than `MIN_ANSWER_COMPONENT` (5) cells are dropped and the answer is
+    refilled from the next-highest cells (shortest prefix of the ranking whose cells in
+    components >= 5 number at least k; so k to k+4 cells). See `project.top_fraction_despeckled`.
   - `threshold_then_project`: 3D map thresholded at the top `top_fraction` of in-brain
     voxels (positive z only), then a cell is 1 if any voxel on its ray is in that 3D mask.
 - `overlay`: `round(255 * clip(z_mip / peak.z, 0, 1))` where `z_mip` is the projection of the
@@ -78,6 +81,14 @@ y = -126 + 2(108 - r).
   voxel with the maximum z along that ray; 0 for all non-answer cells. Region names are
   sorted alphabetically after "none"; unlabeled voxels (e.g. cerebellum, which the atlas does
   not cover) are named "Unlabeled (outside Harvard-Oxford atlas)".
+
+## Scoring
+
+Reference implementation `paint_pipeline/scoring.py`, mirrored by `web/src/lib/scoring.ts`;
+parity fixtures `shared/fixtures/scoring.json` (`uv run ptb-fixtures`). Per view
+Dice = 2|P∩T|/(|P|+|T|) with P clipped to `brain` (1.0 if both empty); total =
+floor(100·(d_sag + d_cor + d_ax)/3 + 0.5). Every scheduled puzzle passes the calibration
+checks in `paint_pipeline/calibrate.py` (`reports/calibration.md`).
 
 ## Value semantics
 

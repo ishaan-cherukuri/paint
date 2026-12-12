@@ -136,8 +136,8 @@ def synthetic_cases() -> list[dict]:
             "round_995", "mean 0.995 -> 99.5", [(197, 200, 200), (200, 200, 200), (200, 200, 200)]
         )
     )
-    cases.append(counts_case("round_345", "mean 0.345 -> 34.5", [(69, 100, 100)] * 3))
-    cases.append(counts_case("round_335", "mean 0.335 -> 33.5", [(67, 100, 100)] * 3))
+    cases.append(counts_case("round_345", "mean 0.345 -> 34.5", [(69, 200, 200)] * 3))
+    cases.append(counts_case("round_335", "mean 0.335 -> 33.5", [(67, 200, 200)] * 3))
     cases.append(counts_case("round_third", "mean 1/3", [(1, 1, 1), (0, 1, 1), (0, 1, 1)]))
     cases.append(counts_case("round_two_thirds", "mean 2/3", [(1, 1, 1), (1, 1, 1), (0, 1, 1)]))
 

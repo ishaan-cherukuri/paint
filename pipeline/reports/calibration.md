@@ -22,19 +22,22 @@ Passing: **0 / 40**
 |---|---|---:|---:|---:|
 | perfect | = 100 | 100 | 100 | 100 |
 | dilated | > 70 | 75 | 83 | 90 |
-| whole_brain | < 25 | 30 | 43 | 55 |
-| random_blobs | < 15 | 17.55 | 29.975 | 39.4 |
+| whole_brain | < 25 | 30 | 42 | 55 |
+| random_blobs | < 15 | 17.55 | 29.175 | 42.95 |
 
 Failing puzzles:
 
+- `addiction`: whole-brain 55 >= 25; random-blobs 42.95 >= 15
 - `arithmetic`: whole-brain 49 >= 25; random-blobs 34.85 >= 15
 - `attention`: whole-brain 42 >= 25; random-blobs 27.15 >= 15
+- `autobiographical-memory`: whole-brain 50 >= 25; random-blobs 35.45 >= 15
+- `cooperation`: whole-brain 40 >= 25; random-blobs 23.9 >= 15
 - `creativity`: whole-brain 37 >= 25; random-blobs 27.4 >= 15
 - `dance`: whole-brain 36 >= 25; random-blobs 21.9 >= 15
 - `decision-making`: whole-brain 43 >= 25; random-blobs 28.4 >= 15
 - `disgust`: whole-brain 47 >= 25; random-blobs 34.6 >= 15
+- `drawing`: whole-brain 39 >= 25; random-blobs 23.9 >= 15
 - `emotion`: whole-brain 42 >= 25; random-blobs 32.05 >= 15
-- `empathy`: whole-brain 55 >= 25; random-blobs 39.4 >= 15
 - `eye-movements`: whole-brain 44 >= 25; random-blobs 31.3 >= 15
 - `faces`: whole-brain 34 >= 25; random-blobs 22.1 >= 15
 - `fear`: whole-brain 39 >= 25; random-blobs 29.85 >= 15
@@ -42,9 +45,9 @@ Failing puzzles:
 - `gambling`: whole-brain 51 >= 25; random-blobs 35.7 >= 15
 - `grasping`: whole-brain 46 >= 25; random-blobs 30.7 >= 15
 - `guilt`: whole-brain 42 >= 25; random-blobs 28.75 >= 15
+- `happy`: whole-brain 54 >= 25; random-blobs 40.05 >= 15
 - `humor`: whole-brain 49 >= 25; random-blobs 33.05 >= 15
 - `hunger`: whole-brain 30 >= 25; random-blobs 21.25 >= 15
-- `hypnosis`: whole-brain 46 >= 25; random-blobs 32.05 >= 15
 - `language`: whole-brain 35 >= 25; random-blobs 21.2 >= 15
 - `learning`: whole-brain 49 >= 25; random-blobs 35.5 >= 15
 - `memory`: whole-brain 46 >= 25; random-blobs 35.25 >= 15
@@ -59,64 +62,63 @@ Failing puzzles:
 - `reward`: whole-brain 31 >= 25; random-blobs 17.55 >= 15
 - `sadness`: whole-brain 44 >= 25; random-blobs 33.85 >= 15
 - `self`: whole-brain 45 >= 25; random-blobs 30.1 >= 15
-- `smell`: whole-brain 48 >= 25; random-blobs 32.05 >= 15
-- `social`: whole-brain 44 >= 25; random-blobs 27.15 >= 15
 - `swallowing`: whole-brain 38 >= 25; random-blobs 26.25 >= 15
-- `taste`: whole-brain 46 >= 25; random-blobs 38.3 >= 15
 - `touch`: whole-brain 41 >= 25; random-blobs 28.6 >= 15
+- `trust`: whole-brain 41 >= 25; random-blobs 23.7 >= 15
 - `visual`: whole-brain 34 >= 25; random-blobs 21.65 >= 15
-- `walking`: whole-brain 48 >= 25; random-blobs 33.5 >= 15
 - `working-memory`: whole-brain 40 >= 25; random-blobs 30.2 >= 15
 
 ## `project_then_threshold`
 
-Passing: **34 / 40**
+Passing: **40 / 40**
 
 | case | target | min | median | max |
 |---|---|---:|---:|---:|
 | perfect | = 100 | 100 | 100 | 100 |
-| dilated | > 70 | 67 | 75.5 | 84 |
+| dilated | > 70 | 71 | 76.5 | 84 |
 | whole_brain | < 25 | 10 | 10 | 10 |
-| random_blobs | < 15 | 3.6 | 5.35 | 7.75 |
+| random_blobs | < 15 | 2.6 | 5.325 | 7.75 |
 
-Failing puzzles:
-
-- `empathy`: dilated 67 <= 70
-- `hypnosis`: dilated 68 <= 70
-- `smell`: dilated 70 <= 70
-- `social`: dilated 68 <= 70
-- `taste`: dilated 67 <= 70
-- `walking`: dilated 70 <= 70
+No failing puzzles.
 
 ## `project_then_threshold` without speck removal (informational)
 
 The original rule (plain top-5% of the MIP), shown to document the effect of the fix.
 
-Passing: **29 / 40**
+Passing: **33 / 40**
 
 | case | target | min | median | max |
 |---|---|---:|---:|---:|
 | perfect | = 100 | 100 | 100 | 100 |
-| dilated | > 70 | 62 | 74 | 82 |
+| dilated | > 70 | 67 | 75 | 82 |
 | whole_brain | < 25 | 10 | 10 | 10 |
-| random_blobs | < 15 | 3.35 | 5.5 | 7.75 |
+| random_blobs | < 15 | 2.6 | 5.45 | 7.75 |
 
 Failing puzzles:
 
+- `addiction`: dilated 67 <= 70
 - `attention`: dilated 70 <= 70
-- `empathy`: dilated 62 <= 70
+- `autobiographical-memory`: dilated 67 <= 70
 - `guilt`: dilated 70 <= 70
-- `hypnosis`: dilated 66 <= 70
 - `learning`: dilated 69 <= 70
 - `pain`: dilated 70 <= 70
-- `smell`: dilated 68 <= 70
-- `social`: dilated 66 <= 70
-- `taste`: dilated 64 <= 70
-- `walking`: dilated 68 <= 70
 - `working-memory`: dilated 70 <= 70
 
 ## Choice
 
-Rule: most passing puzzles, tie -> higher median dilated score. **Chosen: `project_then_threshold`** (34/40 pass, median dilated 75.5).
+The choice was first made on the original 40-puzzle schedule, before the calibration
+gate existed (`calibration_pre_gate.md`): `threshold_then_project` 0/40 (median
+whole-brain 43, random blobs 30.0) and `project_then_threshold` 29/40 without speck
+removal, 34/40 with it (all failures on the dilated case, 67-70).
+`threshold_then_project` fails structurally, not marginally: OR-ing 5% of the brain's
+voxels along each ray covers roughly a quarter of the silhouette (whole-brain Dice
+2a/(1+a) = 0.42 means a = 0.27), so painting everything or random blobs scores far too
+well. `project_then_threshold` keeps exactly 5% of the silhouette, so whole-brain
+painting scores 2(0.05)/1.05 = 10 for every puzzle. Its only weakness is fragmented
+maps, where one-cell slop around many small blobs costs a near-perfect painting more
+than 30 points; speck removal (`MIN_ANSWER_COMPONENT`, applied to every puzzle) fixes
+the worst of it and `ptb-build`'s calibration gate drops the rest.
+
+Rule: most passing puzzles, tie -> higher median dilated score. **Chosen: `project_then_threshold`** (40/40 pass, median dilated 76.5).
 
 `config.PROJECTION_METHOD` = `project_then_threshold` (matches).
