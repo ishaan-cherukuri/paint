@@ -21,6 +21,7 @@ ptb-validate = "paint_pipeline.validate:main"
 ptb-calibrate = "paint_pipeline.calibrate:main"
 ptb-health = "paint_pipeline.health:main"
 ptb-fixtures = "paint_pipeline.fixtures:main"
+ptb-glass = "paint_pipeline.glass:main"
 
 [build-system]
 requires = ["uv_build>=0.8.6,<0.9.0"]

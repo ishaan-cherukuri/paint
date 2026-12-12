@@ -1,0 +1,107 @@
+import { describe, expect, it } from 'vitest'
+import { createSave, scoresByDate, type HistoryEntry } from './save.ts'
+import { createStore, PREFIX, type KV } from './storage.ts'
+import type { Dims, Masks, View } from './puzzle.ts'
+
+function memKV(): KV & { data: Map<string, string> } {
+  const data = new Map<string, string>()
+  return {
+    data,
+    get length() {
+      return data.size
+    },
+    key: (i) => [...data.keys()][i] ?? null,
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => void data.set(k, v),
+    removeItem: (k) => void data.delete(k),
+  }
+}
+
+const dims: Record<View, Dims> = {
+  sagittal: { w: 5, h: 3 },
+  coronal: { w: 3, h: 3 },
+  axial: { w: 3, h: 5 },
+}
+
+function masks(): Masks {
+  return {
+    sagittal: Uint8Array.from([1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1]),
+    coronal: new Uint8Array(9),
+    axial: Uint8Array.from({ length: 15 }, (_, i) => i % 2),
+  }
+}
+
+const entry = (score: number): HistoryEntry => ({
+  number: 1,
+  term: 'fear',
+  score,
+  views: { sagittal: 0.5, coronal: 0.6, axial: 0.7 },
+  submittedAt: '2026-12-12T12:00:00.000Z',
+})
+
+describe('save', () => {
+  it('round-trips progress', () => {
+    const kv = memKV()
+    const s = createSave(createStore(() => kv))
+    expect(s.loadProgress('2026-12-12', dims)).toBeNull()
+    s.saveProgress('2026-12-12', masks())
+    const again = createSave(createStore(() => kv)).loadProgress('2026-12-12', dims)
+    expect(again).toEqual(masks())
+    s.clearProgress('2026-12-12')
+    expect(s.loadProgress('2026-12-12', dims)).toBeNull()
+  })
+
+  it('ignores progress with the wrong dims or garbage', () => {
+    const kv = memKV()
+    const s = createSave(createStore(() => kv))
+    s.saveProgress('2026-12-12', masks())
+    expect(s.loadProgress('2026-12-12', { ...dims, coronal: { w: 9, h: 9 } })).toBeNull()
+    kv.data.set(`${PREFIX}progress:2026-12-13`, '{"v":1,"views":{"sagittal":"!!"}}')
+    expect(createSave(createStore(() => kv)).loadProgress('2026-12-13', dims)).toBeNull()
+  })
+
+  it('allows one result per date', () => {
+    const s = createSave(createStore(() => memKV()))
+    expect(s.saveResult('2026-12-12', entry(70))).toBe(true)
+    expect(s.saveResult('2026-12-12', entry(99))).toBe(false)
+    expect(s.resultFor('2026-12-12')?.score).toBe(70)
+    expect(scoresByDate(s.loadHistory())).toEqual({ '2026-12-12': 70 })
+  })
+
+  it('drops corrupted history entries but keeps valid ones', () => {
+    const kv = memKV()
+    kv.data.set(
+      `${PREFIX}history`,
+      JSON.stringify({ '2026-12-11': entry(40), '2026-12-10': { score: 'x' } }),
+    )
+    const s = createSave(createStore(() => kv))
+    expect(Object.keys(s.loadHistory())).toEqual(['2026-12-11'])
+    kv.data.set(`${PREFIX}history`, '[]')
+    expect(createSave(createStore(() => kv)).loadHistory()).toEqual({})
+  })
+
+  it('resetDate and resetAll forget local data', () => {
+    const s = createSave(createStore(() => memKV()))
+    s.saveResult('2026-12-12', entry(70))
+    s.saveResult('2026-12-11', entry(60))
+    s.saveProgress('2026-12-12', masks())
+    s.resetDate('2026-12-12')
+    expect(s.resultFor('2026-12-12')).toBeNull()
+    expect(s.loadProgress('2026-12-12', dims)).toBeNull()
+    expect(s.resultFor('2026-12-11')?.score).toBe(60)
+    s.resetAll()
+    expect(s.loadHistory()).toEqual({})
+  })
+
+  it('still works when storage is blocked', () => {
+    const s = createSave(
+      createStore(() => {
+        throw new Error('blocked')
+      }),
+    )
+    s.saveProgress('2026-12-12', masks())
+    expect(s.loadProgress('2026-12-12', dims)).toEqual(masks())
+    expect(s.saveResult('2026-12-12', entry(1))).toBe(true)
+    expect(s.resultFor('2026-12-12')?.score).toBe(1)
+  })
+})
