@@ -1,0 +1,19 @@
+# raw data & models (download with: cd pipeline && uv run python -m paint_pipeline.download)
+data/
+*.nii
+*.nii.gz
+*.npz
+pipeline/.cache/
+# python
+__pycache__/
+.venv/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# node
+node_modules/
+web/dist/
+# env & secrets
+.env
+.env.*
+.DS_Store
