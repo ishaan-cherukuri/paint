@@ -1,0 +1,34 @@
+[
+  {
+    "term": "fear",
+    "pearson_r_in_mask": 1.0,
+    "max_abs_diff": 0.0,
+    "n_vox": 228483,
+    "nimare_peak_z": 18.12757682800293,
+    "ours_peak_z": 18.12757682800293
+  },
+  {
+    "term": "pain",
+    "pearson_r_in_mask": 1.0,
+    "max_abs_diff": 0.0,
+    "n_vox": 228483,
+    "nimare_peak_z": 16.740686416625977,
+    "ours_peak_z": 16.740686416625977
+  },
+  {
+    "term": "reward",
+    "pearson_r_in_mask": 1.0,
+    "max_abs_diff": 0.0,
+    "n_vox": 228483,
+    "nimare_peak_z": 31.313419342041016,
+    "ours_peak_z": 31.313419342041016
+  },
+  {
+    "term": "language",
+    "pearson_r_in_mask": 1.0,
+    "max_abs_diff": 0.0,
+    "n_vox": 228483,
+    "nimare_peak_z": 21.195165634155273,
+    "ours_peak_z": 21.195165634155273
+  }
+]

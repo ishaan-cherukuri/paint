@@ -1,0 +1,1902 @@
+term,source,rule,reason,value,threshold
+deception,neuroquery,degenerate,top-5% mask fragmented (61 components),0.681,>=0.7 in 10 largest
+001,neurosynth,generic,methods/generic token '001 ~ /^\d+[a-z]?$/',001 ~ /^\d+[a-z]?$/,list
+01,neurosynth,generic,methods/generic token '01 ~ /^\d+[a-z]?$/',01 ~ /^\d+[a-z]?$/,list
+05,neurosynth,generic,methods/generic token '05 ~ /^\d+[a-z]?$/',05 ~ /^\d+[a-z]?$/,list
+10,neurosynth,generic,methods/generic token '10 ~ /^\d+[a-z]?$/',10 ~ /^\d+[a-z]?$/,list
+100,neurosynth,generic,methods/generic token '100 ~ /^\d+[a-z]?$/',100 ~ /^\d+[a-z]?$/,list
+11,neurosynth,generic,methods/generic token '11 ~ /^\d+[a-z]?$/',11 ~ /^\d+[a-z]?$/,list
+12,neurosynth,generic,methods/generic token '12 ~ /^\d+[a-z]?$/',12 ~ /^\d+[a-z]?$/,list
+12 healthy,neurosynth,generic,methods/generic token '12 ~ /^\d+[a-z]?$/',12 ~ /^\d+[a-z]?$/,list
+13,neurosynth,generic,methods/generic token '13 ~ /^\d+[a-z]?$/',13 ~ /^\d+[a-z]?$/,list
+14,neurosynth,generic,methods/generic token '14 ~ /^\d+[a-z]?$/',14 ~ /^\d+[a-z]?$/,list
+14 healthy,neurosynth,generic,methods/generic token '14 ~ /^\d+[a-z]?$/',14 ~ /^\d+[a-z]?$/,list
+15,neurosynth,generic,methods/generic token '15 ~ /^\d+[a-z]?$/',15 ~ /^\d+[a-z]?$/,list
+15 healthy,neurosynth,generic,methods/generic token '15 ~ /^\d+[a-z]?$/',15 ~ /^\d+[a-z]?$/,list
+16,neurosynth,generic,methods/generic token '16 ~ /^\d+[a-z]?$/',16 ~ /^\d+[a-z]?$/,list
+16 healthy,neurosynth,generic,methods/generic token '16 ~ /^\d+[a-z]?$/',16 ~ /^\d+[a-z]?$/,list
+17,neurosynth,generic,methods/generic token '17 ~ /^\d+[a-z]?$/',17 ~ /^\d+[a-z]?$/,list
+18,neurosynth,generic,methods/generic token '18 ~ /^\d+[a-z]?$/',18 ~ /^\d+[a-z]?$/,list
+18 healthy,neurosynth,generic,methods/generic token '18 ~ /^\d+[a-z]?$/',18 ~ /^\d+[a-z]?$/,list
+19,neurosynth,generic,methods/generic token '19 ~ /^\d+[a-z]?$/',19 ~ /^\d+[a-z]?$/,list
+20,neurosynth,generic,methods/generic token '20 ~ /^\d+[a-z]?$/',20 ~ /^\d+[a-z]?$/,list
+20 healthy,neurosynth,generic,methods/generic token '20 ~ /^\d+[a-z]?$/',20 ~ /^\d+[a-z]?$/,list
+200,neurosynth,generic,methods/generic token '200 ~ /^\d+[a-z]?$/',200 ~ /^\d+[a-z]?$/,list
+2014,neurosynth,generic,methods/generic token '2014 ~ /^\d+[a-z]?$/',2014 ~ /^\d+[a-z]?$/,list
+21,neurosynth,generic,methods/generic token '21 ~ /^\d+[a-z]?$/',21 ~ /^\d+[a-z]?$/,list
+22,neurosynth,generic,methods/generic token '22 ~ /^\d+[a-z]?$/',22 ~ /^\d+[a-z]?$/,list
+23,neurosynth,generic,methods/generic token '23 ~ /^\d+[a-z]?$/',23 ~ /^\d+[a-z]?$/,list
+24,neurosynth,generic,methods/generic token '24 ~ /^\d+[a-z]?$/',24 ~ /^\d+[a-z]?$/,list
+25,neurosynth,generic,methods/generic token '25 ~ /^\d+[a-z]?$/',25 ~ /^\d+[a-z]?$/,list
+26,neurosynth,generic,methods/generic token '26 ~ /^\d+[a-z]?$/',26 ~ /^\d+[a-z]?$/,list
+27,neurosynth,generic,methods/generic token '27 ~ /^\d+[a-z]?$/',27 ~ /^\d+[a-z]?$/,list
+28,neurosynth,generic,methods/generic token '28 ~ /^\d+[a-z]?$/',28 ~ /^\d+[a-z]?$/,list
+29,neurosynth,generic,methods/generic token '29 ~ /^\d+[a-z]?$/',29 ~ /^\d+[a-z]?$/,list
+30,neurosynth,generic,methods/generic token '30 ~ /^\d+[a-z]?$/',30 ~ /^\d+[a-z]?$/,list
+31,neurosynth,generic,methods/generic token '31 ~ /^\d+[a-z]?$/',31 ~ /^\d+[a-z]?$/,list
+32,neurosynth,generic,methods/generic token '32 ~ /^\d+[a-z]?$/',32 ~ /^\d+[a-z]?$/,list
+33,neurosynth,generic,methods/generic token '33 ~ /^\d+[a-z]?$/',33 ~ /^\d+[a-z]?$/,list
+34,neurosynth,generic,methods/generic token '34 ~ /^\d+[a-z]?$/',34 ~ /^\d+[a-z]?$/,list
+35,neurosynth,generic,methods/generic token '35 ~ /^\d+[a-z]?$/',35 ~ /^\d+[a-z]?$/,list
+36,neurosynth,generic,methods/generic token '36 ~ /^\d+[a-z]?$/',36 ~ /^\d+[a-z]?$/,list
+37,neurosynth,generic,methods/generic token '37 ~ /^\d+[a-z]?$/',37 ~ /^\d+[a-z]?$/,list
+38,neurosynth,generic,methods/generic token '38 ~ /^\d+[a-z]?$/',38 ~ /^\d+[a-z]?$/,list
+39,neurosynth,generic,methods/generic token '39 ~ /^\d+[a-z]?$/',39 ~ /^\d+[a-z]?$/,list
+3d,neurosynth,generic,methods/generic token '3d ~ /^\d+[a-z]?$/',3d ~ /^\d+[a-z]?$/,list
+3t,neurosynth,generic,methods/generic token '3t ~ /^\d+[a-z]?$/',3t ~ /^\d+[a-z]?$/,list
+40,neurosynth,generic,methods/generic token '40 ~ /^\d+[a-z]?$/',40 ~ /^\d+[a-z]?$/,list
+41,neurosynth,generic,methods/generic token '41 ~ /^\d+[a-z]?$/',41 ~ /^\d+[a-z]?$/,list
+42,neurosynth,generic,methods/generic token '42 ~ /^\d+[a-z]?$/',42 ~ /^\d+[a-z]?$/,list
+43,neurosynth,generic,methods/generic token '43 ~ /^\d+[a-z]?$/',43 ~ /^\d+[a-z]?$/,list
+44,neurosynth,generic,methods/generic token '44 ~ /^\d+[a-z]?$/',44 ~ /^\d+[a-z]?$/,list
+45,neurosynth,generic,methods/generic token '45 ~ /^\d+[a-z]?$/',45 ~ /^\d+[a-z]?$/,list
+46,neurosynth,generic,methods/generic token '46 ~ /^\d+[a-z]?$/',46 ~ /^\d+[a-z]?$/,list
+47,neurosynth,generic,methods/generic token '47 ~ /^\d+[a-z]?$/',47 ~ /^\d+[a-z]?$/,list
+48,neurosynth,generic,methods/generic token '48 ~ /^\d+[a-z]?$/',48 ~ /^\d+[a-z]?$/,list
+49,neurosynth,generic,methods/generic token '49 ~ /^\d+[a-z]?$/',49 ~ /^\d+[a-z]?$/,list
+50,neurosynth,generic,methods/generic token '50 ~ /^\d+[a-z]?$/',50 ~ /^\d+[a-z]?$/,list
+60,neurosynth,generic,methods/generic token '60 ~ /^\d+[a-z]?$/',60 ~ /^\d+[a-z]?$/,list
+70,neurosynth,generic,methods/generic token '70 ~ /^\d+[a-z]?$/',70 ~ /^\d+[a-z]?$/,list
+75,neurosynth,generic,methods/generic token '75 ~ /^\d+[a-z]?$/',75 ~ /^\d+[a-z]?$/,list
+80,neurosynth,generic,methods/generic token '80 ~ /^\d+[a-z]?$/',80 ~ /^\d+[a-z]?$/,list
+90,neurosynth,generic,methods/generic token '90 ~ /^\d+[a-z]?$/',90 ~ /^\d+[a-z]?$/,list
+ability,neurosynth,weak,peak z below threshold,5.026,5.183
+abnormal,neurosynth,generic,methods/generic token 'abnormal',abnormal,list
+absent,neurosynth,degenerate,top-5% mask fragmented (293 components),0.666,>=0.7 in 10 largest
+acc,neurosynth,anatomical,contains anatomical word 'acc',acc,list
+accompanied,neurosynth,weak,peak z below threshold,4.806,5.183
+accordance,neurosynth,degenerate,top-5% mask fragmented (306 components),0.699,>=0.7 in 10 largest
+according,neurosynth,weak,peak z below threshold,5.02,5.183
+accordingly,neurosynth,weak,peak z below threshold,4.519,5.183
+account,neurosynth,weak,peak z below threshold,4.489,5.183
+accounted,neurosynth,weak,peak z below threshold,3.89,5.183
+accounts,neurosynth,weak,peak z below threshold,4.747,5.183
+accumbens,neurosynth,anatomical,contains anatomical word 'accumbens',accumbens,list
+accuracy,neurosynth,generic,methods/generic token 'accuracy',accuracy,list
+accurate,neurosynth,generic,methods/generic token 'accurate ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',accurate ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+accurately,neurosynth,generic,methods/generic token 'accurately ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',accurately ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+achieve,neurosynth,weak,peak z below threshold,5.062,5.183
+acquired,neurosynth,degenerate,top-5% mask fragmented (361 components),0.643,>=0.7 in 10 largest
+acquisition,neurosynth,weak,peak z below threshold,4.972,5.183
+act,neurosynth,weak,peak z below threshold,4.582,5.183
+activate,neurosynth,generic,methods/generic token 'activate ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',activate ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+activates,neurosynth,generic,methods/generic token 'activates ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',activates ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+activations,neurosynth,generic,methods/generic token 'activations',activations,list
+activities,neurosynth,generic,methods/generic token 'activities',activities,list
+actually,neurosynth,weak,peak z below threshold,4.835,5.183
+adapted,neurosynth,degenerate,top-5% mask fragmented (375 components),0.623,>=0.7 in 10 largest
+add,neurosynth,weak,peak z below threshold,4.552,5.183
+addition,neurosynth,weak,peak z below threshold,4.787,5.183
+additionally,neurosynth,generic,methods/generic token 'additionally',additionally,list
+addressed,neurosynth,weak,peak z below threshold,4.812,5.183
+adjacent,neurosynth,weak,peak z below threshold,4.74,5.183
+adolescence,neurosynth,weak,peak z below threshold,5.002,5.183
+adolescent,neurosynth,weak,peak z below threshold,4.833,5.183
+adolescents,neurosynth,generic,methods/generic token 'adolescents',adolescents,list
+adopted,neurosynth,weak,peak z below threshold,4.833,5.183
+adult,neurosynth,generic,methods/generic token 'adult',adult,list
+adults,neurosynth,generic,methods/generic token 'adults',adults,list
+advance,neurosynth,weak,peak z below threshold,5.179,5.183
+advanced,neurosynth,degenerate,top-5% mask fragmented (314 components),0.601,>=0.7 in 10 largest
+advantage,neurosynth,weak,peak z below threshold,4.933,5.183
+affected,neurosynth,weak,peak z below threshold,4.295,5.183
+affects,neurosynth,weak,peak z below threshold,5.04,5.183
+age,neurosynth,generic,methods/generic token 'age',age,list
+age controls,neurosynth,generic,methods/generic token 'age',age,list
+age gender,neurosynth,generic,methods/generic token 'age',age,list
+age groups,neurosynth,generic,methods/generic token 'age',age,list
+age healthy,neurosynth,generic,methods/generic token 'age',age,list
+age sex,neurosynth,generic,methods/generic token 'age',age,list
+aged,neurosynth,generic,methods/generic token 'aged',aged,list
+agent,neurosynth,degenerate,top-5% mask fragmented (266 components),0.695,>=0.7 in 10 largest
+agreement,neurosynth,weak,peak z below threshold,5.012,5.183
+aimed,neurosynth,weak,peak z below threshold,4.126,5.183
+aims,neurosynth,weak,peak z below threshold,4.985,5.183
+al,neurosynth,degenerate,top-5% mask fragmented (338 components),0.693,>=0.7 in 10 largest
+algorithm,neurosynth,degenerate,top-5% mask fragmented (280 components),0.686,>=0.7 in 10 largest
+allowing,neurosynth,weak,peak z below threshold,5.166,5.183
+allows,neurosynth,weak,peak z below threshold,4.727,5.183
+alpha,neurosynth,weak,peak z below threshold,4.48,5.183
+alter,neurosynth,generic,methods/generic token 'alter ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',alter ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+alteration,neurosynth,generic,methods/generic token 'alteration',alteration,list
+alterations,neurosynth,generic,methods/generic token 'alterations',alterations,list
+altered,neurosynth,generic,methods/generic token 'altered',altered,list
+alternating,neurosynth,generic,methods/generic token 'alternating ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',alternating ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+alternative,neurosynth,generic,methods/generic token 'alternative ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',alternative ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+alters,neurosynth,generic,methods/generic token 'alters ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',alters ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+ambiguous,neurosynth,weak,peak z below threshold,4.88,5.183
+amplitude low,neurosynth,generic,methods/generic token 'low',low,list
+amplitudes,neurosynth,weak,peak z below threshold,4.66,5.183
+amygdala,neurosynth,anatomical,contains anatomical word 'amygdal',amygdal,list
+amygdala anterior,neurosynth,anatomical,contains anatomical word 'amygdal',amygdal,list
+amygdala hippocampus,neurosynth,anatomical,contains anatomical word 'amygdal',amygdal,list
+amygdala insula,neurosynth,anatomical,contains anatomical word 'amygdal',amygdal,list
+amygdala response,neurosynth,anatomical,contains anatomical word 'amygdal',amygdal,list
+amygdala responses,neurosynth,anatomical,contains anatomical word 'amygdal',amygdal,list
+analysed,neurosynth,generic,methods/generic token 'analysed',analysed,list
+analyses,neurosynth,generic,methods/generic token 'analyses',analyses,list
+analyze,neurosynth,generic,methods/generic token 'analyze ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',analyze ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+analyzed,neurosynth,generic,methods/generic token 'analyzed',analyzed,list
+analyzed using,neurosynth,generic,methods/generic token 'analyzed',analyzed,list
+analyzing,neurosynth,generic,methods/generic token 'analyzing ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',analyzing ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+anatomical,neurosynth,generic,methods/generic token 'anatomical ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',anatomical ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+anatomically,neurosynth,generic,methods/generic token 'anatomically ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',anatomically ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+anatomy,neurosynth,generic,methods/generic token 'anatomy ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',anatomy ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+angular,neurosynth,anatomical,contains anatomical word 'angular',angular,list
+angular gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+anisotropy,neurosynth,generic,methods/generic token 'anisotropy',anisotropy,list
+anisotropy fa,neurosynth,generic,methods/generic token 'anisotropy',anisotropy,list
+anterior,neurosynth,anatomical,contains anatomical word 'anterior',anterior,list
+anterior cingulate,neurosynth,anatomical,contains anatomical word 'cingul',cingul,list
+anterior hippocampus,neurosynth,anatomical,contains anatomical word 'hippocamp',hippocamp,list
+anterior insula,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+anterior insular,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+anterior intraparietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+anterior medial,neurosynth,anatomical,contains anatomical word 'medial',medial,list
+anterior posterior,neurosynth,anatomical,contains anatomical word 'anterior',anterior,list
+anterior prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+anterior superior,neurosynth,anatomical,contains anatomical word 'anterior',anterior,list
+anterior temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+appear,neurosynth,degenerate,top-5% mask fragmented (362 components),0.672,>=0.7 in 10 largest
+appeared,neurosynth,weak,peak z below threshold,4.6,5.183
+appears,neurosynth,weak,peak z below threshold,5.063,5.183
+applying,neurosynth,weak,peak z below threshold,4.291,5.183
+approach,neurosynth,generic,methods/generic token 'approach',approach,list
+approaches,neurosynth,generic,methods/generic token 'approaches',approaches,list
+approximately,neurosynth,degenerate,top-5% mask fragmented (334 components),0.606,>=0.7 in 10 largest
+architecture,neurosynth,weak,peak z below threshold,4.977,5.183
+arise,neurosynth,weak,peak z below threshold,4.94,5.183
+aspect,neurosynth,generic,methods/generic token 'aspect',aspect,list
+aspects,neurosynth,generic,methods/generic token 'aspects',aspects,list
+assess,neurosynth,generic,methods/generic token 'assess ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',assess ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+assessed,neurosynth,generic,methods/generic token 'assessed ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',assessed ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+assessed using,neurosynth,generic,methods/generic token 'assessed ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',assessed ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+assessing,neurosynth,generic,methods/generic token 'assessing ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',assessing ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+assessment,neurosynth,generic,methods/generic token 'assessment ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',assessment ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+assessments,neurosynth,generic,methods/generic token 'assessments ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',assessments ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+association,neurosynth,generic,methods/generic token 'association',association,list
+associations,neurosynth,generic,methods/generic token 'associations ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',associations ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+associative,neurosynth,generic,methods/generic token 'associative ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',associative ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+assume,neurosynth,degenerate,top-5% mask fragmented (296 components),0.592,>=0.7 in 10 largest
+assumed,neurosynth,weak,peak z below threshold,4.457,5.183
+assumption,neurosynth,weak,peak z below threshold,4.795,5.183
+attempted,neurosynth,degenerate,top-5% mask fragmented (370 components),0.539,>=0.7 in 10 largest
+attention network,neurosynth,generic,methods/generic token 'network',network,list
+attention task,neurosynth,generic,methods/generic token 'task',task,list
+attentional control,neurosynth,generic,methods/generic token 'control',control,list
+attenuated,neurosynth,generic,methods/generic token 'attenuated ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',attenuated ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+attenuation,neurosynth,generic,methods/generic token 'attenuation ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',attenuation ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+attributed,neurosynth,degenerate,top-5% mask fragmented (368 components),0.533,>=0.7 in 10 largest
+atypical,neurosynth,degenerate,top-5% mask fragmented (342 components),0.613,>=0.7 in 10 largest
+auditory cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+auditory stimuli,neurosynth,generic,methods/generic token 'stimuli',stimuli,list
+automatic,neurosynth,weak,peak z below threshold,4.663,5.183
+available,neurosynth,weak,peak z below threshold,4.386,5.183
+average,neurosynth,generic,methods/generic token 'average',average,list
+avoid,neurosynth,weak,peak z below threshold,4.898,5.183
+ba,neurosynth,anatomical,contains anatomical word 'ba',ba,list
+ba 44,neurosynth,anatomical,contains anatomical word 'ba',ba,list
+background,neurosynth,weak,peak z below threshold,4.94,5.183
+band,neurosynth,weak,peak z below threshold,5.073,5.183
+bands,neurosynth,weak,peak z below threshold,4.256,5.183
+basal,neurosynth,anatomical,contains anatomical word 'basal',basal,list
+basal ganglia,neurosynth,anatomical,contains anatomical word 'ganglia',ganglia,list
+baseline,neurosynth,generic,methods/generic token 'baseline',baseline,list
+bases,neurosynth,degenerate,top-5% mask fragmented (305 components),0.649,>=0.7 in 10 largest
+basis,neurosynth,weak,peak z below threshold,4.265,5.183
+bayesian,neurosynth,weak,peak z below threshold,3.571,5.183
+behavior,neurosynth,generic,methods/generic token 'behavior',behavior,list
+behavioral,neurosynth,generic,methods/generic token 'behavioral',behavioral,list
+behavioral evidence,neurosynth,generic,methods/generic token 'behavioral',behavioral,list
+behavioral level,neurosynth,generic,methods/generic token 'behavioral',behavioral,list
+behavioral measures,neurosynth,generic,methods/generic token 'behavioral',behavioral,list
+behavioral performance,neurosynth,generic,methods/generic token 'behavioral',behavioral,list
+behavioral responses,neurosynth,generic,methods/generic token 'behavioral',behavioral,list
+behaviorally,neurosynth,degenerate,top-5% mask fragmented (328 components),0.665,>=0.7 in 10 largest
+behaviour,neurosynth,generic,methods/generic token 'behaviour',behaviour,list
+behavioural,neurosynth,generic,methods/generic token 'behavioural',behavioural,list
+beneficial,neurosynth,weak,peak z below threshold,4.323,5.183
+benefit,neurosynth,weak,peak z below threshold,4.941,5.183
+benefits,neurosynth,weak,peak z below threshold,4.597,5.183
+best,neurosynth,weak,peak z below threshold,3.757,5.183
+better,neurosynth,weak,peak z below threshold,4.973,5.183
+bias,neurosynth,weak,peak z below threshold,5.049,5.183
+biased,neurosynth,weak,peak z below threshold,4.985,5.183
+biases,neurosynth,degenerate,top-5% mask fragmented (307 components),0.622,>=0.7 in 10 largest
+bilaterally,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+bilinguals,neurosynth,anatomical,contains anatomical word 'lingual',lingual,list
+block,neurosynth,generic,methods/generic token 'block',block,list
+block design,neurosynth,generic,methods/generic token 'block',block,list
+blocks,neurosynth,generic,methods/generic token 'blocks',blocks,list
+blood oxygenation,neurosynth,weak,peak z below threshold,4.81,5.183
+bold,neurosynth,generic,methods/generic token 'bold',bold,list
+bold response,neurosynth,generic,methods/generic token 'bold',bold,list
+bold responses,neurosynth,generic,methods/generic token 'bold',bold,list
+bold signal,neurosynth,generic,methods/generic token 'bold',bold,list
+bold signals,neurosynth,generic,methods/generic token 'bold',bold,list
+brains,neurosynth,generic,methods/generic token 'brains',brains,list
+brainstem,neurosynth,anatomical,contains anatomical word 'brainstem',brainstem,list
+brief,neurosynth,degenerate,top-5% mask fragmented (356 components),0.641,>=0.7 in 10 largest
+broad,neurosynth,degenerate,top-5% mask fragmented (394 components),0.598,>=0.7 in 10 largest
+broader,neurosynth,degenerate,top-5% mask fragmented (347 components),0.586,>=0.7 in 10 largest
+broca,neurosynth,anatomical,contains anatomical word 'broca',broca,list
+brodmann,neurosynth,anatomical,contains anatomical word 'brodmann',brodmann,list
+brodmann ba,neurosynth,anatomical,contains anatomical word 'brodmann',brodmann,list
+calculated,neurosynth,degenerate,top-5% mask fragmented (286 components),0.648,>=0.7 in 10 largest
+callosum,neurosynth,anatomical,contains anatomical word 'callosum',callosum,list
+candidate,neurosynth,degenerate,top-5% mask fragmented (272 components),0.646,>=0.7 in 10 largest
+carried,neurosynth,weak,peak z below threshold,5.143,5.183
+case,neurosynth,weak,peak z below threshold,5.007,5.183
+cases,neurosynth,degenerate,top-5% mask fragmented (273 components),0.648,>=0.7 in 10 largest
+categorical,neurosynth,degenerate,top-5% mask fragmented (291 components),0.66,>=0.7 in 10 largest
+caudal,neurosynth,anatomical,contains anatomical word 'caudal',caudal,list
+caudate,neurosynth,anatomical,contains anatomical word 'caudate',caudate,list
+caudate nucleus,neurosynth,anatomical,contains anatomical word 'caudate',caudate,list
+causal,neurosynth,weak,peak z below threshold,3.855,5.183
+causal modeling,neurosynth,generic,methods/generic token 'modeling',modeling,list
+causality,neurosynth,weak,peak z below threshold,4.755,5.183
+cause,neurosynth,weak,peak z below threshold,4.738,5.183
+caused,neurosynth,degenerate,top-5% mask fragmented (385 components),0.591,>=0.7 in 10 largest
+causes,neurosynth,degenerate,top-5% mask fragmented (356 components),0.645,>=0.7 in 10 largest
+center,neurosynth,weak,peak z below threshold,4.79,5.183
+centered,neurosynth,weak,peak z below threshold,4.947,5.183
+central role,neurosynth,generic,methods/generic token 'role',role,list
+cerebellar,neurosynth,anatomical,contains anatomical word 'cerebell',cerebell,list
+cerebellum,neurosynth,anatomical,contains anatomical word 'cerebell',cerebell,list
+cerebral,neurosynth,anatomical,contains anatomical word 'cerebr',cerebr,list
+cerebral blood,neurosynth,anatomical,contains anatomical word 'cerebr',cerebr,list
+cerebral cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+challenge,neurosynth,weak,peak z below threshold,4.878,5.183
+challenging,neurosynth,weak,peak z below threshold,4.976,5.183
+change,neurosynth,generic,methods/generic token 'change',change,list
+changed,neurosynth,generic,methods/generic token 'changed',changed,list
+characteristic,neurosynth,generic,methods/generic token 'characteristic ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',characteristic ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+characteristics,neurosynth,generic,methods/generic token 'characteristics ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',characteristics ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+characterization,neurosynth,generic,methods/generic token 'characterization ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',characterization ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+characterize,neurosynth,generic,methods/generic token 'characterize ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',characterize ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+characterized,neurosynth,generic,methods/generic token 'characterized ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',characterized ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+characterizing,neurosynth,generic,methods/generic token 'characterizing ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',characterizing ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+childhood,neurosynth,weak,peak z below threshold,4.848,5.183
+children,neurosynth,generic,methods/generic token 'children',children,list
+children adolescents,neurosynth,generic,methods/generic token 'children',children,list
+chosen,neurosynth,degenerate,top-5% mask fragmented (340 components),0.578,>=0.7 in 10 largest
+cingulate,neurosynth,anatomical,contains anatomical word 'cingul',cingul,list
+cingulate cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cingulate cortices,neurosynth,anatomical,contains anatomical word 'cortices',cortices,list
+cingulate gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+clarify,neurosynth,weak,peak z below threshold,5.075,5.183
+classic,neurosynth,degenerate,top-5% mask fragmented (283 components),0.577,>=0.7 in 10 largest
+classified,neurosynth,degenerate,top-5% mask fragmented (344 components),0.592,>=0.7 in 10 largest
+clear,neurosynth,weak,peak z below threshold,4.657,5.183
+clearly,neurosynth,degenerate,top-5% mask fragmented (396 components),0.624,>=0.7 in 10 largest
+clinical,neurosynth,generic,methods/generic token 'clinical',clinical,list
+clinically,neurosynth,generic,methods/generic token 'clinically ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',clinically ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+close,neurosynth,weak,peak z below threshold,5.107,5.183
+closely,neurosynth,weak,peak z below threshold,5.142,5.183
+cluster,neurosynth,generic,methods/generic token 'cluster',cluster,list
+clustering,neurosynth,generic,methods/generic token 'clustering ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',clustering ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+clusters,neurosynth,generic,methods/generic token 'clusters',clusters,list
+code,neurosynth,weak,peak z below threshold,4.879,5.183
+cognitive control,neurosynth,generic,methods/generic token 'control',control,list
+cognitive function,neurosynth,generic,methods/generic token 'function',function,list
+cognitive functions,neurosynth,generic,methods/generic token 'functions',functions,list
+cognitive neuroscience,neurosynth,generic,methods/generic token 'neuroscience ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',neuroscience ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+cognitive performance,neurosynth,generic,methods/generic token 'performance',performance,list
+cognitive processes,neurosynth,generic,methods/generic token 'processes',processes,list
+cognitive task,neurosynth,generic,methods/generic token 'task',task,list
+cognitive tasks,neurosynth,generic,methods/generic token 'tasks',tasks,list
+coherence,neurosynth,weak,peak z below threshold,4.084,5.183
+cohort,neurosynth,generic,methods/generic token 'cohort',cohort,list
+collected,neurosynth,weak,peak z below threshold,4.523,5.183
+collectively,neurosynth,degenerate,top-5% mask fragmented (324 components),0.658,>=0.7 in 10 largest
+combination,neurosynth,weak,peak z below threshold,4.702,5.183
+combined,neurosynth,weak,peak z below threshold,4.598,5.183
+combining,neurosynth,weak,peak z below threshold,4.295,5.183
+common,neurosynth,generic,methods/generic token 'common',common,list
+commonly,neurosynth,generic,methods/generic token 'commonly ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',commonly ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+community,neurosynth,degenerate,top-5% mask fragmented (289 components),0.676,>=0.7 in 10 largest
+comparable,neurosynth,generic,methods/generic token 'comparable ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',comparable ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+compare,neurosynth,generic,methods/generic token 'compare ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',compare ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+comparing,neurosynth,generic,methods/generic token 'comparing ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',comparing ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+comparisons,neurosynth,generic,methods/generic token 'comparisons',comparisons,list
+complementary,neurosynth,weak,peak z below threshold,4.343,5.183
+completed,neurosynth,weak,peak z below threshold,5.047,5.183
+completely,neurosynth,degenerate,top-5% mask fragmented (302 components),0.682,>=0.7 in 10 largest
+component,neurosynth,generic,methods/generic token 'component',component,list
+component ica,neurosynth,generic,methods/generic token 'component',component,list
+components,neurosynth,generic,methods/generic token 'components',components,list
+composed,neurosynth,degenerate,top-5% mask fragmented (283 components),0.65,>=0.7 in 10 largest
+comprehensive,neurosynth,weak,peak z below threshold,5.016,5.183
+comprised,neurosynth,degenerate,top-5% mask fragmented (353 components),0.608,>=0.7 in 10 largest
+computational,neurosynth,weak,peak z below threshold,4.839,5.183
+concept,neurosynth,weak,peak z below threshold,4.332,5.183
+concerning,neurosynth,weak,peak z below threshold,4.449,5.183
+concomitant,neurosynth,weak,peak z below threshold,5.095,5.183
+condition,neurosynth,generic,methods/generic token 'condition',condition,list
+conditions,neurosynth,generic,methods/generic token 'conditions',conditions,list
+confirm,neurosynth,generic,methods/generic token 'confirm ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',confirm ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+confirmed,neurosynth,generic,methods/generic token 'confirmed ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',confirmed ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+confounding,neurosynth,weak,peak z below threshold,5.067,5.183
+connected,neurosynth,generic,methods/generic token 'connected ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',connected ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+connection,neurosynth,generic,methods/generic token 'connection',connection,list
+connections,neurosynth,generic,methods/generic token 'connections',connections,list
+connectivity,neurosynth,generic,methods/generic token 'connectivity',connectivity,list
+connectivity amygdala,neurosynth,anatomical,contains anatomical word 'amygdal',amygdal,list
+connectivity analyses,neurosynth,generic,methods/generic token 'connectivity',connectivity,list
+connectivity anterior,neurosynth,anatomical,contains anatomical word 'anterior',anterior,list
+connectivity fc,neurosynth,generic,methods/generic token 'connectivity',connectivity,list
+connectivity networks,neurosynth,generic,methods/generic token 'connectivity',connectivity,list
+connectivity patterns,neurosynth,generic,methods/generic token 'connectivity',connectivity,list
+connectivity posterior,neurosynth,anatomical,contains anatomical word 'posterior',posterior,list
+connectivity rsfc,neurosynth,generic,methods/generic token 'connectivity',connectivity,list
+connectivity using,neurosynth,generic,methods/generic token 'connectivity',connectivity,list
+consequence,neurosynth,weak,peak z below threshold,4.595,5.183
+consequences,neurosynth,weak,peak z below threshold,5.014,5.183
+consequently,neurosynth,degenerate,top-5% mask fragmented (321 components),0.688,>=0.7 in 10 largest
+consider,neurosynth,degenerate,top-5% mask fragmented (321 components),0.567,>=0.7 in 10 largest
+considerable,neurosynth,weak,peak z below threshold,4.228,5.183
+considered,neurosynth,weak,peak z below threshold,3.913,5.183
+consisted,neurosynth,weak,peak z below threshold,5.075,5.183
+consistently,neurosynth,generic,methods/generic token 'consistently ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',consistently ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+consists,neurosynth,weak,peak z below threshold,5.103,5.183
+constitute,neurosynth,weak,peak z below threshold,4.898,5.183
+constrained,neurosynth,weak,peak z below threshold,4.534,5.183
+constraints,neurosynth,degenerate,top-5% mask fragmented (316 components),0.658,>=0.7 in 10 largest
+contain,neurosynth,degenerate,top-5% mask fragmented (261 components),0.594,>=0.7 in 10 largest
+contains,neurosynth,degenerate,top-5% mask fragmented (259 components),0.593,>=0.7 in 10 largest
+contents,neurosynth,degenerate,top-5% mask fragmented (307 components),0.591,>=0.7 in 10 largest
+contingent,neurosynth,degenerate,top-5% mask fragmented (306 components),0.638,>=0.7 in 10 largest
+continuous,neurosynth,weak,peak z below threshold,4.881,5.183
+continuously,neurosynth,degenerate,top-5% mask fragmented (339 components),0.554,>=0.7 in 10 largest
+contralateral,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+contrary,neurosynth,weak,peak z below threshold,4.694,5.183
+contrast,neurosynth,generic,methods/generic token 'contrast ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contrast ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contrasted,neurosynth,generic,methods/generic token 'contrasted ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contrasted ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contrasting,neurosynth,generic,methods/generic token 'contrasting ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contrasting ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contrasts,neurosynth,generic,methods/generic token 'contrasts ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contrasts ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contribute,neurosynth,generic,methods/generic token 'contribute ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contribute ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contributed,neurosynth,generic,methods/generic token 'contributed ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contributed ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contributes,neurosynth,generic,methods/generic token 'contributes ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contributes ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contributing,neurosynth,generic,methods/generic token 'contributing ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contributing ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contribution,neurosynth,generic,methods/generic token 'contribution ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contribution ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+contributions,neurosynth,generic,methods/generic token 'contributions ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',contributions ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+control,neurosynth,generic,methods/generic token 'control',control,list
+control condition,neurosynth,generic,methods/generic token 'control',control,list
+control conditions,neurosynth,generic,methods/generic token 'control',control,list
+control group,neurosynth,generic,methods/generic token 'control',control,list
+control groups,neurosynth,generic,methods/generic token 'control',control,list
+control network,neurosynth,generic,methods/generic token 'control',control,list
+control processes,neurosynth,generic,methods/generic token 'control',control,list
+control task,neurosynth,generic,methods/generic token 'control',control,list
+controlled,neurosynth,generic,methods/generic token 'controlled ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',controlled ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+controlling,neurosynth,generic,methods/generic token 'controlling ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',controlling ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+controls,neurosynth,generic,methods/generic token 'controls',controls,list
+controls hc,neurosynth,generic,methods/generic token 'controls',controls,list
+controls hcs,neurosynth,generic,methods/generic token 'controls',controls,list
+controls using,neurosynth,generic,methods/generic token 'controls',controls,list
+conventional,neurosynth,weak,peak z below threshold,5.154,5.183
+conversely,neurosynth,degenerate,top-5% mask fragmented (372 components),0.662,>=0.7 in 10 largest
+coordinates,neurosynth,generic,methods/generic token 'coordinates',coordinates,list
+corpus,neurosynth,anatomical,contains anatomical word 'corpus',corpus,list
+corpus callosum,neurosynth,anatomical,contains anatomical word 'callosum',callosum,list
+corrected,neurosynth,generic,methods/generic token 'corrected',corrected,list
+correction,neurosynth,generic,methods/generic token 'correction',correction,list
+correlate,neurosynth,generic,methods/generic token 'correlate ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',correlate ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+correlated,neurosynth,generic,methods/generic token 'correlated',correlated,list
+correlated negatively,neurosynth,generic,methods/generic token 'correlated',correlated,list
+correlated positively,neurosynth,generic,methods/generic token 'correlated',correlated,list
+correlates,neurosynth,generic,methods/generic token 'correlates ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',correlates ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+correlating,neurosynth,generic,methods/generic token 'correlating ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',correlating ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+correlation,neurosynth,generic,methods/generic token 'correlation',correlation,list
+correlation analyses,neurosynth,generic,methods/generic token 'correlation',correlation,list
+correlations,neurosynth,generic,methods/generic token 'correlations',correlations,list
+corresponded,neurosynth,degenerate,top-5% mask fragmented (305 components),0.673,>=0.7 in 10 largest
+corresponding,neurosynth,weak,peak z below threshold,4.683,5.183
+cortex acc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex amygdala,neurosynth,anatomical,contains anatomical word 'amygdal',amygdal,list
+cortex anterior,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex ba,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex bilaterally,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex cerebellum,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex dacc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex dlpfc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex dmpfc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex dorsal,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex dorsolateral,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex frontal,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex hippocampus,neurosynth,anatomical,contains anatomical word 'hippocamp',hippocamp,list
+cortex inferior,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex insula,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+cortex involved,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex lateral,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex m1,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex medial,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex middle,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex mpfc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex ofc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex parietal,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex pcc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex pfc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex posterior,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex ppc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex precuneus,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex suggest,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex superior,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex supplementary,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex thalamus,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex ventral,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex vlpfc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortex vmpfc,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+cortical,neurosynth,generic,methods/generic token 'cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+cortical involved,neurosynth,generic,methods/generic token 'cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+cortical network,neurosynth,generic,methods/generic token 'cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+cortical networks,neurosynth,generic,methods/generic token 'cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+cortical subcortical,neurosynth,anatomical,contains anatomical word 'subcortic',subcortic,list
+cortical thickness,neurosynth,generic,methods/generic token 'cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',cortical ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+cortices,neurosynth,anatomical,contains anatomical word 'cortices',cortices,list
+cortico,neurosynth,generic,methods/generic token 'cortico ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',cortico ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+coupled,neurosynth,generic,methods/generic token 'coupled ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',coupled ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+coupling,neurosynth,generic,methods/generic token 'coupling',coupling,list
+course,neurosynth,weak,peak z below threshold,4.465,5.183
+criteria,neurosynth,degenerate,top-5% mask fragmented (304 components),0.651,>=0.7 in 10 largest
+critical,neurosynth,generic,methods/generic token 'critical',critical,list
+critical role,neurosynth,generic,methods/generic token 'critical',critical,list
+cross,neurosynth,generic,methods/generic token 'cross',cross,list
+cross modal,neurosynth,generic,methods/generic token 'cross',cross,list
+cross sectional,neurosynth,generic,methods/generic token 'cross',cross,list
+crucial,neurosynth,degenerate,top-5% mask fragmented (388 components),0.558,>=0.7 in 10 largest
+crucial role,neurosynth,generic,methods/generic token 'role',role,list
+crus,neurosynth,anatomical,contains anatomical word 'crus',crus,list
+cuneus,neurosynth,anatomical,contains anatomical word 'cuneus',cuneus,list
+current,neurosynth,generic,methods/generic token 'current',current,list
+current functional,neurosynth,generic,methods/generic token 'current',current,list
+currently,neurosynth,generic,methods/generic token 'currently ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',currently ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+dacc,neurosynth,anatomical,contains anatomical word 'dacc',dacc,list
+daily,neurosynth,degenerate,top-5% mask fragmented (292 components),0.666,>=0.7 in 10 largest
+daily life,neurosynth,weak,peak z below threshold,4.776,5.183
+dataset,neurosynth,generic,methods/generic token 'dataset',dataset,list
+datasets,neurosynth,generic,methods/generic token 'datasets',datasets,list
+day,neurosynth,generic,methods/generic token 'day',day,list
+days,neurosynth,generic,methods/generic token 'days',days,list
+deactivated,neurosynth,generic,methods/generic token 'deactivated ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',deactivated ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+deactivation,neurosynth,generic,methods/generic token 'deactivation ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',deactivation ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+deactivations,neurosynth,generic,methods/generic token 'deactivations ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',deactivations ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+decision task,neurosynth,generic,methods/generic token 'task',task,list
+decreases,neurosynth,generic,methods/generic token 'decreases',decreases,list
+decreasing,neurosynth,generic,methods/generic token 'decreasing ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',decreasing ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+default network,neurosynth,generic,methods/generic token 'network',network,list
+deficient,neurosynth,weak,peak z below threshold,4.778,5.183
+defined,neurosynth,weak,peak z below threshold,4.411,5.183
+degree,neurosynth,weak,peak z below threshold,4.261,5.183
+delayed,neurosynth,weak,peak z below threshold,5.068,5.183
+demanding,neurosynth,weak,peak z below threshold,5.145,5.183
+demonstrate,neurosynth,generic,methods/generic token 'demonstrate',demonstrate,list
+demonstrated,neurosynth,generic,methods/generic token 'demonstrated',demonstrated,list
+demonstrates,neurosynth,generic,methods/generic token 'demonstrates',demonstrates,list
+demonstrating,neurosynth,generic,methods/generic token 'demonstrating ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',demonstrating ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+depend,neurosynth,weak,peak z below threshold,4.665,5.183
+dependence,neurosynth,weak,peak z below threshold,4.657,5.183
+depends,neurosynth,weak,peak z below threshold,4.432,5.183
+depicting,neurosynth,degenerate,top-5% mask fragmented (241 components),0.686,>=0.7 in 10 largest
+derived,neurosynth,degenerate,top-5% mask fragmented (337 components),0.635,>=0.7 in 10 largest
+design,neurosynth,generic,methods/generic token 'design ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',design ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+designed,neurosynth,generic,methods/generic token 'designed ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',designed ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+designs,neurosynth,generic,methods/generic token 'designs ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',designs ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+detect,neurosynth,weak,peak z below threshold,4.301,5.183
+detected,neurosynth,weak,peak z below threshold,5.173,5.183
+detecting,neurosynth,weak,peak z below threshold,5.078,5.183
+detection,neurosynth,weak,peak z below threshold,5.104,5.183
+detection task,neurosynth,generic,methods/generic token 'task',task,list
+determine,neurosynth,generic,methods/generic token 'determine ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',determine ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+determined,neurosynth,generic,methods/generic token 'determined ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',determined ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+determining,neurosynth,generic,methods/generic token 'determining ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',determining ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+develop,neurosynth,degenerate,top-5% mask fragmented (333 components),0.646,>=0.7 in 10 largest
+developed,neurosynth,weak,peak z below threshold,4.391,5.183
+developing,neurosynth,weak,peak z below threshold,4.813,5.183
+development,neurosynth,weak,peak z below threshold,4.717,5.183
+diagnosed,neurosynth,generic,methods/generic token 'diagnosed ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',diagnosed ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+diagnosis,neurosynth,generic,methods/generic token 'diagnosis ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',diagnosis ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+diagnostic,neurosynth,generic,methods/generic token 'diagnostic ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',diagnostic ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+did differ,neurosynth,generic,methods/generic token 'differ ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differ ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differ,neurosynth,generic,methods/generic token 'differ ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differ ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differed,neurosynth,generic,methods/generic token 'differed ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differed ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+difference,neurosynth,generic,methods/generic token 'difference',difference,list
+differential,neurosynth,generic,methods/generic token 'differential ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differential ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differentially,neurosynth,generic,methods/generic token 'differentially ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differentially ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differentiate,neurosynth,generic,methods/generic token 'differentiate ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differentiate ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differentiated,neurosynth,generic,methods/generic token 'differentiated ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differentiated ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differentiation,neurosynth,generic,methods/generic token 'differentiation ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differentiation ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differently,neurosynth,generic,methods/generic token 'differently ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differently ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differing,neurosynth,generic,methods/generic token 'differing ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differing ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+differs,neurosynth,generic,methods/generic token 'differs ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',differs ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+difficult,neurosynth,weak,peak z below threshold,5.083,5.183
+diffusion,neurosynth,generic,methods/generic token 'diffusion ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/',diffusion ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/,list
+diffusion tensor,neurosynth,generic,methods/generic token 'diffusion ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/',diffusion ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/,list
+dimensions,neurosynth,weak,peak z below threshold,4.931,5.183
+diminished,neurosynth,generic,methods/generic token 'diminished ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',diminished ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+direct,neurosynth,weak,peak z below threshold,4.852,5.183
+direct evidence,neurosynth,generic,methods/generic token 'evidence',evidence,list
+directly,neurosynth,weak,peak z below threshold,5.032,5.183
+discrete,neurosynth,degenerate,top-5% mask fragmented (329 components),0.687,>=0.7 in 10 largest
+discriminate,neurosynth,weak,peak z below threshold,4.948,5.183
+discriminated,neurosynth,degenerate,top-5% mask fragmented (306 components),0.619,>=0.7 in 10 largest
+discrimination task,neurosynth,generic,methods/generic token 'task',task,list
+discussion,neurosynth,degenerate,top-5% mask fragmented (281 components),0.622,>=0.7 in 10 largest
+disentangle,neurosynth,weak,peak z below threshold,5.156,5.183
+disorder adhd,neurosynth,degenerate,top-5% mask fragmented (318 components),0.68,>=0.7 in 10 largest
+disorder ptsd,neurosynth,weak,peak z below threshold,4.768,5.183
+disruption,neurosynth,weak,peak z below threshold,5.168,5.183
+dissociated,neurosynth,degenerate,top-5% mask fragmented (302 components),0.695,>=0.7 in 10 largest
+distinction,neurosynth,generic,methods/generic token 'distinction ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',distinction ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+distinguish,neurosynth,weak,peak z below threshold,4.655,5.183
+distributed,neurosynth,generic,methods/generic token 'distributed ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',distributed ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+distributed network,neurosynth,generic,methods/generic token 'distributed ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',distributed ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+distribution,neurosynth,generic,methods/generic token 'distribution ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',distribution ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+diverse,neurosynth,degenerate,top-5% mask fragmented (357 components),0.598,>=0.7 in 10 largest
+dlpfc,neurosynth,anatomical,contains anatomical word 'pfc',pfc,list
+dmpfc,neurosynth,anatomical,contains anatomical word 'pfc',pfc,list
+documented,neurosynth,degenerate,top-5% mask fragmented (331 components),0.68,>=0.7 in 10 largest
+does,neurosynth,weak,peak z below threshold,4.674,5.183
+domain general,neurosynth,generic,methods/generic token 'general',general,list
+domains,neurosynth,weak,peak z below threshold,5.063,5.183
+dorsal,neurosynth,anatomical,contains anatomical word 'dorsal',dorsal,list
+dorsal anterior,neurosynth,anatomical,contains anatomical word 'dorsal',dorsal,list
+dorsal attention,neurosynth,anatomical,contains anatomical word 'dorsal',dorsal,list
+dorsal medial,neurosynth,anatomical,contains anatomical word 'dorsal',dorsal,list
+dorsal premotor,neurosynth,anatomical,contains anatomical word 'premotor',premotor,list
+dorsal striatum,neurosynth,anatomical,contains anatomical word 'striat',striat,list
+dorsal ventral,neurosynth,anatomical,contains anatomical word 'dorsal',dorsal,list
+dorsolateral,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+dorsolateral pfc,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+dorsolateral prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+dorsomedial,neurosynth,anatomical,contains anatomical word 'medial',medial,list
+dorsomedial prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+dose,neurosynth,generic,methods/generic token 'dose',dose,list
+driven,neurosynth,weak,peak z below threshold,4.759,5.183
+driving,neurosynth,weak,peak z below threshold,4.801,5.183
+drug,neurosynth,generic,methods/generic token 'drug',drug,list
+drugs,neurosynth,generic,methods/generic token 'drugs',drugs,list
+dti,neurosynth,generic,methods/generic token 'dti',dti,list
+duration,neurosynth,weak,peak z below threshold,4.488,5.183
+dynamic,neurosynth,generic,methods/generic token 'dynamic ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',dynamic ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+dynamic causal,neurosynth,generic,methods/generic token 'dynamic ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',dynamic ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+dynamically,neurosynth,generic,methods/generic token 'dynamically ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',dynamically ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+dynamics,neurosynth,generic,methods/generic token 'dynamics ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',dynamics ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+dysfunctions,neurosynth,degenerate,top-5% mask fragmented (317 components),0.628,>=0.7 in 10 largest
+earlier,neurosynth,weak,peak z below threshold,5.001,5.183
+early,neurosynth,weak,peak z below threshold,5.105,5.183
+eeg,neurosynth,generic,methods/generic token 'eeg',eeg,list
+effect,neurosynth,generic,methods/generic token 'effect',effect,list
+effective,neurosynth,generic,methods/generic token 'effective',effective,list
+effective connectivity,neurosynth,generic,methods/generic token 'effective',effective,list
+effectively,neurosynth,generic,methods/generic token 'effectively ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/',effectively ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/,list
+effects,neurosynth,generic,methods/generic token 'effects',effects,list
+elderly,neurosynth,generic,methods/generic token 'elderly',elderly,list
+electroencephalography,neurosynth,weak,peak z below threshold,4.842,5.183
+electroencephalography eeg,neurosynth,generic,methods/generic token 'eeg',eeg,list
+elements,neurosynth,degenerate,top-5% mask fragmented (316 components),0.69,>=0.7 in 10 largest
+elevated,neurosynth,generic,methods/generic token 'elevated ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',elevated ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+elicit,neurosynth,weak,peak z below threshold,4.872,5.183
+elicits,neurosynth,degenerate,top-5% mask fragmented (325 components),0.671,>=0.7 in 10 largest
+elucidated,neurosynth,weak,peak z below threshold,4.759,5.183
+elusive,neurosynth,weak,peak z below threshold,4.308,5.183
+emerged,neurosynth,degenerate,top-5% mask fragmented (328 components),0.694,>=0.7 in 10 largest
+emergence,neurosynth,degenerate,top-5% mask fragmented (299 components),0.631,>=0.7 in 10 largest
+emission,neurosynth,generic,methods/generic token 'emission',emission,list
+emission tomography,neurosynth,generic,methods/generic token 'emission',emission,list
+emotional responses,neurosynth,generic,methods/generic token 'responses',responses,list
+emotional stimuli,neurosynth,generic,methods/generic token 'stimuli',stimuli,list
+emphasize,neurosynth,weak,peak z below threshold,5.171,5.183
+empirical,neurosynth,weak,peak z below threshold,4.893,5.183
+employed,neurosynth,weak,peak z below threshold,4.705,5.183
+employing,neurosynth,degenerate,top-5% mask fragmented (344 components),0.618,>=0.7 in 10 largest
+enable,neurosynth,degenerate,top-5% mask fragmented (380 components),0.598,>=0.7 in 10 largest
+engages,neurosynth,degenerate,top-5% mask fragmented (341 components),0.609,>=0.7 in 10 largest
+engaging,neurosynth,degenerate,top-5% mask fragmented (364 components),0.66,>=0.7 in 10 largest
+enhance,neurosynth,generic,methods/generic token 'enhance ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',enhance ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+enhancement,neurosynth,generic,methods/generic token 'enhancement ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',enhancement ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+enhances,neurosynth,generic,methods/generic token 'enhances ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',enhances ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+enhancing,neurosynth,generic,methods/generic token 'enhancing ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',enhancing ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+episode,neurosynth,weak,peak z below threshold,4.665,5.183
+equally,neurosynth,degenerate,top-5% mask fragmented (341 components),0.699,>=0.7 in 10 largest
+erp,neurosynth,generic,methods/generic token 'erp',erp,list
+especially,neurosynth,degenerate,top-5% mask fragmented (376 components),0.659,>=0.7 in 10 largest
+essential,neurosynth,weak,peak z below threshold,5.019,5.183
+establish,neurosynth,degenerate,top-5% mask fragmented (329 components),0.597,>=0.7 in 10 largest
+established,neurosynth,weak,peak z below threshold,5.111,5.183
+estimate,neurosynth,generic,methods/generic token 'estimate ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',estimate ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+estimated,neurosynth,generic,methods/generic token 'estimated ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',estimated ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+estimates,neurosynth,generic,methods/generic token 'estimates ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',estimates ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+estimation,neurosynth,generic,methods/generic token 'estimation ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',estimation ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+et,neurosynth,degenerate,top-5% mask fragmented (325 components),0.682,>=0.7 in 10 largest
+et al,neurosynth,degenerate,top-5% mask fragmented (336 components),0.696,>=0.7 in 10 largest
+evaluate,neurosynth,generic,methods/generic token 'evaluate ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',evaluate ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+evaluated,neurosynth,generic,methods/generic token 'evaluated ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',evaluated ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+evaluating,neurosynth,generic,methods/generic token 'evaluating ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',evaluating ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+evaluation,neurosynth,generic,methods/generic token 'evaluation ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',evaluation ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+evaluations,neurosynth,generic,methods/generic token 'evaluations ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',evaluations ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+event,neurosynth,generic,methods/generic token 'event',event,list
+event design,neurosynth,generic,methods/generic token 'event',event,list
+event functional,neurosynth,generic,methods/generic token 'event',event,list
+event potential,neurosynth,generic,methods/generic token 'event',event,list
+event potentials,neurosynth,generic,methods/generic token 'event',event,list
+events,neurosynth,generic,methods/generic token 'events',events,list
+everyday,neurosynth,degenerate,top-5% mask fragmented (313 components),0.689,>=0.7 in 10 largest
+everyday life,neurosynth,degenerate,top-5% mask fragmented (331 components),0.659,>=0.7 in 10 largest
+evidence,neurosynth,generic,methods/generic token 'evidence',evidence,list
+evidence suggests,neurosynth,generic,methods/generic token 'evidence',evidence,list
+evidenced,neurosynth,generic,methods/generic token 'evidenced ~ /^(result|finding|evidence|data|sample|cohort|group|popul)/',evidenced ~ /^(result|finding|evidence|data|sample|cohort|group|popul)/,list
+evident,neurosynth,weak,peak z below threshold,4.99,5.183
+evoke,neurosynth,degenerate,top-5% mask fragmented (333 components),0.683,>=0.7 in 10 largest
+evolution,neurosynth,degenerate,top-5% mask fragmented (284 components),0.599,>=0.7 in 10 largest
+examination,neurosynth,generic,methods/generic token 'examination ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',examination ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+examining,neurosynth,generic,methods/generic token 'examining ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',examining ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+example,neurosynth,weak,peak z below threshold,4.802,5.183
+exclusively,neurosynth,degenerate,top-5% mask fragmented (331 components),0.64,>=0.7 in 10 largest
+executive control,neurosynth,generic,methods/generic token 'control',control,list
+executive function,neurosynth,generic,methods/generic token 'function',function,list
+executive functions,neurosynth,generic,methods/generic token 'functions',functions,list
+exert,neurosynth,degenerate,top-5% mask fragmented (307 components),0.643,>=0.7 in 10 largest
+exhibit,neurosynth,weak,peak z below threshold,4.973,5.183
+exhibited,neurosynth,weak,peak z below threshold,5.044,5.183
+exhibited greater,neurosynth,generic,methods/generic token 'greater',greater,list
+exist,neurosynth,degenerate,top-5% mask fragmented (351 components),0.682,>=0.7 in 10 largest
+existence,neurosynth,degenerate,top-5% mask fragmented (300 components),0.69,>=0.7 in 10 largest
+experiment,neurosynth,generic,methods/generic token 'experiment ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',experiment ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+experimental,neurosynth,generic,methods/generic token 'experimental ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',experimental ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+experimental conditions,neurosynth,generic,methods/generic token 'experimental ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',experimental ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+experimentally,neurosynth,generic,methods/generic token 'experimentally ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',experimentally ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+experiments,neurosynth,generic,methods/generic token 'experiments ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',experiments ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+explain,neurosynth,weak,peak z below threshold,5.039,5.183
+explained,neurosynth,weak,peak z below threshold,4.055,5.183
+explicitly,neurosynth,degenerate,top-5% mask fragmented (323 components),0.551,>=0.7 in 10 largest
+exploration,neurosynth,generic,methods/generic token 'exploration ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',exploration ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+exploratory,neurosynth,generic,methods/generic token 'exploratory ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',exploratory ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+explore,neurosynth,generic,methods/generic token 'explore ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',explore ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+explored,neurosynth,generic,methods/generic token 'explored ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',explored ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+exploring,neurosynth,generic,methods/generic token 'exploring ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',exploring ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+exposure,neurosynth,weak,peak z below threshold,4.721,5.183
+extend,neurosynth,weak,peak z below threshold,5.176,5.183
+extends,neurosynth,degenerate,top-5% mask fragmented (311 components),0.692,>=0.7 in 10 largest
+extensively,neurosynth,degenerate,top-5% mask fragmented (353 components),0.669,>=0.7 in 10 largest
+external,neurosynth,weak,peak z below threshold,4.768,5.183
+extract,neurosynth,degenerate,top-5% mask fragmented (293 components),0.648,>=0.7 in 10 largest
+extrastriate,neurosynth,anatomical,contains anatomical word 'striat',striat,list
+eye field,neurosynth,anatomical,contains anatomical word 'eye field',eye field,list
+eye fields,neurosynth,anatomical,contains anatomical word 'eye field',eye field,list
+fa,neurosynth,generic,methods/generic token 'fa',fa,list
+face ffa,neurosynth,anatomical,contains anatomical word 'ffa',ffa,list
+facilitate,neurosynth,weak,peak z below threshold,5.044,5.183
+facilitated,neurosynth,weak,peak z below threshold,5.17,5.183
+facilitates,neurosynth,degenerate,top-5% mask fragmented (303 components),0.548,>=0.7 in 10 largest
+factor,neurosynth,generic,methods/generic token 'factor',factor,list
+factorial,neurosynth,generic,methods/generic token 'factorial ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/',factorial ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/,list
+factorial design,neurosynth,generic,methods/generic token 'factorial ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/',factorial ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/,list
+factors,neurosynth,generic,methods/generic token 'factors',factors,list
+failed,neurosynth,degenerate,top-5% mask fragmented (333 components),0.602,>=0.7 in 10 largest
+failure,neurosynth,weak,peak z below threshold,4.923,5.183
+fasciculus,neurosynth,anatomical,contains anatomical word 'fasciculus',fasciculus,list
+feature,neurosynth,generic,methods/generic token 'feature',feature,list
+features,neurosynth,generic,methods/generic token 'features',features,list
+female,neurosynth,generic,methods/generic token 'female',female,list
+females,neurosynth,generic,methods/generic token 'females',females,list
+ffa,neurosynth,anatomical,contains anatomical word 'ffa',ffa,list
+final,neurosynth,degenerate,top-5% mask fragmented (319 components),0.611,>=0.7 in 10 largest
+finally,neurosynth,weak,peak z below threshold,4.855,5.183
+fine,neurosynth,weak,peak z below threshold,4.597,5.183
+fixed,neurosynth,weak,peak z below threshold,4.897,5.183
+focal,neurosynth,generic,methods/generic token 'focal ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',focal ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+foci,neurosynth,generic,methods/generic token 'foci',foci,list
+focus,neurosynth,degenerate,top-5% mask fragmented (417 components),0.53,>=0.7 in 10 largest
+followed,neurosynth,weak,peak z below threshold,4.726,5.183
+following,neurosynth,generic,methods/generic token 'following',following,list
+formed,neurosynth,degenerate,top-5% mask fragmented (310 components),0.593,>=0.7 in 10 largest
+forward,neurosynth,weak,peak z below threshold,4.768,5.183
+fourteen,neurosynth,degenerate,top-5% mask fragmented (312 components),0.697,>=0.7 in 10 largest
+fractional,neurosynth,generic,methods/generic token 'fractional',fractional,list
+fractional anisotropy,neurosynth,generic,methods/generic token 'fractional',fractional,list
+free,neurosynth,weak,peak z below threshold,5.176,5.183
+frequency,neurosynth,weak,peak z below threshold,4.458,5.183
+frequent,neurosynth,weak,peak z below threshold,4.952,5.183
+frequently,neurosynth,degenerate,top-5% mask fragmented (355 components),0.656,>=0.7 in 10 largest
+frontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+frontal cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+frontal cortices,neurosynth,anatomical,contains anatomical word 'cortices',cortices,list
+frontal eye,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+frontal gyri,neurosynth,anatomical,contains anatomical word 'gyri',gyri,list
+frontal gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+frontal lobe,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+frontal lobes,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+frontal operculum,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+frontal parietal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+frontal temporal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+fronto,neurosynth,anatomical,contains anatomical word 'fronto',fronto,list
+fronto parietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+fronto striatal,neurosynth,anatomical,contains anatomical word 'striat',striat,list
+fronto temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+frontoparietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+frontoparietal network,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+frontopolar,neurosynth,anatomical,contains anatomical word 'fronto',fronto,list
+frontotemporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+fully,neurosynth,weak,peak z below threshold,4.159,5.183
+function,neurosynth,generic,methods/generic token 'function',function,list
+functional abnormalities,neurosynth,generic,methods/generic token 'functional',functional,list
+functional connections,neurosynth,generic,methods/generic token 'functional',functional,list
+functional connectivity,neurosynth,generic,methods/generic token 'functional',functional,list
+functional coupling,neurosynth,generic,methods/generic token 'functional',functional,list
+functional magnetic,neurosynth,generic,methods/generic token 'functional',functional,list
+functional network,neurosynth,generic,methods/generic token 'functional',functional,list
+functional networks,neurosynth,generic,methods/generic token 'functional',functional,list
+functional neuroanatomy,neurosynth,generic,methods/generic token 'functional',functional,list
+functional organization,neurosynth,generic,methods/generic token 'functional',functional,list
+functional role,neurosynth,generic,methods/generic token 'functional',functional,list
+functional structural,neurosynth,generic,methods/generic token 'functional',functional,list
+functionally,neurosynth,generic,methods/generic token 'functionally ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/',functionally ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/,list
+functionally connected,neurosynth,generic,methods/generic token 'functionally ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/',functionally ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/,list
+functioning,neurosynth,generic,methods/generic token 'functioning ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/',functioning ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/,list
+functions,neurosynth,generic,methods/generic token 'functions',functions,list
+fundamental,neurosynth,weak,peak z below threshold,4.312,5.183
+furthermore,neurosynth,generic,methods/generic token 'furthermore',furthermore,list
+fusiform,neurosynth,anatomical,contains anatomical word 'fusiform',fusiform,list
+fusiform face,neurosynth,anatomical,contains anatomical word 'fusiform',fusiform,list
+fusiform gyri,neurosynth,anatomical,contains anatomical word 'gyri',gyri,list
+fusiform gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+ganglia,neurosynth,anatomical,contains anatomical word 'ganglia',ganglia,list
+gap,neurosynth,degenerate,top-5% mask fragmented (311 components),0.633,>=0.7 in 10 largest
+gender,neurosynth,weak,peak z below threshold,4.429,5.183
+gene,neurosynth,weak,peak z below threshold,4.612,5.183
+general,neurosynth,generic,methods/generic token 'general',general,list
+general linear,neurosynth,generic,methods/generic token 'general',general,list
+generalized,neurosynth,generic,methods/generic token 'generalized ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',generalized ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+generally,neurosynth,generic,methods/generic token 'generally ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',generally ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+generate,neurosynth,weak,peak z below threshold,5.065,5.183
+generated,neurosynth,weak,peak z below threshold,4.765,5.183
+generating,neurosynth,weak,peak z below threshold,4.943,5.183
+genetic risk,neurosynth,weak,peak z below threshold,4.601,5.183
+genotype,neurosynth,weak,peak z below threshold,5.038,5.183
+given,neurosynth,weak,peak z below threshold,4.61,5.183
+global,neurosynth,generic,methods/generic token 'global ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',global ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+globus pallidus,neurosynth,anatomical,contains anatomical word 'pallid',pallid,list
+gm,neurosynth,anatomical,contains anatomical word 'gm',gm,list
+gm volume,neurosynth,anatomical,contains anatomical word 'gm',gm,list
+granger,neurosynth,weak,peak z below threshold,4.892,5.183
+graph,neurosynth,degenerate,top-5% mask fragmented (236 components),0.676,>=0.7 in 10 largest
+gray matter,neurosynth,anatomical,contains anatomical word 'gray matter',gray matter,list
+great,neurosynth,weak,peak z below threshold,4.848,5.183
+greater,neurosynth,generic,methods/generic token 'greater',greater,list
+greater extent,neurosynth,generic,methods/generic token 'greater',greater,list
+greatest,neurosynth,degenerate,top-5% mask fragmented (302 components),0.674,>=0.7 in 10 largest
+grey matter,neurosynth,anatomical,contains anatomical word 'grey matter',grey matter,list
+group,neurosynth,generic,methods/generic token 'group',group,list
+group comparisons,neurosynth,generic,methods/generic token 'group',group,list
+group healthy,neurosynth,generic,methods/generic token 'group',group,list
+group level,neurosynth,generic,methods/generic token 'group',group,list
+groups,neurosynth,generic,methods/generic token 'groups',groups,list
+growing,neurosynth,degenerate,top-5% mask fragmented (342 components),0.621,>=0.7 in 10 largest
+guide,neurosynth,degenerate,top-5% mask fragmented (350 components),0.604,>=0.7 in 10 largest
+gyri,neurosynth,anatomical,contains anatomical word 'gyri',gyri,list
+gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus anterior,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus ba,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus cerebellum,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus ifg,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus inferior,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus insula,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+gyrus medial,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus mfg,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus middle,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus posterior,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus precuneus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus stg,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+gyrus superior,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+half,neurosynth,degenerate,top-5% mask fragmented (320 components),0.695,>=0.7 in 10 largest
+handedness,neurosynth,degenerate,top-5% mask fragmented (320 components),0.568,>=0.7 in 10 largest
+having,neurosynth,weak,peak z below threshold,4.278,5.183
+hc,neurosynth,weak,peak z below threshold,5.041,5.183
+hcs,neurosynth,weak,peak z below threshold,4.552,5.183
+head,neurosynth,degenerate,top-5% mask fragmented (278 components),0.655,>=0.7 in 10 largest
+health,neurosynth,weak,peak z below threshold,5.041,5.183
+healthy,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy adults,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy control,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy controls,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy handed,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy human,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy individuals,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy male,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy volunteers,neurosynth,generic,methods/generic token 'healthy',healthy,list
+healthy young,neurosynth,generic,methods/generic token 'healthy',healthy,list
+help,neurosynth,weak,peak z below threshold,4.533,5.183
+hemisphere,neurosynth,generic,methods/generic token 'hemisphere',hemisphere,list
+hemispheres,neurosynth,generic,methods/generic token 'hemispheres',hemispheres,list
+hemispheric,neurosynth,generic,methods/generic token 'hemispheric',hemispheric,list
+hemodynamic response,neurosynth,generic,methods/generic token 'response',response,list
+hemodynamic responses,neurosynth,generic,methods/generic token 'responses',responses,list
+heschl,neurosynth,anatomical,contains anatomical word 'heschl',heschl,list
+heschl gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+heterogeneous,neurosynth,weak,peak z below threshold,5.009,5.183
+high,neurosynth,generic,methods/generic token 'high',high,list
+high frequency,neurosynth,generic,methods/generic token 'high',high,list
+high functioning,neurosynth,generic,methods/generic token 'high',high,list
+high level,neurosynth,generic,methods/generic token 'high',high,list
+high low,neurosynth,generic,methods/generic token 'high',high,list
+high resolution,neurosynth,generic,methods/generic token 'high',high,list
+high risk,neurosynth,generic,methods/generic token 'high',high,list
+higher,neurosynth,generic,methods/generic token 'higher',higher,list
+higher level,neurosynth,generic,methods/generic token 'higher',higher,list
+higher levels,neurosynth,generic,methods/generic token 'higher',higher,list
+higher order,neurosynth,generic,methods/generic token 'higher',higher,list
+highest,neurosynth,weak,peak z below threshold,4.382,5.183
+highlights,neurosynth,degenerate,top-5% mask fragmented (345 components),0.658,>=0.7 in 10 largest
+highly,neurosynth,weak,peak z below threshold,4.777,5.183
+hippocampal,neurosynth,anatomical,contains anatomical word 'hippocamp',hippocamp,list
+hippocampus,neurosynth,anatomical,contains anatomical word 'hippocamp',hippocamp,list
+hoc,neurosynth,weak,peak z below threshold,3.687,5.183
+hum,neurosynth,weak,peak z below threshold,4.796,5.183
+hum mapp,neurosynth,weak,peak z below threshold,4.682,5.183
+hyperactivation,neurosynth,degenerate,top-5% mask fragmented (331 components),0.604,>=0.7 in 10 largest
+hyperactivity disorder,neurosynth,degenerate,top-5% mask fragmented (294 components),0.691,>=0.7 in 10 largest
+hypothalamus,neurosynth,anatomical,contains anatomical word 'thalam',thalam,list
+hypotheses,neurosynth,degenerate,top-5% mask fragmented (337 components),0.63,>=0.7 in 10 largest
+hypothesized,neurosynth,degenerate,top-5% mask fragmented (385 components),0.634,>=0.7 in 10 largest
+hz,neurosynth,generic,methods/generic token 'hz',hz,list
+idea,neurosynth,weak,peak z below threshold,5.165,5.183
+identification,neurosynth,generic,methods/generic token 'identification ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',identification ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+identified,neurosynth,generic,methods/generic token 'identified ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',identified ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+identify,neurosynth,generic,methods/generic token 'identify ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',identify ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+identifying,neurosynth,generic,methods/generic token 'identifying ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',identifying ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+ifg,neurosynth,anatomical,contains anatomical word 'ifg',ifg,list
+illustrate,neurosynth,degenerate,top-5% mask fragmented (300 components),0.696,>=0.7 in 10 largest
+image,neurosynth,generic,methods/generic token 'image',image,list
+images,neurosynth,generic,methods/generic token 'images',images,list
+images acquired,neurosynth,generic,methods/generic token 'images',images,list
+imagine,neurosynth,generic,methods/generic token 'imagine ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',imagine ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+imagined,neurosynth,generic,methods/generic token 'imagined ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',imagined ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+immediate,neurosynth,degenerate,top-5% mask fragmented (302 components),0.68,>=0.7 in 10 largest
+immediately,neurosynth,degenerate,top-5% mask fragmented (313 components),0.59,>=0.7 in 10 largest
+impairments,neurosynth,degenerate,top-5% mask fragmented (343 components),0.659,>=0.7 in 10 largest
+implicate,neurosynth,generic,methods/generic token 'implicate ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',implicate ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+implicated,neurosynth,generic,methods/generic token 'implicated ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',implicated ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+implications,neurosynth,generic,methods/generic token 'implications ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',implications ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+implications understanding,neurosynth,generic,methods/generic token 'implications ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',implications ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+imply,neurosynth,weak,peak z below threshold,5.049,5.183
+importance,neurosynth,weak,peak z below threshold,4.766,5.183
+important,neurosynth,generic,methods/generic token 'important',important,list
+important role,neurosynth,generic,methods/generic token 'important',important,list
+importantly,neurosynth,weak,peak z below threshold,4.79,5.183
+improve,neurosynth,weak,peak z below threshold,4.413,5.183
+improved,neurosynth,weak,peak z below threshold,4.771,5.183
+improvement,neurosynth,weak,peak z below threshold,4.909,5.183
+improves,neurosynth,weak,peak z below threshold,4.372,5.183
+include,neurosynth,degenerate,top-5% mask fragmented (392 components),0.678,>=0.7 in 10 largest
+includes,neurosynth,degenerate,top-5% mask fragmented (331 components),0.661,>=0.7 in 10 largest
+inconsistent,neurosynth,weak,peak z below threshold,5.086,5.183
+incorrect,neurosynth,degenerate,top-5% mask fragmented (326 components),0.666,>=0.7 in 10 largest
+increases,neurosynth,generic,methods/generic token 'increases',increases,list
+increasing,neurosynth,generic,methods/generic token 'increasing ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',increasing ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+increasingly,neurosynth,generic,methods/generic token 'increasingly ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',increasingly ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+independent component,neurosynth,generic,methods/generic token 'component',component,list
+independently,neurosynth,degenerate,top-5% mask fragmented (335 components),0.575,>=0.7 in 10 largest
+indexed,neurosynth,degenerate,top-5% mask fragmented (311 components),0.647,>=0.7 in 10 largest
+indicate,neurosynth,generic,methods/generic token 'indicate',indicate,list
+indicated,neurosynth,generic,methods/generic token 'indicated',indicated,list
+indicates,neurosynth,generic,methods/generic token 'indicates',indicates,list
+indicating,neurosynth,generic,methods/generic token 'indicating',indicating,list
+indices,neurosynth,weak,peak z below threshold,5.182,5.183
+individual,neurosynth,generic,methods/generic token 'individual ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',individual ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+individual variability,neurosynth,generic,methods/generic token 'individual ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',individual ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+individually,neurosynth,generic,methods/generic token 'individually ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',individually ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+individuals,neurosynth,generic,methods/generic token 'individuals',individuals,list
+induce,neurosynth,weak,peak z below threshold,4.486,5.183
+induces,neurosynth,weak,peak z below threshold,5.155,5.183
+inferior,neurosynth,anatomical,contains anatomical word 'inferior',inferior,list
+inferior frontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+inferior middle,neurosynth,anatomical,contains anatomical word 'inferior',inferior,list
+inferior occipital,neurosynth,anatomical,contains anatomical word 'occipital',occipital,list
+inferior parietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+inferior prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+inferior superior,neurosynth,anatomical,contains anatomical word 'inferior',inferior,list
+inferior temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+influence,neurosynth,weak,peak z below threshold,4.457,5.183
+influenced,neurosynth,weak,peak z below threshold,3.941,5.183
+influences,neurosynth,weak,peak z below threshold,5.149,5.183
+inhibitory control,neurosynth,generic,methods/generic token 'control',control,list
+initial,neurosynth,weak,peak z below threshold,4.833,5.183
+initially,neurosynth,degenerate,top-5% mask fragmented (362 components),0.481,>=0.7 in 10 largest
+insight,neurosynth,weak,peak z below threshold,4.661,5.183
+insights,neurosynth,degenerate,top-5% mask fragmented (342 components),0.619,>=0.7 in 10 largest
+insula,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+insula anterior,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+insula inferior,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+insular,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+insular cortex,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+integrate,neurosynth,generic,methods/generic token 'integrate ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',integrate ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+integrated,neurosynth,generic,methods/generic token 'integrated ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',integrated ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+integrating,neurosynth,generic,methods/generic token 'integrating ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',integrating ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+integration,neurosynth,generic,methods/generic token 'integration ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',integration ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+integrative,neurosynth,generic,methods/generic token 'integrative ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',integrative ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+intelligence,neurosynth,weak,peak z below threshold,4.835,5.183
+intentional,neurosynth,degenerate,top-5% mask fragmented (307 components),0.568,>=0.7 in 10 largest
+inter,neurosynth,weak,peak z below threshold,4.613,5.183
+inter individual,neurosynth,generic,methods/generic token 'individual ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',individual ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+interacting,neurosynth,degenerate,top-5% mask fragmented (330 components),0.633,>=0.7 in 10 largest
+interactive,neurosynth,degenerate,top-5% mask fragmented (324 components),0.622,>=0.7 in 10 largest
+interacts,neurosynth,degenerate,top-5% mask fragmented (273 components),0.616,>=0.7 in 10 largest
+intermediate,neurosynth,weak,peak z below threshold,4.785,5.183
+internal,neurosynth,weak,peak z below threshold,5.084,5.183
+interplay,neurosynth,degenerate,top-5% mask fragmented (299 components),0.624,>=0.7 in 10 largest
+interpret,neurosynth,degenerate,top-5% mask fragmented (350 components),0.669,>=0.7 in 10 largest
+interpretation,neurosynth,degenerate,top-5% mask fragmented (362 components),0.636,>=0.7 in 10 largest
+interpreted,neurosynth,weak,peak z below threshold,4.901,5.183
+intervention,neurosynth,generic,methods/generic token 'intervention',intervention,list
+interventions,neurosynth,generic,methods/generic token 'interventions ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',interventions ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+intra,neurosynth,weak,peak z below threshold,4.955,5.183
+intraparietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+intraparietal sulcus,neurosynth,anatomical,contains anatomical word 'sulcus',sulcus,list
+intrinsic functional,neurosynth,generic,methods/generic token 'functional',functional,list
+introduced,neurosynth,weak,peak z below threshold,4.601,5.183
+inventory,neurosynth,generic,methods/generic token 'inventory ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/',inventory ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/,list
+inverse,neurosynth,weak,peak z below threshold,5.042,5.183
+investigates,neurosynth,generic,methods/generic token 'investigates ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',investigates ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+investigating,neurosynth,generic,methods/generic token 'investigating ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',investigating ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+investigation,neurosynth,generic,methods/generic token 'investigation ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',investigation ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+investigations,neurosynth,generic,methods/generic token 'investigations ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/',investigations ~ /^(investigat|examin|explor|assess|evaluat|determin|identif|characteri[sz])/,list
+involve,neurosynth,generic,methods/generic token 'involve ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',involve ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+involved,neurosynth,generic,methods/generic token 'involved',involved,list
+involved cognitive,neurosynth,generic,methods/generic token 'involved',involved,list
+involvement,neurosynth,generic,methods/generic token 'involvement',involvement,list
+involves,neurosynth,generic,methods/generic token 'involves ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',involves ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+involving,neurosynth,generic,methods/generic token 'involving',involving,list
+ipl,neurosynth,anatomical,contains anatomical word 'ipl',ipl,list
+ips,neurosynth,anatomical,contains anatomical word 'ips',ips,list
+ipsilateral,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+iq,neurosynth,degenerate,top-5% mask fragmented (291 components),0.624,>=0.7 in 10 largest
+irrespective,neurosynth,weak,peak z below threshold,5.179,5.183
+isolated,neurosynth,weak,peak z below threshold,4.467,5.183
+issue,neurosynth,weak,peak z below threshold,4.286,5.183
+issues,neurosynth,weak,peak z below threshold,4.81,5.183
+judge,neurosynth,degenerate,top-5% mask fragmented (200 components),0.654,>=0.7 in 10 largest
+judged,neurosynth,weak,peak z below threshold,4.924,5.183
+judgment task,neurosynth,generic,methods/generic token 'task',task,list
+junction tpj,neurosynth,anatomical,contains anatomical word 'tpj',tpj,list
+just,neurosynth,weak,peak z below threshold,4.761,5.183
+key,neurosynth,generic,methods/generic token 'key',key,list
+key role,neurosynth,generic,methods/generic token 'key',key,list
+known,neurosynth,generic,methods/generic token 'known',known,list
+known involved,neurosynth,generic,methods/generic token 'known',known,list
+laboratory,neurosynth,weak,peak z below threshold,4.867,5.183
+lack,neurosynth,degenerate,top-5% mask fragmented (350 components),0.642,>=0.7 in 10 largest
+language network,neurosynth,generic,methods/generic token 'network',network,list
+large,neurosynth,generic,methods/generic token 'large',large,list
+large sample,neurosynth,generic,methods/generic token 'large',large,list
+large scale,neurosynth,generic,methods/generic token 'large',large,list
+largely,neurosynth,weak,peak z below threshold,5.134,5.183
+largely unknown,neurosynth,generic,methods/generic token 'unknown',unknown,list
+larger,neurosynth,generic,methods/generic token 'larger',larger,list
+latency,neurosynth,weak,peak z below threshold,4.947,5.183
+lateral,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+lateral frontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+lateral medial,neurosynth,anatomical,contains anatomical word 'medial',medial,list
+lateral occipital,neurosynth,anatomical,contains anatomical word 'occipital',occipital,list
+lateral orbitofrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+lateral parietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+lateral prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+lateral temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+laterality,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+lateralization,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+lateralized,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+lead,neurosynth,weak,peak z below threshold,4.585,5.183
+leading,neurosynth,weak,peak z below threshold,4.838,5.183
+leads,neurosynth,weak,peak z below threshold,5.049,5.183
+learning task,neurosynth,generic,methods/generic token 'task',task,list
+length,neurosynth,degenerate,top-5% mask fragmented (326 components),0.629,>=0.7 in 10 largest
+lesion,neurosynth,weak,peak z below threshold,4.777,5.183
+level,neurosynth,generic,methods/generic token 'level',level,list
+level bold,neurosynth,generic,methods/generic token 'level',level,list
+level signal,neurosynth,generic,methods/generic token 'level',level,list
+levels,neurosynth,generic,methods/generic token 'levels',levels,list
+light,neurosynth,degenerate,top-5% mask fragmented (315 components),0.68,>=0.7 in 10 largest
+like,neurosynth,degenerate,top-5% mask fragmented (344 components),0.664,>=0.7 in 10 largest
+likely,neurosynth,generic,methods/generic token 'likely',likely,list
+limbic,neurosynth,anatomical,contains anatomical word 'limbic',limbic,list
+limitations,neurosynth,weak,peak z below threshold,4.785,5.183
+limited,neurosynth,weak,peak z below threshold,5.173,5.183
+line,neurosynth,weak,peak z below threshold,4.87,5.183
+linear,neurosynth,weak,peak z below threshold,4.819,5.183
+linear model,neurosynth,generic,methods/generic token 'model',model,list
+lingual,neurosynth,anatomical,contains anatomical word 'lingual',lingual,list
+lingual gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+link,neurosynth,weak,peak z below threshold,4.77,5.183
+links,neurosynth,degenerate,top-5% mask fragmented (399 components),0.532,>=0.7 in 10 largest
+little,neurosynth,weak,peak z below threshold,4.516,5.183
+little known,neurosynth,generic,methods/generic token 'known',known,list
+lobe,neurosynth,anatomical,contains anatomical word 'lobe',lobe,list
+lobe mtl,neurosynth,anatomical,contains anatomical word 'lobe',lobe,list
+lobes,neurosynth,anatomical,contains anatomical word 'lobe',lobe,list
+lobule,neurosynth,anatomical,contains anatomical word 'lobule',lobule,list
+lobule ipl,neurosynth,anatomical,contains anatomical word 'lobule',lobule,list
+lobules,neurosynth,anatomical,contains anatomical word 'lobule',lobule,list
+local,neurosynth,generic,methods/generic token 'local ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',local ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+localization,neurosynth,generic,methods/generic token 'localization ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',localization ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+localize,neurosynth,generic,methods/generic token 'localize ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',localize ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+localized,neurosynth,generic,methods/generic token 'localized ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',localized ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+located,neurosynth,weak,peak z below threshold,5.131,5.183
+long,neurosynth,weak,peak z below threshold,4.261,5.183
+longer,neurosynth,weak,peak z below threshold,3.95,5.183
+longitudinal,neurosynth,generic,methods/generic token 'longitudinal',longitudinal,list
+low,neurosynth,generic,methods/generic token 'low',low,list
+low frequency,neurosynth,generic,methods/generic token 'low',low,list
+low high,neurosynth,generic,methods/generic token 'low',low,list
+low level,neurosynth,generic,methods/generic token 'low',low,list
+lower,neurosynth,generic,methods/generic token 'lower',lower,list
+m1,neurosynth,anatomical,contains anatomical word 'm1',m1,list
+machine,neurosynth,degenerate,top-5% mask fragmented (261 components),0.665,>=0.7 in 10 largest
+magnetic,neurosynth,generic,methods/generic token 'magnetic',magnetic,list
+magnetic resonance,neurosynth,generic,methods/generic token 'magnetic',magnetic,list
+magnetic stimulation,neurosynth,generic,methods/generic token 'magnetic',magnetic,list
+magnetoencephalography,neurosynth,generic,methods/generic token 'magnetoencephalography ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/',magnetoencephalography ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/,list
+magnitude,neurosynth,weak,peak z below threshold,5.138,5.183
+main,neurosynth,weak,peak z below threshold,4.622,5.183
+main effect,neurosynth,generic,methods/generic token 'effect',effect,list
+major,neurosynth,generic,methods/generic token 'major',major,list
+major depression,neurosynth,generic,methods/generic token 'major',major,list
+major depressive,neurosynth,generic,methods/generic token 'major',major,list
+male,neurosynth,generic,methods/generic token 'male',male,list
+male female,neurosynth,generic,methods/generic token 'male',male,list
+males,neurosynth,generic,methods/generic token 'males',males,list
+manifest,neurosynth,degenerate,top-5% mask fragmented (275 components),0.629,>=0.7 in 10 largest
+manipulations,neurosynth,weak,peak z below threshold,4.642,5.183
+manner,neurosynth,weak,peak z below threshold,4.633,5.183
+map,neurosynth,degenerate,top-5% mask fragmented (323 components),0.687,>=0.7 in 10 largest
+mapp,neurosynth,weak,peak z below threshold,4.653,5.183
+mapping,neurosynth,weak,peak z below threshold,4.544,5.183
+maps,neurosynth,weak,peak z below threshold,4.619,5.183
+marker,neurosynth,weak,peak z below threshold,4.54,5.183
+match,neurosynth,degenerate,top-5% mask fragmented (344 components),0.693,>=0.7 in 10 largest
+matching task,neurosynth,generic,methods/generic token 'task',task,list
+materials,neurosynth,weak,peak z below threshold,4.722,5.183
+matter,neurosynth,anatomical,contains anatomical word 'matter',matter,list
+matter density,neurosynth,anatomical,contains anatomical word 'matter',matter,list
+matter gm,neurosynth,anatomical,contains anatomical word 'matter',matter,list
+matter volume,neurosynth,anatomical,contains anatomical word 'matter',matter,list
+matter volumes,neurosynth,anatomical,contains anatomical word 'matter',matter,list
+maximal,neurosynth,degenerate,top-5% mask fragmented (309 components),0.644,>=0.7 in 10 largest
+maximum,neurosynth,degenerate,top-5% mask fragmented (313 components),0.57,>=0.7 in 10 largest
+mean,neurosynth,generic,methods/generic token 'mean',mean,list
+mean age,neurosynth,generic,methods/generic token 'mean',mean,list
+means,neurosynth,weak,peak z below threshold,4.48,5.183
+measure,neurosynth,generic,methods/generic token 'measure',measure,list
+measurement,neurosynth,generic,methods/generic token 'measurement',measurement,list
+measurements,neurosynth,generic,methods/generic token 'measurements',measurements,list
+measures,neurosynth,generic,methods/generic token 'measures',measures,list
+measuring,neurosynth,generic,methods/generic token 'measuring ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/',measuring ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/,list
+mechanism,neurosynth,generic,methods/generic token 'mechanism',mechanism,list
+mechanisms,neurosynth,generic,methods/generic token 'mechanisms',mechanisms,list
+mechanisms involved,neurosynth,generic,methods/generic token 'mechanisms',mechanisms,list
+mechanisms underlying,neurosynth,generic,methods/generic token 'mechanisms',mechanisms,list
+medial,neurosynth,anatomical,contains anatomical word 'medial',medial,list
+medial frontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+medial lateral,neurosynth,anatomical,contains anatomical word 'medial',medial,list
+medial orbitofrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+medial pfc,neurosynth,anatomical,contains anatomical word 'medial',medial,list
+medial prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+medial superior,neurosynth,anatomical,contains anatomical word 'medial',medial,list
+medial temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+mediate,neurosynth,weak,peak z below threshold,5.068,5.183
+mediated,neurosynth,weak,peak z below threshold,4.812,5.183
+mediates,neurosynth,degenerate,top-5% mask fragmented (297 components),0.641,>=0.7 in 10 largest
+medication,neurosynth,generic,methods/generic token 'medication ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',medication ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+meg,neurosynth,generic,methods/generic token 'meg',meg,list
+memory performance,neurosynth,generic,methods/generic token 'performance',performance,list
+memory processes,neurosynth,generic,methods/generic token 'processes',processes,list
+memory task,neurosynth,generic,methods/generic token 'task',task,list
+memory tasks,neurosynth,generic,methods/generic token 'tasks',tasks,list
+memory wm,neurosynth,anatomical,contains anatomical word 'wm',wm,list
+men,neurosynth,generic,methods/generic token 'men',men,list
+men women,neurosynth,generic,methods/generic token 'men',men,list
+mesial,neurosynth,anatomical,contains anatomical word 'mesial',mesial,list
+mesolimbic,neurosynth,anatomical,contains anatomical word 'limbic',limbic,list
+met,neurosynth,weak,peak z below threshold,4.736,5.183
+metabolism,neurosynth,degenerate,top-5% mask fragmented (248 components),0.641,>=0.7 in 10 largest
+method,neurosynth,generic,methods/generic token 'method',method,list
+methodological,neurosynth,generic,methods/generic token 'methodological ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',methodological ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+methodology,neurosynth,generic,methods/generic token 'methodology ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',methodology ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+methodology principal,neurosynth,generic,methods/generic token 'methodology ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',methodology ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+methods,neurosynth,generic,methods/generic token 'methods',methods,list
+methods functional,neurosynth,generic,methods/generic token 'methods',methods,list
+mfg,neurosynth,anatomical,contains anatomical word 'mfg',mfg,list
+midbrain,neurosynth,anatomical,contains anatomical word 'midbrain',midbrain,list
+middle,neurosynth,anatomical,contains anatomical word 'middle',middle,list
+middle cingulate,neurosynth,anatomical,contains anatomical word 'cingul',cingul,list
+middle frontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+middle inferior,neurosynth,anatomical,contains anatomical word 'inferior',inferior,list
+middle occipital,neurosynth,anatomical,contains anatomical word 'occipital',occipital,list
+middle superior,neurosynth,anatomical,contains anatomical word 'superior',superior,list
+middle temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+midline,neurosynth,anatomical,contains anatomical word 'midline',midline,list
+min,neurosynth,generic,methods/generic token 'min',min,list
+minimal,neurosynth,weak,peak z below threshold,4.978,5.183
+mirror neuron,neurosynth,generic,methods/generic token 'neuron ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',neuron ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+mm,neurosynth,generic,methods/generic token 'mm',mm,list
+mode network,neurosynth,generic,methods/generic token 'network',network,list
+model,neurosynth,generic,methods/generic token 'model',model,list
+modeling,neurosynth,generic,methods/generic token 'modeling',modeling,list
+models,neurosynth,generic,methods/generic token 'models',models,list
+modified,neurosynth,weak,peak z below threshold,4.912,5.183
+modulate,neurosynth,generic,methods/generic token 'modulate ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',modulate ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+modulated,neurosynth,generic,methods/generic token 'modulated ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',modulated ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+modulates,neurosynth,generic,methods/generic token 'modulates ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',modulates ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+modulating,neurosynth,generic,methods/generic token 'modulating ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',modulating ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+modulation,neurosynth,generic,methods/generic token 'modulation ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',modulation ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+modulations,neurosynth,generic,methods/generic token 'modulations ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',modulations ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+modulatory,neurosynth,generic,methods/generic token 'modulatory ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',modulatory ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+monitor,neurosynth,weak,peak z below threshold,5.082,5.183
+monitored,neurosynth,weak,peak z below threshold,5.078,5.183
+months,neurosynth,generic,methods/generic token 'months',months,list
+morphological,neurosynth,generic,methods/generic token 'morphological ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',morphological ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+morphology,neurosynth,generic,methods/generic token 'morphology ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',morphology ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+motor control,neurosynth,generic,methods/generic token 'control',control,list
+motor cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+motor function,neurosynth,generic,methods/generic token 'function',function,list
+motor imagery,neurosynth,generic,methods/generic token 'imagery ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',imagery ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+motor network,neurosynth,generic,methods/generic token 'network',network,list
+motor performance,neurosynth,generic,methods/generic token 'performance',performance,list
+motor premotor,neurosynth,anatomical,contains anatomical word 'premotor',premotor,list
+motor response,neurosynth,generic,methods/generic token 'response',response,list
+motor responses,neurosynth,generic,methods/generic token 'responses',responses,list
+motor sma,neurosynth,anatomical,contains anatomical word 'sma',sma,list
+motor task,neurosynth,generic,methods/generic token 'task',task,list
+mpfc,neurosynth,anatomical,contains anatomical word 'pfc',pfc,list
+mr,neurosynth,weak,peak z below threshold,5.062,5.183
+ms,neurosynth,generic,methods/generic token 'ms',ms,list
+mt,neurosynth,anatomical,contains anatomical word 'mt',mt,list
+mtg,neurosynth,anatomical,contains anatomical word 'mtg',mtg,list
+mtl,neurosynth,anatomical,contains anatomical word 'mtl',mtl,list
+multi,neurosynth,degenerate,top-5% mask fragmented (382 components),0.596,>=0.7 in 10 largest
+multiple,neurosynth,generic,methods/generic token 'multiple',multiple,list
+multiple comparisons,neurosynth,generic,methods/generic token 'multiple',multiple,list
+multiple sclerosis,neurosynth,generic,methods/generic token 'multiple',multiple,list
+multivariate pattern,neurosynth,generic,methods/generic token 'pattern',pattern,list
+naive,neurosynth,weak,peak z below threshold,4.172,5.183
+nature,neurosynth,weak,peak z below threshold,4.026,5.183
+necessary,neurosynth,weak,peak z below threshold,4.754,5.183
+need,neurosynth,weak,peak z below threshold,4.789,5.183
+negative correlation,neurosynth,generic,methods/generic token 'correlation',correlation,list
+negative correlations,neurosynth,generic,methods/generic token 'correlations',correlations,list
+negatively correlated,neurosynth,generic,methods/generic token 'correlated',correlated,list
+negativity,neurosynth,weak,peak z below threshold,4.674,5.183
+neocortical,neurosynth,anatomical,contains anatomical word 'neocortic',neocortic,list
+network,neurosynth,generic,methods/generic token 'network',network,list
+network connectivity,neurosynth,generic,methods/generic token 'network',network,list
+network dmn,neurosynth,generic,methods/generic token 'network',network,list
+network involved,neurosynth,generic,methods/generic token 'network',network,list
+networks,neurosynth,generic,methods/generic token 'networks',networks,list
+networks involved,neurosynth,generic,methods/generic token 'networks',networks,list
+neuro,neurosynth,weak,peak z below threshold,4.337,5.183
+neurobiological,neurosynth,generic,methods/generic token 'neurobiological ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',neurobiological ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+neurobiology,neurosynth,generic,methods/generic token 'neurobiology ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',neurobiology ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+neurodevelopmental,neurosynth,weak,peak z below threshold,5.126,5.183
+neurofunctional,neurosynth,degenerate,top-5% mask fragmented (273 components),0.692,>=0.7 in 10 largest
+neuron,neurosynth,generic,methods/generic token 'neuron ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',neuron ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+neuronal,neurosynth,generic,methods/generic token 'neuronal ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',neuronal ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+neurons,neurosynth,generic,methods/generic token 'neurons ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',neurons ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+neuroscience,neurosynth,generic,methods/generic token 'neuroscience ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/',neuroscience ~ /^(neuroimag|neuroscien|neurobiolog|neural|neuronal|neuron|cortic)/,list
+neutral stimuli,neurosynth,generic,methods/generic token 'stimuli',stimuli,list
+new,neurosynth,generic,methods/generic token 'new',new,list
+new insights,neurosynth,generic,methods/generic token 'new',new,list
+newly,neurosynth,generic,methods/generic token 'newly ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',newly ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+nodes,neurosynth,degenerate,top-5% mask fragmented (365 components),0.658,>=0.7 in 10 largest
+non,neurosynth,weak,peak z below threshold,4.214,5.183
+normal,neurosynth,generic,methods/generic token 'normal',normal,list
+normal controls,neurosynth,generic,methods/generic token 'normal',normal,list
+normalized,neurosynth,weak,peak z below threshold,4.759,5.183
+normally,neurosynth,degenerate,top-5% mask fragmented (336 components),0.583,>=0.7 in 10 largest
+notion,neurosynth,weak,peak z below threshold,5.079,5.183
+novel,neurosynth,generic,methods/generic token 'novel',novel,list
+nuclei,neurosynth,anatomical,contains anatomical word 'nuclei',nuclei,list
+nucleus,neurosynth,anatomical,contains anatomical word 'nucleus',nucleus,list
+nucleus accumbens,neurosynth,anatomical,contains anatomical word 'accumbens',accumbens,list
+number,neurosynth,generic,methods/generic token 'number',number,list
+numbers,neurosynth,generic,methods/generic token 'numbers',numbers,list
+objective,neurosynth,weak,peak z below threshold,5.123,5.183
+observation,neurosynth,generic,methods/generic token 'observation',observation,list
+observations,neurosynth,generic,methods/generic token 'observations ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',observations ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+observer,neurosynth,generic,methods/generic token 'observer ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',observer ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+observers,neurosynth,generic,methods/generic token 'observers ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',observers ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+observing,neurosynth,generic,methods/generic token 'observing ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',observing ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+occipital,neurosynth,anatomical,contains anatomical word 'occipital',occipital,list
+occipital cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+occipital gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+occipital lobe,neurosynth,anatomical,contains anatomical word 'occipital',occipital,list
+occipital parietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+occipital temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+occipito,neurosynth,anatomical,contains anatomical word 'occipito',occipito,list
+occipito temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+occipitotemporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+occipitotemporal cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+occur,neurosynth,weak,peak z below threshold,5.022,5.183
+occurrence,neurosynth,weak,peak z below threshold,4.452,5.183
+occurring,neurosynth,degenerate,top-5% mask fragmented (335 components),0.655,>=0.7 in 10 largest
+occurs,neurosynth,weak,peak z below threshold,4.561,5.183
+ofc,neurosynth,anatomical,contains anatomical word 'ofc',ofc,list
+offer,neurosynth,degenerate,top-5% mask fragmented (320 components),0.653,>=0.7 in 10 largest
+old,neurosynth,generic,methods/generic token 'old',old,list
+older,neurosynth,generic,methods/generic token 'older',older,list
+older adults,neurosynth,generic,methods/generic token 'older',older,list
+ones,neurosynth,weak,peak z below threshold,4.876,5.183
+ongoing,neurosynth,weak,peak z below threshold,4.868,5.183
+opercular,neurosynth,anatomical,contains anatomical word 'opercul',opercul,list
+opercularis,neurosynth,anatomical,contains anatomical word 'opercul',opercul,list
+operculum,neurosynth,anatomical,contains anatomical word 'opercul',opercul,list
+opportunity,neurosynth,weak,peak z below threshold,5.008,5.183
+opposed,neurosynth,weak,peak z below threshold,4.969,5.183
+opposite,neurosynth,weak,peak z below threshold,5.111,5.183
+optimal,neurosynth,degenerate,top-5% mask fragmented (304 components),0.596,>=0.7 in 10 largest
+orbital,neurosynth,anatomical,contains anatomical word 'orbital',orbital,list
+orbitofrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+orbitofrontal cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+organization,neurosynth,weak,peak z below threshold,5.07,5.183
+origin,neurosynth,weak,peak z below threshold,4.81,5.183
+original,neurosynth,degenerate,top-5% mask fragmented (329 components),0.589,>=0.7 in 10 largest
+oscillations,neurosynth,weak,peak z below threshold,5.039,5.183
+outside,neurosynth,weak,peak z below threshold,5.145,5.183
+outside scanner,neurosynth,generic,methods/generic token 'scanner',scanner,list
+overall,neurosynth,generic,methods/generic token 'overall',overall,list
+oxygen level,neurosynth,generic,methods/generic token 'level',level,list
+oxygenation,neurosynth,weak,peak z below threshold,4.764,5.183
+oxygenation level,neurosynth,generic,methods/generic token 'level',level,list
+pallidus,neurosynth,anatomical,contains anatomical word 'pallid',pallid,list
+paradigm,neurosynth,generic,methods/generic token 'paradigm',paradigm,list
+paradigms,neurosynth,generic,methods/generic token 'paradigms',paradigms,list
+parahippocampal,neurosynth,anatomical,contains anatomical word 'hippocamp',hippocamp,list
+parahippocampal cortex,neurosynth,anatomical,contains anatomical word 'hippocamp',hippocamp,list
+parahippocampal gyrus,neurosynth,anatomical,contains anatomical word 'hippocamp',hippocamp,list
+parahippocampus,neurosynth,anatomical,contains anatomical word 'hippocamp',hippocamp,list
+paralimbic,neurosynth,anatomical,contains anatomical word 'limbic',limbic,list
+parameter,neurosynth,weak,peak z below threshold,4.244,5.183
+parametric mapping,neurosynth,degenerate,top-5% mask fragmented (334 components),0.531,>=0.7 in 10 largest
+parietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+parietal cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+parietal cortices,neurosynth,anatomical,contains anatomical word 'cortices',cortices,list
+parietal frontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+parietal junction,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+parietal lobe,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+parietal lobes,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+parietal lobule,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+parietal lobules,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+parietal network,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+parietal occipital,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+parietal temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+parieto,neurosynth,anatomical,contains anatomical word 'parieto',parieto,list
+parieto occipital,neurosynth,anatomical,contains anatomical word 'occipital',occipital,list
+pars opercularis,neurosynth,anatomical,contains anatomical word 'opercul',opercul,list
+partial,neurosynth,degenerate,top-5% mask fragmented (374 components),0.639,>=0.7 in 10 largest
+partially,neurosynth,degenerate,top-5% mask fragmented (379 components),0.601,>=0.7 in 10 largest
+participant,neurosynth,generic,methods/generic token 'participant',participant,list
+participate,neurosynth,generic,methods/generic token 'participate ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',participate ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+participated,neurosynth,generic,methods/generic token 'participated ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',participated ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+particularly,neurosynth,generic,methods/generic token 'particularly',particularly,list
+partly,neurosynth,weak,peak z below threshold,5.066,5.183
+pathophysiology,neurosynth,weak,peak z below threshold,5.016,5.183
+pathway,neurosynth,weak,peak z below threshold,5.122,5.183
+patient,neurosynth,generic,methods/generic token 'patient',patient,list
+patient group,neurosynth,generic,methods/generic token 'patient',patient,list
+patient groups,neurosynth,generic,methods/generic token 'patient',patient,list
+pattern,neurosynth,generic,methods/generic token 'pattern',pattern,list
+patterns,neurosynth,generic,methods/generic token 'patterns',patterns,list
+pcc,neurosynth,anatomical,contains anatomical word 'pcc',pcc,list
+peak,neurosynth,generic,methods/generic token 'peak',peak,list
+people,neurosynth,generic,methods/generic token 'people',people,list
+perceive,neurosynth,degenerate,top-5% mask fragmented (309 components),0.681,>=0.7 in 10 largest
+performance,neurosynth,generic,methods/generic token 'performance',performance,list
+performance task,neurosynth,generic,methods/generic token 'performance',performance,list
+periaqueductal,neurosynth,anatomical,contains anatomical word 'periaqueductal',periaqueductal,list
+periodicals,neurosynth,weak,peak z below threshold,4.956,5.183
+person,neurosynth,generic,methods/generic token 'person',person,list
+persons,neurosynth,generic,methods/generic token 'persons',persons,list
+pet,neurosynth,generic,methods/generic token 'pet',pet,list
+pfc,neurosynth,anatomical,contains anatomical word 'pfc',pfc,list
+pharmacological,neurosynth,generic,methods/generic token 'pharmacological ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',pharmacological ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+phenomenon,neurosynth,weak,peak z below threshold,4.967,5.183
+placebo controlled,neurosynth,generic,methods/generic token 'controlled ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',controlled ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+planum,neurosynth,anatomical,contains anatomical word 'planum',planum,list
+planum temporale,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+play,neurosynth,weak,peak z below threshold,4.738,5.183
+play important,neurosynth,generic,methods/generic token 'important',important,list
+play role,neurosynth,generic,methods/generic token 'role',role,list
+playing,neurosynth,weak,peak z below threshold,4.582,5.183
+plays,neurosynth,weak,peak z below threshold,4.543,5.183
+plays important,neurosynth,generic,methods/generic token 'important',important,list
+plays role,neurosynth,generic,methods/generic token 'role',role,list
+points,neurosynth,weak,peak z below threshold,4.886,5.183
+pole,neurosynth,anatomical,contains anatomical word 'pole',pole,list
+poor,neurosynth,degenerate,top-5% mask fragmented (300 components),0.697,>=0.7 in 10 largest
+poorer,neurosynth,weak,peak z below threshold,4.578,5.183
+poorly,neurosynth,weak,peak z below threshold,4.687,5.183
+poorly understood,neurosynth,weak,peak z below threshold,4.543,5.183
+population,neurosynth,generic,methods/generic token 'population',population,list
+populations,neurosynth,generic,methods/generic token 'populations ~ /^(result|finding|evidence|data|sample|cohort|group|popul)/',populations ~ /^(result|finding|evidence|data|sample|cohort|group|popul)/,list
+positive correlation,neurosynth,generic,methods/generic token 'correlation',correlation,list
+positive correlations,neurosynth,generic,methods/generic token 'correlations',correlations,list
+positively correlated,neurosynth,generic,methods/generic token 'correlated',correlated,list
+positron,neurosynth,generic,methods/generic token 'positron',positron,list
+positron emission,neurosynth,generic,methods/generic token 'positron',positron,list
+possibility,neurosynth,degenerate,top-5% mask fragmented (327 components),0.654,>=0.7 in 10 largest
+possible,neurosynth,generic,methods/generic token 'possible',possible,list
+possibly,neurosynth,degenerate,top-5% mask fragmented (321 components),0.65,>=0.7 in 10 largest
+post,neurosynth,weak,peak z below threshold,3.945,5.183
+post hoc,neurosynth,weak,peak z below threshold,3.599,5.183
+postcentral,neurosynth,anatomical,contains anatomical word 'postcentral',postcentral,list
+postcentral gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+posterior,neurosynth,anatomical,contains anatomical word 'posterior',posterior,list
+posterior anterior,neurosynth,anatomical,contains anatomical word 'anterior',anterior,list
+posterior cingulate,neurosynth,anatomical,contains anatomical word 'cingul',cingul,list
+posterior inferior,neurosynth,anatomical,contains anatomical word 'posterior',posterior,list
+posterior insula,neurosynth,anatomical,contains anatomical word 'insula',insula,list
+posterior middle,neurosynth,anatomical,contains anatomical word 'posterior',posterior,list
+posterior parietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+posterior superior,neurosynth,anatomical,contains anatomical word 'posterior',posterior,list
+posterior temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+posttraumatic,neurosynth,weak,peak z below threshold,4.883,5.183
+potential,neurosynth,generic,methods/generic token 'potential',potential,list
+potentials,neurosynth,weak,peak z below threshold,4.736,5.183
+powerful,neurosynth,degenerate,top-5% mask fragmented (293 components),0.6,>=0.7 in 10 largest
+ppi,neurosynth,degenerate,top-5% mask fragmented (288 components),0.694,>=0.7 in 10 largest
+pre sma,neurosynth,anatomical,contains anatomical word 'sma',sma,list
+pre supplementary,neurosynth,anatomical,contains anatomical word 'supplementary',supplementary,list
+preceded,neurosynth,degenerate,top-5% mask fragmented (320 components),0.635,>=0.7 in 10 largest
+preceding,neurosynth,weak,peak z below threshold,4.931,5.183
+precentral,neurosynth,anatomical,contains anatomical word 'precentral',precentral,list
+precentral gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+precise,neurosynth,generic,methods/generic token 'precise ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',precise ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+precuneus,neurosynth,anatomical,contains anatomical word 'precuneus',precuneus,list
+precuneus posterior,neurosynth,anatomical,contains anatomical word 'precuneus',precuneus,list
+predict,neurosynth,generic,methods/generic token 'predict ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',predict ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+predicted,neurosynth,generic,methods/generic token 'predicted ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',predicted ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+predicting,neurosynth,generic,methods/generic token 'predicting ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',predicting ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+prediction,neurosynth,generic,methods/generic token 'prediction ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',prediction ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+prediction error,neurosynth,generic,methods/generic token 'prediction ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',prediction ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+predictions,neurosynth,generic,methods/generic token 'predictions ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',predictions ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+predictive,neurosynth,generic,methods/generic token 'predictive ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',predictive ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+predictors,neurosynth,generic,methods/generic token 'predictors ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',predictors ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+predicts,neurosynth,generic,methods/generic token 'predicts ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',predicts ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+predominantly,neurosynth,degenerate,top-5% mask fragmented (336 components),0.632,>=0.7 in 10 largest
+preference,neurosynth,weak,peak z below threshold,4.775,5.183
+preferentially,neurosynth,degenerate,top-5% mask fragmented (392 components),0.538,>=0.7 in 10 largest
+prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+prefrontal cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+prefrontal cortical,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+prefrontal cortices,neurosynth,anatomical,contains anatomical word 'cortices',cortices,list
+prefrontal parietal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+preliminary,neurosynth,weak,peak z below threshold,5.149,5.183
+premotor,neurosynth,anatomical,contains anatomical word 'premotor',premotor,list
+premotor cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+presence,neurosynth,generic,methods/generic token 'presence',presence,list
+presentations,neurosynth,weak,peak z below threshold,4.896,5.183
+presented,neurosynth,generic,methods/generic token 'presented',presented,list
+preserved,neurosynth,degenerate,top-5% mask fragmented (312 components),0.695,>=0.7 in 10 largest
+presumably,neurosynth,weak,peak z below threshold,5.168,5.183
+previous,neurosynth,generic,methods/generic token 'previous',previous,list
+previous functional,neurosynth,generic,methods/generic token 'previous',previous,list
+previous reports,neurosynth,generic,methods/generic token 'previous',previous,list
+previous research,neurosynth,generic,methods/generic token 'previous',previous,list
+previous shown,neurosynth,generic,methods/generic token 'previous',previous,list
+previous work,neurosynth,generic,methods/generic token 'previous',previous,list
+primarily,neurosynth,weak,peak z below threshold,5.152,5.183
+primary,neurosynth,anatomical,contains anatomical word 'primary',primary,list
+primary auditory,neurosynth,anatomical,contains anatomical word 'primary',primary,list
+primary motor,neurosynth,anatomical,contains anatomical word 'primary',primary,list
+primary secondary,neurosynth,anatomical,contains anatomical word 'primary',primary,list
+primary sensorimotor,neurosynth,anatomical,contains anatomical word 'primary',primary,list
+primary somatosensory,neurosynth,anatomical,contains anatomical word 'primary',primary,list
+primary visual,neurosynth,anatomical,contains anatomical word 'primary',primary,list
+prime,neurosynth,weak,peak z below threshold,4.331,5.183
+principal,neurosynth,degenerate,top-5% mask fragmented (335 components),0.654,>=0.7 in 10 largest
+prior,neurosynth,generic,methods/generic token 'prior',prior,list
+priori,neurosynth,generic,methods/generic token 'priori ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',priori ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+probability,neurosynth,weak,peak z below threshold,4.989,5.183
+procedure,neurosynth,generic,methods/generic token 'procedure ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',procedure ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+procedures,neurosynth,generic,methods/generic token 'procedures ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',procedures ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+process,neurosynth,generic,methods/generic token 'process',process,list
+processed,neurosynth,generic,methods/generic token 'processed ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/',processed ~ /^(mechanism|process|function|role|effect|factor|component|aspect|level)/,list
+processes,neurosynth,generic,methods/generic token 'processes',processes,list
+processes involved,neurosynth,generic,methods/generic token 'processes',processes,list
+processes underlying,neurosynth,generic,methods/generic token 'processes',processes,list
+prolonged,neurosynth,weak,peak z below threshold,4.887,5.183
+promising,neurosynth,degenerate,top-5% mask fragmented (320 components),0.651,>=0.7 in 10 largest
+proposed,neurosynth,weak,peak z below threshold,4.379,5.183
+protocol,neurosynth,generic,methods/generic token 'protocol ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/',protocol ~ /^(method|approach|techni|procedur|paradigm|protocol|design|experiment)/,list
+provide,neurosynth,generic,methods/generic token 'provide ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',provide ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+provide evidence,neurosynth,generic,methods/generic token 'provide ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',provide ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+provide new,neurosynth,generic,methods/generic token 'provide ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',provide ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+provide novel,neurosynth,generic,methods/generic token 'provide ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',provide ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+provided,neurosynth,generic,methods/generic token 'provided ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',provided ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+provides,neurosynth,generic,methods/generic token 'provides ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',provides ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+provides evidence,neurosynth,generic,methods/generic token 'provides ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',provides ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+providing,neurosynth,generic,methods/generic token 'providing ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',providing ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+psts,neurosynth,anatomical,contains anatomical word 'psts',psts,list
+psychophysiological,neurosynth,weak,peak z below threshold,5.179,5.183
+psychosis,neurosynth,weak,peak z below threshold,3.929,5.183
+psychotic,neurosynth,weak,peak z below threshold,5.174,5.183
+putamen,neurosynth,anatomical,contains anatomical word 'putamen',putamen,list
+putative,neurosynth,weak,peak z below threshold,4.674,5.183
+quality,neurosynth,weak,peak z below threshold,4.641,5.183
+quantified,neurosynth,generic,methods/generic token 'quantified ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',quantified ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+quantify,neurosynth,generic,methods/generic token 'quantify ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',quantify ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+questionnaire,neurosynth,generic,methods/generic token 'questionnaire ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/',questionnaire ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/,list
+random effects,neurosynth,generic,methods/generic token 'effects',effects,list
+randomized,neurosynth,generic,methods/generic token 'randomized',randomized,list
+randomly,neurosynth,weak,peak z below threshold,4.096,5.183
+range,neurosynth,generic,methods/generic token 'range',range,list
+rarely,neurosynth,degenerate,top-5% mask fragmented (347 components),0.562,>=0.7 in 10 largest
+rated,neurosynth,generic,methods/generic token 'rated ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/',rated ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/,list
+rates,neurosynth,weak,peak z below threshold,5.174,5.183
+rating,neurosynth,generic,methods/generic token 'rating ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/',rating ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/,list
+ratings,neurosynth,generic,methods/generic token 'ratings ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/',ratings ~ /^(measur|scor|rating|rated|assess|questionnair|inventor|scale)/,list
+reaction,neurosynth,generic,methods/generic token 'reaction',reaction,list
+reaction time,neurosynth,generic,methods/generic token 'reaction',reaction,list
+reaction times,neurosynth,generic,methods/generic token 'reaction',reaction,list
+real,neurosynth,weak,peak z below threshold,5.046,5.183
+real time,neurosynth,generic,methods/generic token 'time',time,list
+recently,neurosynth,generic,methods/generic token 'recently ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',recently ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+recognition task,neurosynth,generic,methods/generic token 'task',task,list
+recruits,neurosynth,degenerate,top-5% mask fragmented (246 components),0.684,>=0.7 in 10 largest
+reduce,neurosynth,generic,methods/generic token 'reduce ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',reduce ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+reduces,neurosynth,generic,methods/generic token 'reduces ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',reduces ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+reducing,neurosynth,generic,methods/generic token 'reducing ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',reducing ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+reduction,neurosynth,generic,methods/generic token 'reduction ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',reduction ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+reductions,neurosynth,generic,methods/generic token 'reductions ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/',reductions ~ /^(increas|decreas|reduc|enhanc|elevat|diminish|attenuat|alter|modulat)/,list
+referred,neurosynth,degenerate,top-5% mask fragmented (346 components),0.68,>=0.7 in 10 largest
+reflect,neurosynth,weak,peak z below threshold,4.778,5.183
+reflects,neurosynth,weak,peak z below threshold,4.961,5.183
+regard,neurosynth,degenerate,top-5% mask fragmented (316 components),0.696,>=0.7 in 10 largest
+regardless,neurosynth,weak,peak z below threshold,5.045,5.183
+regional,neurosynth,generic,methods/generic token 'regional ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',regional ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+regional cerebral,neurosynth,anatomical,contains anatomical word 'cerebr',cerebr,list
+regional gray,neurosynth,generic,methods/generic token 'regional ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',regional ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+regional homogeneity,neurosynth,generic,methods/generic token 'regional ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',regional ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+relate,neurosynth,generic,methods/generic token 'relate ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',relate ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+relates,neurosynth,generic,methods/generic token 'relates ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',relates ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+relation,neurosynth,generic,methods/generic token 'relation ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',relation ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+relational,neurosynth,generic,methods/generic token 'relational ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',relational ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+relations,neurosynth,generic,methods/generic token 'relations ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',relations ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+relationship,neurosynth,generic,methods/generic token 'relationship',relationship,list
+relationships,neurosynth,generic,methods/generic token 'relationships ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',relationships ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+relatively,neurosynth,generic,methods/generic token 'relatively ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',relatively ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+relevance,neurosynth,weak,peak z below threshold,5.1,5.183
+relevant,neurosynth,weak,peak z below threshold,4.312,5.183
+reliability,neurosynth,generic,methods/generic token 'reliability ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',reliability ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+reliable,neurosynth,generic,methods/generic token 'reliable ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',reliable ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+reliably,neurosynth,generic,methods/generic token 'reliably ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',reliably ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+reliance,neurosynth,degenerate,top-5% mask fragmented (296 components),0.629,>=0.7 in 10 largest
+relied,neurosynth,degenerate,top-5% mask fragmented (358 components),0.601,>=0.7 in 10 largest
+relies,neurosynth,weak,peak z below threshold,5.132,5.183
+remain,neurosynth,weak,peak z below threshold,4.452,5.183
+remain unclear,neurosynth,degenerate,top-5% mask fragmented (334 components),0.616,>=0.7 in 10 largest
+remaining,neurosynth,weak,peak z below threshold,4.853,5.183
+remarkably,neurosynth,degenerate,top-5% mask fragmented (304 components),0.618,>=0.7 in 10 largest
+repeat,neurosynth,weak,peak z below threshold,4.852,5.183
+repeatedly,neurosynth,degenerate,top-5% mask fragmented (381 components),0.678,>=0.7 in 10 largest
+replicate,neurosynth,degenerate,top-5% mask fragmented (293 components),0.69,>=0.7 in 10 largest
+replicated,neurosynth,degenerate,top-5% mask fragmented (333 components),0.588,>=0.7 in 10 largest
+report,neurosynth,generic,methods/generic token 'report',report,list
+reported,neurosynth,generic,methods/generic token 'reported',reported,list
+reports,neurosynth,generic,methods/generic token 'reports',reports,list
+represent,neurosynth,weak,peak z below threshold,4.317,5.183
+representing,neurosynth,weak,peak z below threshold,5.042,5.183
+research,neurosynth,generic,methods/generic token 'research',research,list
+research suggests,neurosynth,generic,methods/generic token 'research',research,list
+researchers,neurosynth,weak,peak z below threshold,5.081,5.183
+residual,neurosynth,weak,peak z below threshold,4.979,5.183
+resonance,neurosynth,generic,methods/generic token 'resonance',resonance,list
+resonance experiment,neurosynth,generic,methods/generic token 'resonance',resonance,list
+resonance healthy,neurosynth,generic,methods/generic token 'resonance',resonance,list
+resonance images,neurosynth,generic,methods/generic token 'resonance',resonance,list
+resonance measure,neurosynth,generic,methods/generic token 'resonance',resonance,list
+resonance performing,neurosynth,generic,methods/generic token 'resonance',resonance,list
+resonance rs,neurosynth,generic,methods/generic token 'resonance',resonance,list
+resonance scans,neurosynth,generic,methods/generic token 'resonance',resonance,list
+respective,neurosynth,degenerate,top-5% mask fragmented (362 components),0.623,>=0.7 in 10 largest
+respectively,neurosynth,generic,methods/generic token 'respectively',respectively,list
+responds,neurosynth,weak,peak z below threshold,5.175,5.183
+response,neurosynth,generic,methods/generic token 'response',response,list
+response selection,neurosynth,generic,methods/generic token 'response',response,list
+response time,neurosynth,generic,methods/generic token 'response',response,list
+response times,neurosynth,generic,methods/generic token 'response',response,list
+responses,neurosynth,generic,methods/generic token 'responses',responses,list
+responsible,neurosynth,generic,methods/generic token 'responsible ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',responsible ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+responsive,neurosynth,generic,methods/generic token 'responsive ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',responsive ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+responsiveness,neurosynth,generic,methods/generic token 'responsiveness ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',responsiveness ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+rest,neurosynth,generic,methods/generic token 'rest',rest,list
+resting,neurosynth,generic,methods/generic token 'resting',resting,list
+resting state,neurosynth,generic,methods/generic token 'resting',resting,list
+result,neurosynth,generic,methods/generic token 'result',result,list
+resulted,neurosynth,generic,methods/generic token 'resulted ~ /^(result|finding|evidence|data|sample|cohort|group|popul)/',resulted ~ /^(result|finding|evidence|data|sample|cohort|group|popul)/,list
+resulting,neurosynth,generic,methods/generic token 'resulting ~ /^(result|finding|evidence|data|sample|cohort|group|popul)/',resulting ~ /^(result|finding|evidence|data|sample|cohort|group|popul)/,list
+retention,neurosynth,degenerate,top-5% mask fragmented (349 components),0.596,>=0.7 in 10 largest
+retrosplenial,neurosynth,anatomical,contains anatomical word 'retrosplenial',retrosplenial,list
+retrosplenial cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+reveal,neurosynth,generic,methods/generic token 'reveal',reveal,list
+revealing,neurosynth,generic,methods/generic token 'revealing ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',revealing ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+reveals,neurosynth,generic,methods/generic token 'reveals',reveals,list
+reversed,neurosynth,weak,peak z below threshold,5.146,5.183
+rise,neurosynth,weak,peak z below threshold,4.546,5.183
+robust,neurosynth,generic,methods/generic token 'robust ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',robust ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+roi,neurosynth,generic,methods/generic token 'roi',roi,list
+rois,neurosynth,generic,methods/generic token 'rois',rois,list
+role,neurosynth,generic,methods/generic token 'role',role,list
+roles,neurosynth,generic,methods/generic token 'roles',roles,list
+rostral,neurosynth,anatomical,contains anatomical word 'rostral',rostral,list
+rostral anterior,neurosynth,anatomical,contains anatomical word 'anterior',anterior,list
+rt,neurosynth,generic,methods/generic token 'rt',rt,list
+run,neurosynth,generic,methods/generic token 'run',run,list
+runs,neurosynth,generic,methods/generic token 'runs',runs,list
+s1,neurosynth,anatomical,contains anatomical word 's1',s1,list
+salience network,neurosynth,generic,methods/generic token 'network',network,list
+sample,neurosynth,generic,methods/generic token 'sample',sample,list
+samples,neurosynth,generic,methods/generic token 'samples',samples,list
+scale,neurosynth,generic,methods/generic token 'scale',scale,list
+scales,neurosynth,generic,methods/generic token 'scales',scales,list
+scalp,neurosynth,degenerate,top-5% mask fragmented (245 components),0.666,>=0.7 in 10 largest
+scan,neurosynth,generic,methods/generic token 'scan',scan,list
+scanned,neurosynth,generic,methods/generic token 'scanned ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',scanned ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+scanned using,neurosynth,generic,methods/generic token 'scanned ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',scanned ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+scanner,neurosynth,generic,methods/generic token 'scanner',scanner,list
+scanning,neurosynth,generic,methods/generic token 'scanning',scanning,list
+scans,neurosynth,generic,methods/generic token 'scans',scans,list
+schizophrenia,neurosynth,weak,peak z below threshold,4.304,5.183
+schizophrenic,neurosynth,weak,peak z below threshold,5.169,5.183
+score,neurosynth,generic,methods/generic token 'score',score,list
+scores,neurosynth,generic,methods/generic token 'scores',scores,list
+se,neurosynth,weak,peak z below threshold,4.838,5.183
+second,neurosynth,generic,methods/generic token 'second',second,list
+secondary,neurosynth,anatomical,contains anatomical word 'secondary',secondary,list
+secondary somatosensory,neurosynth,anatomical,contains anatomical word 'secondary',secondary,list
+sectional,neurosynth,generic,methods/generic token 'sectional',sectional,list
+segregated,neurosynth,generic,methods/generic token 'segregated ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',segregated ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+segregation,neurosynth,generic,methods/generic token 'segregation ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',segregation ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+selected,neurosynth,weak,peak z below threshold,4.972,5.183
+self report,neurosynth,generic,methods/generic token 'report',report,list
+self reported,neurosynth,generic,methods/generic token 'reported',reported,list
+sense,neurosynth,weak,peak z below threshold,5.033,5.183
+sensorimotor cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+sensorimotor network,neurosynth,generic,methods/generic token 'network',network,list
+separable,neurosynth,degenerate,top-5% mask fragmented (306 components),0.681,>=0.7 in 10 largest
+separately,neurosynth,degenerate,top-5% mask fragmented (401 components),0.596,>=0.7 in 10 largest
+separation,neurosynth,weak,peak z below threshold,4.502,5.183
+serve,neurosynth,weak,peak z below threshold,4.778,5.183
+serves,neurosynth,degenerate,top-5% mask fragmented (343 components),0.524,>=0.7 in 10 largest
+session,neurosynth,generic,methods/generic token 'session',session,list
+sessions,neurosynth,generic,methods/generic token 'sessions',sessions,list
+seven,neurosynth,weak,peak z below threshold,4.777,5.183
+seventeen,neurosynth,weak,peak z below threshold,5.157,5.183
+severe,neurosynth,generic,methods/generic token 'severe ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',severe ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+severity,neurosynth,generic,methods/generic token 'severity ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',severity ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+sham,neurosynth,degenerate,top-5% mask fragmented (321 components),0.659,>=0.7 in 10 largest
+shaped,neurosynth,degenerate,top-5% mask fragmented (300 components),0.68,>=0.7 in 10 largest
+share,neurosynth,degenerate,top-5% mask fragmented (365 components),0.686,>=0.7 in 10 largest
+shed,neurosynth,degenerate,top-5% mask fragmented (287 components),0.636,>=0.7 in 10 largest
+shorter,neurosynth,degenerate,top-5% mask fragmented (332 components),0.622,>=0.7 in 10 largest
+showing,neurosynth,weak,peak z below threshold,4.982,5.183
+shown,neurosynth,generic,methods/generic token 'shown',shown,list
+shows,neurosynth,generic,methods/generic token 'shows',shows,list
+si,neurosynth,anatomical,contains anatomical word 'si',si,list
+signal,neurosynth,generic,methods/generic token 'signal',signal,list
+signal change,neurosynth,generic,methods/generic token 'signal',signal,list
+signal task,neurosynth,generic,methods/generic token 'signal',signal,list
+signaling,neurosynth,generic,methods/generic token 'signaling ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/',signaling ~ /^(activat|deactivat|respons|connect|coupl|network|signal|bold)/,list
+signals,neurosynth,generic,methods/generic token 'signals',signals,list
+signature,neurosynth,degenerate,top-5% mask fragmented (304 components),0.637,>=0.7 in 10 largest
+significance,neurosynth,generic,methods/generic token 'significance ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',significance ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+significance statement,neurosynth,generic,methods/generic token 'significance ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/',significance ~ /^(analy[sz]|statist|signific|correlat|regress|predict|estimat|quantif)/,list
+sii,neurosynth,anatomical,contains anatomical word 'sii',sii,list
+similarly,neurosynth,degenerate,top-5% mask fragmented (328 components),0.621,>=0.7 in 10 largest
+simply,neurosynth,degenerate,top-5% mask fragmented (340 components),0.609,>=0.7 in 10 largest
+simultaneous,neurosynth,weak,peak z below threshold,4.901,5.183
+simultaneous eeg,neurosynth,generic,methods/generic token 'eeg',eeg,list
+single,neurosynth,generic,methods/generic token 'single',single,list
+single subject,neurosynth,generic,methods/generic token 'single',single,list
+single trial,neurosynth,generic,methods/generic token 'single',single,list
+size,neurosynth,weak,peak z below threshold,4.836,5.183
+sizes,neurosynth,weak,peak z below threshold,4.551,5.183
+slower,neurosynth,weak,peak z below threshold,4.775,5.183
+sma,neurosynth,anatomical,contains anatomical word 'sma',sma,list
+small,neurosynth,generic,methods/generic token 'small',small,list
+smaller,neurosynth,generic,methods/generic token 'smaller',smaller,list
+software,neurosynth,weak,peak z below threshold,4.949,5.183
+solving,neurosynth,degenerate,top-5% mask fragmented (217 components),0.664,>=0.7 in 10 largest
+somatosensory cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+somatosensory cortices,neurosynth,anatomical,contains anatomical word 'cortices',cortices,list
+sought,neurosynth,weak,peak z below threshold,4.744,5.183
+source,neurosynth,degenerate,top-5% mask fragmented (272 components),0.601,>=0.7 in 10 largest
+sources,neurosynth,weak,peak z below threshold,5.121,5.183
+span,neurosynth,degenerate,top-5% mask fragmented (229 components),0.671,>=0.7 in 10 largest
+spatial temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+spatiotemporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+special,neurosynth,weak,peak z below threshold,5.061,5.183
+specifically,neurosynth,generic,methods/generic token 'specifically',specifically,list
+specificity,neurosynth,generic,methods/generic token 'specificity ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/',specificity ~ /^(previous|prior|current|recent|novel|new|specific|general|common|distinct)/,list
+spl,neurosynth,anatomical,contains anatomical word 'spl',spl,list
+state connectivity,neurosynth,generic,methods/generic token 'connectivity',connectivity,list
+state functional,neurosynth,generic,methods/generic token 'functional',functional,list
+state networks,neurosynth,generic,methods/generic token 'networks',networks,list
+statement,neurosynth,weak,peak z below threshold,4.531,5.183
+static,neurosynth,generic,methods/generic token 'static ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/',static ~ /^(dynamic|static|global|local|focal|distribut|integrat|segregat)/,list
+statistics,neurosynth,generic,methods/generic token 'statistics',statistics,list
+stg,neurosynth,anatomical,contains anatomical word 'stg',stg,list
+stimulation,neurosynth,generic,methods/generic token 'stimulation',stimulation,list
+stimulation tms,neurosynth,generic,methods/generic token 'stimulation',stimulation,list
+stimuli,neurosynth,generic,methods/generic token 'stimuli',stimuli,list
+stimuli presented,neurosynth,generic,methods/generic token 'stimuli',stimuli,list
+stimulus,neurosynth,generic,methods/generic token 'stimulus',stimulus,list
+stimulus driven,neurosynth,generic,methods/generic token 'stimulus',stimulus,list
+stimulus response,neurosynth,generic,methods/generic token 'stimulus',stimulus,list
+stop signal,neurosynth,generic,methods/generic token 'signal',signal,list
+strength,neurosynth,weak,peak z below threshold,4.177,5.183
+stress disorder,neurosynth,weak,peak z below threshold,5.173,5.183
+striatal,neurosynth,anatomical,contains anatomical word 'striat',striat,list
+striatum,neurosynth,anatomical,contains anatomical word 'striat',striat,list
+strong,neurosynth,weak,peak z below threshold,4.928,5.183
+strongest,neurosynth,degenerate,top-5% mask fragmented (357 components),0.613,>=0.7 in 10 largest
+stroop task,neurosynth,generic,methods/generic token 'task',task,list
+structural,neurosynth,generic,methods/generic token 'structural ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',structural ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+structural functional,neurosynth,generic,methods/generic token 'structural ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',structural ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+structural magnetic,neurosynth,generic,methods/generic token 'structural ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/',structural ~ /^(imag|scan|voxel|cluster|region|area|structur|anatom|morpholog)/,list
+structure,neurosynth,generic,methods/generic token 'structure',structure,list
+structure function,neurosynth,generic,methods/generic token 'structure',structure,list
+structures,neurosynth,generic,methods/generic token 'structures',structures,list
+structures involved,neurosynth,generic,methods/generic token 'structures',structures,list
+sts,neurosynth,anatomical,contains anatomical word 'sts',sts,list
+students,neurosynth,degenerate,top-5% mask fragmented (301 components),0.549,>=0.7 in 10 largest
+sub,neurosynth,weak,peak z below threshold,5.1,5.183
+subcortical,neurosynth,anatomical,contains anatomical word 'subcortic',subcortic,list
+subcortical structures,neurosynth,anatomical,contains anatomical word 'subcortic',subcortic,list
+subgenual,neurosynth,anatomical,contains anatomical word 'subgenual',subgenual,list
+subject,neurosynth,generic,methods/generic token 'subject',subject,list
+subjective,neurosynth,generic,methods/generic token 'subjective ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/',subjective ~ /^(participa|subject|patient|volunteer|individual|healthy|control)/,list
+subregions,neurosynth,weak,peak z below threshold,4.838,5.183
+subsequently,neurosynth,weak,peak z below threshold,5.02,5.183
+subserve,neurosynth,degenerate,top-5% mask fragmented (336 components),0.516,>=0.7 in 10 largest
+subserved,neurosynth,degenerate,top-5% mask fragmented (318 components),0.63,>=0.7 in 10 largest
+substantia,neurosynth,anatomical,contains anatomical word 'substantia',substantia,list
+substantial,neurosynth,anatomical,contains anatomical word 'substantia',substantia,list
+substantially,neurosynth,anatomical,contains anatomical word 'substantia',substantia,list
+substrates,neurosynth,degenerate,top-5% mask fragmented (325 components),0.656,>=0.7 in 10 largest
+sufficient,neurosynth,weak,peak z below threshold,4.635,5.183
+suggest,neurosynth,generic,methods/generic token 'suggest',suggest,list
+suggest functional,neurosynth,generic,methods/generic token 'suggest',suggest,list
+suggested,neurosynth,generic,methods/generic token 'suggested',suggested,list
+suggesting,neurosynth,generic,methods/generic token 'suggesting',suggesting,list
+suggests,neurosynth,generic,methods/generic token 'suggests',suggests,list
+sulci,neurosynth,anatomical,contains anatomical word 'sulci',sulci,list
+sulcus,neurosynth,anatomical,contains anatomical word 'sulcus',sulcus,list
+sulcus ips,neurosynth,anatomical,contains anatomical word 'sulcus',sulcus,list
+sulcus sts,neurosynth,anatomical,contains anatomical word 'sulcus',sulcus,list
+sum,neurosynth,degenerate,top-5% mask fragmented (321 components),0.629,>=0.7 in 10 largest
+summary,neurosynth,weak,peak z below threshold,4.459,5.183
+superior,neurosynth,anatomical,contains anatomical word 'superior',superior,list
+superior frontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+superior inferior,neurosynth,anatomical,contains anatomical word 'inferior',inferior,list
+superior middle,neurosynth,anatomical,contains anatomical word 'superior',superior,list
+superior parietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+superior temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+supplementary,neurosynth,anatomical,contains anatomical word 'supplementary',supplementary,list
+supplementary motor,neurosynth,anatomical,contains anatomical word 'supplementary',supplementary,list
+supported,neurosynth,generic,methods/generic token 'supported ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',supported ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+supporting,neurosynth,generic,methods/generic token 'supporting ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',supporting ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+supports,neurosynth,generic,methods/generic token 'supports ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/',supports ~ /^(demonstrat|indicat|suggest|reveal|observ|report|confirm|support|provid)/,list
+suppressed,neurosynth,degenerate,top-5% mask fragmented (340 components),0.622,>=0.7 in 10 largest
+suppression,neurosynth,degenerate,top-5% mask fragmented (314 components),0.58,>=0.7 in 10 largest
+supramarginal,neurosynth,anatomical,contains anatomical word 'supramarginal',supramarginal,list
+supramarginal gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+surrounding,neurosynth,weak,peak z below threshold,4.95,5.183
+susceptibility,neurosynth,weak,peak z below threshold,4.709,5.183
+symptom,neurosynth,generic,methods/generic token 'symptom ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',symptom ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+symptom severity,neurosynth,generic,methods/generic token 'symptom ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',symptom ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+symptoms,neurosynth,generic,methods/generic token 'symptoms ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',symptoms ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+synchronization,neurosynth,degenerate,top-5% mask fragmented (264 components),0.61,>=0.7 in 10 largest
+systematically,neurosynth,weak,peak z below threshold,4.595,5.183
+systems,neurosynth,generic,methods/generic token 'systems',systems,list
+systems involved,neurosynth,generic,methods/generic token 'systems',systems,list
+taken,neurosynth,degenerate,top-5% mask fragmented (330 components),0.647,>=0.7 in 10 largest
+taken suggest,neurosynth,generic,methods/generic token 'suggest',suggest,list
+task,neurosynth,generic,methods/generic token 'task',task,list
+task conditions,neurosynth,generic,methods/generic token 'task',task,list
+task demands,neurosynth,generic,methods/generic token 'task',task,list
+task difficulty,neurosynth,generic,methods/generic token 'task',task,list
+task functional,neurosynth,generic,methods/generic token 'task',task,list
+task induced,neurosynth,generic,methods/generic token 'task',task,list
+task involving,neurosynth,generic,methods/generic token 'task',task,list
+task irrelevant,neurosynth,generic,methods/generic token 'task',task,list
+task performance,neurosynth,generic,methods/generic token 'task',task,list
+task positive,neurosynth,generic,methods/generic token 'task',task,list
+task relevant,neurosynth,generic,methods/generic token 'task',task,list
+task required,neurosynth,generic,methods/generic token 'task',task,list
+task task,neurosynth,generic,methods/generic token 'task',task,list
+task using,neurosynth,generic,methods/generic token 'task',task,list
+tasks,neurosynth,generic,methods/generic token 'tasks',tasks,list
+td,neurosynth,degenerate,top-5% mask fragmented (280 components),0.685,>=0.7 in 10 largest
+technique,neurosynth,generic,methods/generic token 'technique',technique,list
+techniques,neurosynth,generic,methods/generic token 'techniques',techniques,list
+tegmental,neurosynth,anatomical,contains anatomical word 'tegmental',tegmental,list
+temporal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporal cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+temporal cortices,neurosynth,anatomical,contains anatomical word 'cortices',cortices,list
+temporal frontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+temporal gyri,neurosynth,anatomical,contains anatomical word 'gyri',gyri,list
+temporal gyrus,neurosynth,anatomical,contains anatomical word 'gyrus',gyrus,list
+temporal inferior,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporal lobe,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporal lobes,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporal occipital,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporal parietal,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporal pole,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporal sulcus,neurosynth,anatomical,contains anatomical word 'sulcus',sulcus,list
+temporale,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporally,neurosynth,anatomical,contains anatomical word 'temporal',temporal,list
+temporo,neurosynth,anatomical,contains anatomical word 'temporo',temporo,list
+temporo parietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+temporoparietal,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+temporoparietal junction,neurosynth,anatomical,contains anatomical word 'parietal',parietal,list
+tend,neurosynth,degenerate,top-5% mask fragmented (303 components),0.658,>=0.7 in 10 largest
+tendency,neurosynth,degenerate,top-5% mask fragmented (332 components),0.697,>=0.7 in 10 largest
+tensor,neurosynth,generic,methods/generic token 'tensor ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/',tensor ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/,list
+tensor dti,neurosynth,generic,methods/generic token 'tensor ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/',tensor ~ /^(magnet|reson|tomograph|positron|emission|spectroscop|diffusion|tensor)/,list
+term,neurosynth,weak,peak z below threshold,4.72,5.183
+terms,neurosynth,weak,peak z below threshold,5.124,5.183
+test,neurosynth,weak,peak z below threshold,4.738,5.183
+tested,neurosynth,weak,peak z below threshold,4.276,5.183
+thalamic,neurosynth,anatomical,contains anatomical word 'thalam',thalam,list
+thalamus,neurosynth,anatomical,contains anatomical word 'thalam',thalam,list
+theoretical,neurosynth,weak,peak z below threshold,5.006,5.183
+therapeutic,neurosynth,generic,methods/generic token 'therapeutic ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',therapeutic ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+therapy,neurosynth,generic,methods/generic token 'therapy',therapy,list
+thirty,neurosynth,weak,peak z below threshold,5.003,5.183
+threshold,neurosynth,generic,methods/generic token 'threshold',threshold,list
+time,neurosynth,generic,methods/generic token 'time',time,list
+time course,neurosynth,generic,methods/generic token 'time',time,list
+time courses,neurosynth,generic,methods/generic token 'time',time,list
+time points,neurosynth,generic,methods/generic token 'time',time,list
+time series,neurosynth,generic,methods/generic token 'time',time,list
+time task,neurosynth,generic,methods/generic token 'time',time,list
+times,neurosynth,generic,methods/generic token 'times',times,list
+tomography,neurosynth,generic,methods/generic token 'tomography',tomography,list
+tomography pet,neurosynth,generic,methods/generic token 'tomography',tomography,list
+total,neurosynth,generic,methods/generic token 'total',total,list
+tpj,neurosynth,anatomical,contains anatomical word 'tpj',tpj,list
+track,neurosynth,degenerate,top-5% mask fragmented (307 components),0.669,>=0.7 in 10 largest
+tract,neurosynth,anatomical,contains anatomical word 'tract',tract,list
+tractography,neurosynth,generic,methods/generic token 'tractography',tractography,list
+tracts,neurosynth,anatomical,contains anatomical word 'tracts',tracts,list
+traditionally,neurosynth,degenerate,top-5% mask fragmented (323 components),0.675,>=0.7 in 10 largest
+transcranial magnetic,neurosynth,generic,methods/generic token 'magnetic',magnetic,list
+transfer,neurosynth,weak,peak z below threshold,4.747,5.183
+trauma,neurosynth,weak,peak z below threshold,4.199,5.183
+traumatic,neurosynth,weak,peak z below threshold,5.061,5.183
+treated,neurosynth,generic,methods/generic token 'treated ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',treated ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+treatment,neurosynth,generic,methods/generic token 'treatment',treatment,list
+treatments,neurosynth,generic,methods/generic token 'treatments ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/',treatments ~ /^(clinic|treat|therap|interven|medicat|pharmac|diagnos|symptom|sever)/,list
+trend,neurosynth,degenerate,top-5% mask fragmented (309 components),0.633,>=0.7 in 10 largest
+trial,neurosynth,generic,methods/generic token 'trial',trial,list
+trial trial,neurosynth,generic,methods/generic token 'trial',trial,list
+trials,neurosynth,generic,methods/generic token 'trials',trials,list
+trigger,neurosynth,degenerate,top-5% mask fragmented (288 components),0.667,>=0.7 in 10 largest
+true,neurosynth,weak,peak z below threshold,5.133,5.183
+turn,neurosynth,weak,peak z below threshold,4.756,5.183
+twice,neurosynth,degenerate,top-5% mask fragmented (336 components),0.6,>=0.7 in 10 largest
+type,neurosynth,generic,methods/generic token 'type',type,list
+types,neurosynth,generic,methods/generic token 'types',types,list
+typically developing,neurosynth,degenerate,top-5% mask fragmented (341 components),0.603,>=0.7 in 10 largest
+unclear,neurosynth,weak,peak z below threshold,3.983,5.183
+undergoing functional,neurosynth,generic,methods/generic token 'functional',functional,list
+underlie,neurosynth,generic,methods/generic token 'underlie ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',underlie ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+underlies,neurosynth,generic,methods/generic token 'underlies ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/',underlies ~ /^(differ|compar|contrast|relat|associat|involv|implicat|contribut|underl)/,list
+underlying,neurosynth,generic,methods/generic token 'underlying',underlying,list
+underlying mechanisms,neurosynth,generic,methods/generic token 'underlying',underlying,list
+underpinning,neurosynth,degenerate,top-5% mask fragmented (389 components),0.637,>=0.7 in 10 largest
+understand,neurosynth,degenerate,top-5% mask fragmented (342 components),0.659,>=0.7 in 10 largest
+understanding,neurosynth,weak,peak z below threshold,5.068,5.183
+unexpected,neurosynth,degenerate,top-5% mask fragmented (290 components),0.698,>=0.7 in 10 largest
+unilateral,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+unknown,neurosynth,generic,methods/generic token 'unknown',unknown,list
+use,neurosynth,generic,methods/generic token 'use',use,list
+use functional,neurosynth,generic,methods/generic token 'use',use,list
+useful,neurosynth,weak,peak z below threshold,4.483,5.183
+users,neurosynth,weak,peak z below threshold,4.65,5.183
+uses,neurosynth,degenerate,top-5% mask fragmented (338 components),0.628,>=0.7 in 10 largest
+using,neurosynth,generic,methods/generic token 'using',using,list
+using event,neurosynth,generic,methods/generic token 'using',using,list
+using functional,neurosynth,generic,methods/generic token 'using',using,list
+using resting,neurosynth,generic,methods/generic token 'using',using,list
+using voxel,neurosynth,generic,methods/generic token 'using',using,list
+utilized,neurosynth,degenerate,top-5% mask fragmented (350 components),0.651,>=0.7 in 10 largest
+v1,neurosynth,anatomical,contains anatomical word 'v1',v1,list
+v5,neurosynth,anatomical,contains anatomical word 'v5',v5,list
+valid,neurosynth,generic,methods/generic token 'valid ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',valid ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+validated,neurosynth,generic,methods/generic token 'validated ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',validated ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+validity,neurosynth,generic,methods/generic token 'validity ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/',validity ~ /^(significant|consistent|robust|reliab|valid|accura|precis)/,list
+valuable,neurosynth,degenerate,top-5% mask fragmented (314 components),0.656,>=0.7 in 10 largest
+variable,neurosynth,weak,peak z below threshold,4.455,5.183
+variables,neurosynth,degenerate,top-5% mask fragmented (295 components),0.695,>=0.7 in 10 largest
+variance,neurosynth,weak,peak z below threshold,4.368,5.183
+variation,neurosynth,weak,peak z below threshold,3.994,5.183
+variations,neurosynth,weak,peak z below threshold,4.415,5.183
+varies,neurosynth,weak,peak z below threshold,4.657,5.183
+variety,neurosynth,degenerate,top-5% mask fragmented (313 components),0.672,>=0.7 in 10 largest
+vector,neurosynth,degenerate,top-5% mask fragmented (242 components),0.639,>=0.7 in 10 largest
+ventral,neurosynth,anatomical,contains anatomical word 'ventral',ventral,list
+ventral anterior,neurosynth,anatomical,contains anatomical word 'ventral',ventral,list
+ventral dorsal,neurosynth,anatomical,contains anatomical word 'dorsal',dorsal,list
+ventral medial,neurosynth,anatomical,contains anatomical word 'ventral',ventral,list
+ventral premotor,neurosynth,anatomical,contains anatomical word 'premotor',premotor,list
+ventral striatum,neurosynth,anatomical,contains anatomical word 'striat',striat,list
+ventral tegmental,neurosynth,anatomical,contains anatomical word 'ventral',ventral,list
+ventral visual,neurosynth,anatomical,contains anatomical word 'ventral',ventral,list
+ventrolateral,neurosynth,anatomical,contains anatomical word 'lateral',lateral,list
+ventrolateral prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+ventromedial,neurosynth,anatomical,contains anatomical word 'medial',medial,list
+ventromedial prefrontal,neurosynth,anatomical,contains anatomical word 'frontal',frontal,list
+vermis,neurosynth,anatomical,contains anatomical word 'vermis',vermis,list
+versus,neurosynth,generic,methods/generic token 'versus',versus,list
+visual cortex,neurosynth,anatomical,contains anatomical word 'cortex',cortex,list
+visual cortices,neurosynth,anatomical,contains anatomical word 'cortices',cortices,list
+visual stimuli,neurosynth,generic,methods/generic token 'stimuli',stimuli,list
+visual stimulus,neurosynth,generic,methods/generic token 'stimulus',stimulus,list
+visually presented,neurosynth,generic,methods/generic token 'presented',presented,list
+vlpfc,neurosynth,anatomical,contains anatomical word 'pfc',pfc,list
+vmpfc,neurosynth,anatomical,contains anatomical word 'pfc',pfc,list
+volunteers,neurosynth,generic,methods/generic token 'volunteers',volunteers,list
+voxel,neurosynth,generic,methods/generic token 'voxel',voxel,list
+voxel morphometry,neurosynth,generic,methods/generic token 'voxel',voxel,list
+voxel wise,neurosynth,generic,methods/generic token 'voxel',voxel,list
+voxels,neurosynth,generic,methods/generic token 'voxels',voxels,list
+voxelwise,neurosynth,generic,methods/generic token 'voxelwise',voxelwise,list
+way,neurosynth,weak,peak z below threshold,5.106,5.183
+ways,neurosynth,degenerate,top-5% mask fragmented (308 components),0.628,>=0.7 in 10 largest
+weak,neurosynth,weak,peak z below threshold,4.551,5.183
+week,neurosynth,generic,methods/generic token 'week',week,list
+weeks,neurosynth,generic,methods/generic token 'weeks',weeks,list
+weight,neurosynth,weak,peak z below threshold,4.88,5.183
+white,neurosynth,anatomical,contains anatomical word 'white',white,list
+white matter,neurosynth,anatomical,contains anatomical word 'white matter',white matter,list
+wide,neurosynth,generic,methods/generic token 'wide',wide,list
+widely,neurosynth,weak,peak z below threshold,4.482,5.183
+wiley,neurosynth,weak,peak z below threshold,4.831,5.183
+wiley periodicals,neurosynth,weak,peak z below threshold,4.956,5.183
+window,neurosynth,degenerate,top-5% mask fragmented (270 components),0.672,>=0.7 in 10 largest
+wise,neurosynth,weak,peak z below threshold,4.687,5.183
+wm,neurosynth,anatomical,contains anatomical word 'wm',wm,list
+wm task,neurosynth,anatomical,contains anatomical word 'wm',wm,list
+women,neurosynth,generic,methods/generic token 'women',women,list
+work,neurosynth,weak,peak z below threshold,4.413,5.183
+year,neurosynth,weak,peak z below threshold,5.079,5.183
+year old,neurosynth,generic,methods/generic token 'old',old,list
+years,neurosynth,generic,methods/generic token 'years',years,list
+years old,neurosynth,generic,methods/generic token 'years',years,list
+yielded,neurosynth,weak,peak z below threshold,4.533,5.183
+young,neurosynth,generic,methods/generic token 'young',young,list
+young adults,neurosynth,generic,methods/generic token 'young',young,list
+young healthy,neurosynth,generic,methods/generic token 'young',young,list
+young older,neurosynth,generic,methods/generic token 'young',young,list
+younger,neurosynth,generic,methods/generic token 'younger',younger,list
+younger adults,neurosynth,generic,methods/generic token 'younger',younger,list
