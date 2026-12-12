@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createSave, scoresByDate, type HistoryEntry } from './save.ts'
+import { createSave, decodePainting, encodePainting, scoresByDate, type HistoryEntry } from './save.ts'
 import { createStore, PREFIX, type KV } from './storage.ts'
 import type { Dims, Masks, View } from './puzzle.ts'
 
@@ -91,6 +91,19 @@ describe('save', () => {
     expect(s.resultFor('2026-12-11')?.score).toBe(60)
     s.resetAll()
     expect(s.loadHistory()).toEqual({})
+  })
+
+  it('round-trips the submitted painting with the result (reveal after reload)', () => {
+    const kv = memKV()
+    const s = createSave(createStore(() => kv))
+    s.saveResult('2026-12-12', { ...entry(70), painting: encodePainting(masks()) })
+    const again = createSave(createStore(() => kv)).resultFor('2026-12-12')
+    expect(again?.painting).toBeDefined()
+    expect(decodePainting(again!.painting!, dims)).toEqual(masks())
+    // a malformed painting is rejected as a whole entry, a wrong-size one decodes to null
+    kv.data.set(`${PREFIX}history`, JSON.stringify({ '2026-12-12': { ...entry(1), painting: { sagittal: 1 } } }))
+    expect(createSave(createStore(() => kv)).resultFor('2026-12-12')).toBeNull()
+    expect(decodePainting(encodePainting(masks()), { ...dims, axial: { w: 9, h: 9 } })).toBeNull()
   })
 
   it('still works when storage is blocked', () => {

@@ -1,18 +1,53 @@
 import type { ComponentChildren, ComponentType } from 'preact'
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { getActiveDate, msUntilNextPuzzle, parseDate, puzzleEntryFor } from './lib/date.ts'
+import { getActiveDate, parseDate, puzzleEntryFor } from './lib/date.ts'
+import { formatCountdown } from './lib/format.ts'
 import { decodePuzzle, type DecodedPuzzle, type IndexJSON, type PuzzleJSON } from './lib/puzzle.ts'
-import { save, scoresByDate, type HistoryEntry } from './lib/save.ts'
-import { computeStreaks } from './lib/streak.ts'
+import { save, scoresByDate, type History, type HistoryEntry } from './lib/save.ts'
+import { computeStreaks, type Streaks } from './lib/streak.ts'
 import { Play } from './play/Play.tsx'
 import { ArrowIcon, StreakIcon } from './ui/icons.tsx'
+import { useCountdown } from './ui/useCountdown.ts'
 
-type Route = 'play' | 'reveal' | 'how' | 'about'
+type Route = 'play' | 'reveal' | 'stats' | 'how' | 'about'
 
 function routeFromHash(hash: string): Route {
   const h = hash.replace(/^#\/?/, '')
-  if (h === 'reveal' || h === 'how' || h === 'about') return h
+  if (h === 'reveal' || h === 'stats' || h === 'how' || h === 'about') return h
   return 'play'
+}
+
+interface RevealProps {
+  puzzle: DecodedPuzzle
+  entry: HistoryEntry
+  dateLabel: string
+  streaks: Streaks
+}
+interface StatsProps {
+  history: History
+  today: string
+}
+const loadReveal = () => import('./reveal/Reveal.tsx').then((m) => m.Reveal)
+const loadStats = () => import('./stats/Stats.tsx').then((m) => m.Stats)
+
+/** A route component in its own chunk, fetched the first time `wanted` is true. */
+function useLazyComponent<P>(
+  load: () => Promise<ComponentType<P>>,
+  wanted: boolean,
+): ComponentType<P> | null {
+  const [C, setC] = useState<ComponentType<P> | null>(null)
+  useEffect(() => {
+    if (!wanted || C) return
+    let alive = true
+    load().then(
+      (c) => alive && setC(() => c),
+      () => {}, // offline: the loading line stays; a reload retries
+    )
+    return () => {
+      alive = false
+    }
+  }, [wanted, C, load])
+  return C
 }
 
 function useRoute(): Route {
@@ -66,6 +101,20 @@ export function App() {
   const result = history[date] ?? null
   const streaks = computeStreaks(scoresByDate(history), date)
   const [Dev, setDev] = useState<ComponentType<{ date: string }> | null>(null)
+  const RevealScreen = useLazyComponent<RevealProps>(loadReveal, route === 'reveal' && !!result)
+  const StatsScreen = useLazyComponent<StatsProps>(loadStats, route === 'stats')
+
+  // The reveal exists only after submitting today's painting.
+  useEffect(() => {
+    if (route === 'reveal' && !result) location.replace('#/')
+  }, [route, result])
+
+  // Warm the reveal chunk while the player paints, so submitting feels instant.
+  useEffect(() => {
+    if (route !== 'play' || load.state !== 'ready') return
+    const t = setTimeout(() => void loadReveal().catch(() => {}), 2500)
+    return () => clearTimeout(t)
+  }, [route, load.state])
 
   useEffect(() => {
     let alive = true
@@ -107,22 +156,36 @@ export function App() {
             About
           </a>
         </nav>
-        <div
+        <a
           class="badge"
-          role="img"
-          aria-label={`Current streak ${streaks.current} ${streaks.current === 1 ? 'day' : 'days'}, best ${streaks.best}, ${Object.keys(history).length} played`}
-          title={`Best streak ${streaks.best} · ${Object.keys(history).length} played`}
+          href="#/stats"
+          aria-current={route === 'stats' ? 'page' : undefined}
+          aria-label={`Stats. Current streak ${streaks.current} ${streaks.current === 1 ? 'day' : 'days'}, best ${streaks.best}, ${Object.keys(history).length} played`}
+          title={`Stats · best streak ${streaks.best} · ${Object.keys(history).length} played`}
         >
           <StreakIcon />
           <span class="badge-num">{streaks.current}</span>
           <span class="badge-lbl">streak</span>
-        </div>
+        </a>
       </header>
 
       <main id="main" class={`main route-${route}`}>
         {route === 'how' && <HowToPlay />}
         {route === 'about' && <About />}
-        {route === 'reveal' && <Reveal entry={result} date={date} />}
+        {route === 'stats' &&
+          (StatsScreen ? <StatsScreen history={history} today={date} /> : <p class="loading">Loading stats…</p>)}
+        {route === 'reveal' &&
+          result &&
+          (load.state === 'error' || load.state === 'missing' ? (
+            <Empty title="Couldn’t load the puzzle">
+              Check your connection and reload the page.
+              {load.state === 'error' && ` (${load.message})`}
+            </Empty>
+          ) : RevealScreen && load.state === 'ready' ? (
+            <RevealScreen puzzle={load.puzzle} entry={result} dateLabel={formatDate(date)} streaks={streaks} />
+          ) : (
+            <p class="loading">Developing the map…</p>
+          ))}
         {route === 'play' && (
           <>
             {load.state === 'loading' && <p class="loading">Loading today’s brain…</p>}
@@ -184,19 +247,8 @@ function Empty({ title, children }: { title: string; children: ComponentChildren
   )
 }
 
-function useCountdown(): string {
-  const [ms, setMs] = useState(() => msUntilNextPuzzle(new Date()))
-  useEffect(() => {
-    const t = setInterval(() => setMs(msUntilNextPuzzle(new Date())), 1000)
-    return () => clearInterval(t)
-  }, [])
-  const s = Math.max(0, Math.floor(ms / 1000))
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`
-}
-
 function AlreadyPlayed({ entry }: { entry: HistoryEntry }) {
-  const countdown = useCountdown()
+  const countdown = formatCountdown(useCountdown())
   return (
     <section class="played" aria-labelledby="played-h">
       <p class="kicker">Already painted</p>
@@ -211,45 +263,6 @@ function AlreadyPlayed({ entry }: { entry: HistoryEntry }) {
       <p class="next">
         Next brain in <span class="num">{countdown}</span>
       </p>
-    </section>
-  )
-}
-
-const pct = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 0 })
-
-/** Placeholder reveal: the reveal screen proper is built separately. */
-function Reveal({ entry, date }: { entry: HistoryEntry | null; date: string }) {
-  if (!entry) {
-    return (
-      <Empty title="Nothing to reveal yet">
-        Submit today’s painting first. <a href="#/">Go to today’s puzzle</a>
-      </Empty>
-    )
-  }
-  return (
-    <section class="reveal" aria-labelledby="reveal-h">
-      <p class="kicker">
-        No.&nbsp;{entry.number} · {formatDate(date)}
-      </p>
-      <h1 id="reveal-h" class="term">
-        {entry.term}
-      </h1>
-      <p class="score-big" data-score={entry.score}>
-        <span class="num">{entry.score}</span>
-        <span class="score-of">/ 100</span>
-      </p>
-      <dl class="score-views">
-        {(['sagittal', 'coronal', 'axial'] as const).map((v) => (
-          <div key={v}>
-            <dt>{v}</dt>
-            <dd class="num">{pct.format(entry.views[v])}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="hint">The full reveal of the published map is coming soon.</p>
-      <a class="text-link" href="#/">
-        Back to Today
-      </a>
     </section>
   )
 }

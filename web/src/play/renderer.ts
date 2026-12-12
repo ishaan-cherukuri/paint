@@ -12,9 +12,21 @@ import type { View } from '../lib/puzzle.ts'
 
 const K = 4 // hi-res paint pixels per cell
 
-// paint palette (cool cyan): edge -> core
-const EDGE = [24, 140, 255]
-const CORE = [140, 244, 255]
+/** Colours of a painted blob: contour edge -> bright core, and the bloom tint. */
+export interface Palette {
+  edge: readonly [number, number, number]
+  core: readonly [number, number, number]
+  glow: readonly [number, number, number]
+}
+
+// paint palette (cool cyan)
+export const PAINT_PALETTE: Palette = { edge: [24, 140, 255], core: [140, 244, 255], glow: [60, 220, 255] }
+
+export interface RendererOptions {
+  /** draw the glassy silhouette under the blob (default true) */
+  background?: boolean
+  palette?: Palette
+}
 
 const smooth = (e0: number, e1: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)))
@@ -56,8 +68,20 @@ export class ViewRenderer {
   private readonly glowQuarter: HTMLCanvasElement
   private bg: HTMLCanvasElement | null = null
   private dirty: { c0: number; r0: number; c1: number; r1: number } | null = null
+  private readonly background: boolean
+  private readonly palette: Palette
 
-  constructor(canvas: HTMLCanvasElement, view: View, w: number, h: number, brain: Uint8Array, doc: PaintDoc) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    view: View,
+    w: number,
+    h: number,
+    brain: Uint8Array,
+    doc: PaintDoc,
+    opts: RendererOptions = {},
+  ) {
+    this.background = opts.background ?? true
+    this.palette = opts.palette ?? PAINT_PALETTE
     this.canvas = canvas
     this.ctx = ctx2d(canvas)
     this.view = view
@@ -113,6 +137,8 @@ export class ViewRenderer {
     this.dirty = null
     const { w, h, field } = this
     const m = this.doc.masks[this.view]
+    const { edge: EDGE, core: CORE, glow: GLOW } = this.palette
+    const glowRGB = (GLOW[2] << 16) | (GLOW[1] << 8) | GLOW[0]
     // field: 3x3 tent blur of the mask ([1 2 1] x [1 2 1] / 16), over dirty rect grown by 1
     const fc0 = Math.max(0, d.c0 - 1)
     const fc1 = Math.min(w - 1, d.c1 + 1)
@@ -134,7 +160,7 @@ export class ViewRenderer {
     for (let r = fr0; r <= fr1; r++) {
       for (let c = fc0; c <= fc1; c++) {
         const a = Math.round(255 * field[r * w + c])
-        this.glow32[r * w + c] = (a << 24) | (255 << 16) | (220 << 8) | 60
+        this.glow32[r * w + c] = (a << 24) | glowRGB
       }
     }
     this.glowCtx.putImageData(this.glowImg, 0, 0, fc0, fr0, fc1 - fc0 + 1, fr1 - fr0 + 1)
@@ -222,10 +248,10 @@ export class ViewRenderer {
   resize(cssW: number, cssH: number, dpr: number) {
     const W = Math.max(1, Math.round(cssW * dpr))
     const H = Math.max(1, Math.round(cssH * dpr))
-    if (W === this.canvas.width && H === this.canvas.height && this.bg) return
+    if (W === this.canvas.width && H === this.canvas.height && (this.bg || !this.background)) return
     this.canvas.width = W
     this.canvas.height = H
-    this.buildBackground()
+    if (this.background) this.buildBackground()
   }
 
   draw() {
