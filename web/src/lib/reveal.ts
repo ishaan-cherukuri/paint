@@ -67,12 +67,36 @@ export function analyzeView(
 const UNLABELED = /^unlabel/i
 
 /**
- * Readable phrase for a region name. The atlas's "Unlabeled" covers the cerebellum and in-brain
- * boundary voxels, not only areas outside the atlas (docs/REVIEW.md T5).
+ * Display alias for long Harvard-Oxford names (the data keeps the official names, REVIEW.md T6).
+ * A trailing "(formerly X)" becomes X, keeping any Left/Right prefix; a trailing "(includes ...)"
+ * is dropped.
+ *   "Left Juxtapositional Lobule Cortex (formerly Supplementary Motor Cortex)"
+ *     -> "Left Supplementary Motor Cortex"
+ *   "Right Heschl's Gyrus (includes H1 and H2)" -> "Right Heschl's Gyrus"
+ */
+export function displayRegion(name: string): string {
+  const m = /^(.*?)\s*\((formerly|includes)\b\s*([^)]*)\)\s*$/i.exec(name)
+  if (!m) return name
+  const [, base, kind, rest] = m
+  if (kind.toLowerCase() === 'includes' || !rest.trim()) return base
+  const side = /^(Left|Right)\s/.exec(base)?.[0] ?? ''
+  return side + rest.trim()
+}
+
+/**
+ * Readable phrase for a region name. The atlas's "Unlabeled area (not in the atlas)" covers the
+ * cerebellum and in-brain boundary voxels (docs/REVIEW.md T5; About page wording).
  */
 export function regionPhrase(region: string | null): string {
-  if (!region || UNLABELED.test(region)) return 'an area with no atlas label (such as the cerebellum or a boundary area)'
-  return region
+  if (!region || UNLABELED.test(region)) {
+    return 'an unlabeled area (not in the atlas, such as the cerebellum or a boundary area)'
+  }
+  return displayRegion(region)
+}
+
+/** Peak region for the stats panel: "near X" when the pipeline moved it off white matter. */
+export function peakPhrase(peak: { region: string; near?: boolean }): string {
+  return `${peak.near ? 'near ' : ''}${regionPhrase(peak.region)}`
 }
 
 export function describeView(a: ViewAnalysis, missed: MissedRegion | null): string {
@@ -82,7 +106,7 @@ export function describeView(a: ViewAnalysis, missed: MissedRegion | null): stri
     `${a.overlap} overlap (Dice ${pct(a.dice)}%).`
   if (a.peakCell >= 0) s += ` Strongest true activation near ${regionPhrase(a.peakRegion)}.`
   if (missed && missed.view === a.view) {
-    s += ` Your biggest miss, ${missed.region && !UNLABELED.test(missed.region) ? missed.region : `a ${missed.cells}-cell patch`}, is outlined in this view.`
+    s += ` Your biggest miss, ${missed.region && !UNLABELED.test(missed.region) ? displayRegion(missed.region) : `a ${missed.cells}-cell patch`}, is outlined in this view.`
   }
   return s
 }
@@ -92,7 +116,7 @@ export function missedSentence(missed: MissedRegion | null): string {
   if (!missed) return 'You covered every cell of the true map. Nothing missed.'
   const where = `(${VIEW_META[missed.view].sub})`
   if (missed.region && !UNLABELED.test(missed.region)) {
-    return `Biggest region you missed: ${missed.region} ${where}`
+    return `Biggest region you missed: ${displayRegion(missed.region)} ${where}`
   }
   return `Biggest area you missed: an unlabelled ${missed.cells}-cell patch ${where}`
 }

@@ -48,7 +48,8 @@ export interface PuzzleJSON {
   }
   regions: string[]
   views: Record<View, ViewGridJSON>
-  peak: { z: number; mni: [number, number, number]; region: string }
+  /** `near`: the peak voxel itself has no grey-matter label; `region` is the nearest one */
+  peak: { z: number; mni: [number, number, number]; region: string; near?: boolean }
   explainer: { text: string; caveat: string; flagged: boolean }
   cluster: { id: number; size: number; members: string[] }
   difficulty: 'broad' | 'medium' | 'rare'

@@ -3,7 +3,7 @@ import { countdownWords, formatCountdown, formatMni, pct } from '../lib/format.t
 import { PaintDoc } from '../lib/paint.ts'
 import { VIEWS, viewField, type DecodedPuzzle, type Dims, type Masks, type View } from '../lib/puzzle.ts'
 import { BANDS, bandFor, NEAR_PERFECT_SCORE, RANDOM_SCORE } from '../lib/rating.ts'
-import { analyzeView, describeView, missedCells, missedSentence, regionPhrase } from '../lib/reveal.ts'
+import { analyzeView, describeView, missedCells, missedSentence, peakPhrase } from '../lib/reveal.ts'
 import { decodePainting, type HistoryEntry } from '../lib/save.ts'
 import { largestMissedRegion } from '../lib/scoring.ts'
 import { buildShareText } from '../lib/share.ts'
@@ -312,7 +312,7 @@ export function Reveal({ puzzle, entry, dateLabel, streaks }: Props) {
             </div>
             <div class="peak-region">
               <dt>Region</dt>
-              <dd>{regionPhrase(peak.region)}</dd>
+              <dd>{peakPhrase(peak)}</dd>
             </div>
           </dl>
         </div>

@@ -29,8 +29,7 @@ whole brain flat, the way an X-ray does, so a spot deep inside shows up in all t
 - **Top view (axial).** The brain seen from above, with the nose at the top. The brain's left
   side is on your left.
 
-*[Developer: the left-on-left layout matches SCHEMA.md. The current copy in app.tsx says "the
-front"; change it to "from behind".]*
+*[Implemented: every screen now calls the coronal view the "back view" (web/src/lib/views.ts).]*
 
 You can paint one, two or all three views. A view you leave empty scores 0, so it pays to paint
 all three. Paint outside the brain outline doesn't count.
@@ -68,7 +67,8 @@ Painting more isn't safer. Extra squares count against you.
 
 #### Controls
 
-- **Mouse, pen or finger:** drag on a view to paint.
+- **Mouse, pen or finger:** drag on a view to paint. On a phone, tap Side, Back or Top above the
+  picture to switch views.
 - **Brush / Eraser** buttons switch tools. The size control sets the brush size.
 - **Undo, Redo, Clear.** Clear wipes all three views, and Undo brings it back.
 - Your painting is saved on this device as you go, so you can close the tab and come back the same
@@ -88,6 +88,9 @@ Painting more isn't safer. Extra squares count against you.
 | Ctrl/⌘ + Z | Undo |
 | Shift + Ctrl/⌘ + Z (or Ctrl/⌘ + Y) | Redo |
 | Esc | Leave the view |
+
+On a phone-sized screen, Tab reaches the Side / Back / Top switcher first; use the left and right
+arrow keys there to change views, then Tab into the picture.
 
 When you're happy, press **Submit**. After that, you'll see the real map and how your painting
 compared. Come back tomorrow to keep your streak going.
@@ -200,10 +203,14 @@ colored squares for each view's score. It never includes where you painted. Depe
 device, the text is copied to your clipboard or put in your device's share menu, and it goes
 nowhere unless you paste or send it.
 
-**Deleting your data.** In your browser's settings, clear the site data (sometimes called
-"cookies and site data") for this site. That removes every `ptb:v1:` key, including your
-history and streak. *[Developer: we recommend adding a "Delete my data on this device" button
-here that calls `save.resetAll()`. Today that exists only in the dev panel.]*
+**Deleting your data.** Use the button below to delete everything this game saved on this device.
+You can also clear the site data (sometimes called "cookies and site data") for this site in your
+browser's settings. Either way removes every `ptb:v1:` key, including your history and streak.
+
+*[Implemented: a "Clear My Data…" button with an in-page two-step confirmation ("Are you sure?
+This deletes your streak and history on this device. It can't be undone." → Delete My Data /
+Cancel). It calls `save.deleteAll()`, which removes only `ptb:v1:*` keys. Above it, the page shows
+what this device holds now ("N saved results · N unfinished paintings").]*
 
 ### Who made this
 
@@ -235,4 +242,4 @@ Checked on 2026-12-12 by grepping all of `web/src` (non-test files), `web/index.
   only after the user clicks.
 - **Dev only:** the `?date=YYYY-MM-DD` override (`getActiveDate`, honoured only when
   `import.meta.env.DEV`) and the dev panel ("Reset This Date", "Reset All Local Data") are not in
-  production builds.
+  production builds. Production deletion is the About page's "Clear My Data…" (`save.deleteAll()`).
