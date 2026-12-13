@@ -225,3 +225,38 @@ scheduled:
 - Production has no in-app way to delete saved data. "Reset All Local Data" exists only in the dev
   panel. Consider a "Delete my data on this device" button on the About page that calls
   `save.resetAll()`.
+
+---
+
+## Resolution (pipeline rebuild, 2026-12-12)
+
+All fixes below are in pipeline source. The JSONs were regenerated with `uv run ptb-build`;
+two consecutive builds are byte-identical, the schedule (dates, terms, clusters, difficulty)
+is unchanged, `ptb-calibrate` passes 40/40 (`project_then_threshold`), `ptb-health` reports
+0 of 40 failing, `pytest` 101 passed, `pnpm test` 118 passed, ruff check and format are clean.
+
+| Item | Status | How |
+|---|---|---|
+| T1 "frequently use" | FIXED | `explain.py` `NS_TEMPLATE`: "studies whose abstracts use the term". The module docstring cites the tf-idf >= 0.001 vs min non-zero 0.0114 check (SOURCES.md addendum). |
+| T2 comparison hidden | FIXED | "Compared with all other studies in the Neurosynth database, the N published studies ... reported activation more often in some areas." |
+| T3 caveats | FIXED | No "(reverse inference)" (FAQ: "a mistake on our part") and no "'do' {term}". NS caveat: "This map shows a statistical association in published studies. It does not mean any of these areas has just one job: many different processes involve the same areas, and a word in an abstract is only a rough guide to what a study was about." The NQ caveat says "a prediction from a model, not a statistical test". The NQ text now says "a model trained on ... 13,459 published studies, predicts where studies about '{term}' and related words tend to report activation". |
+| T4 region ranking | FIXED (all 16 NEEDS EDIT rows) | `explain.top_regions` ranks labels by share of the answer cells, pooled over the three views' label grids (`build.make_views` collects them). It excludes White Matter, Ventricle and Unlabeled, plus labels under 3% (`MIN_REGION_SHARE`), and names up to 3. Every row's regions now equal this table's "Suggested replacement" (fear, pain, navigation, disgust, language, reading, olfactory, touch, music, working memory, visual, gambling, emotion, decision making, addiction, autobiographical memory). The optional orders for reward, memory and learning are applied too. With no qualifying region, the text says "none large enough to name" (not triggered in the 40). |
+| T5 Unlabeled label | FIXED | `atlas.UNLABELED` = "Unlabeled area (not in the atlas)". It is never named in explainers. `peak.region` falls back to the nearest named grey-matter region within 6 mm, with the new additive field `peak.near: true`. That applies to arithmetic, hunger, disgust, olfactory, swallowing and learning. If no region is within 6 mm, the label is unlabeled (0 cases). The web app's `/^unlabel/i` still matches. **Web follow-up:** show "near <region>" when `peak.near` is true. |
+| T6 long names | FIXED in explainer prose | `explain.DISPLAY_NAMES`: "Supplementary Motor Cortex", "Heschl's Gyrus". `regions`, `labels` and `peak.region` keep the official names, so a web alias is still needed for the region display. |
+| T7 NQ related words | NOT DONE (optional) | Left for a later pass. Relevant to drawing (37% unlabeled/cerebellum) and trust. |
+| Foot peak "Precentral Gyrus" (no side, x = 0) | NOT CHANGED | Cosmetic. The explainer names lateralised regions. |
+| sexual | FIXED | Removed from `FAMILIAR_TERMS`. Eligible clusters went from 89 to 88; it was not scheduled, so the 40-day schedule is unchanged. |
+| Definitions | FIXED | sadness: "Feeling down or unhappy, or seeing sad faces." love: "...for example for a family member or a partner." hallucinations: "..., a symptom of some illnesses." craving: unchanged; awaits sign-off. |
+| self, trust (NEEDS HUMAN REVIEW) | OPEN, still scheduled and flagged | Listed with this review's reasoning in `pipeline/reports/review_list.md` ("Needs human review"), generated from `vocab.HUMAN_REVIEW`. Smoking, alcohol, craving and aggression are listed there for sign-off too. |
+| L1 license in JSON | FIXED | `"license": {"data": "ODbL-1.0", "uri": "https://opendatacommons.org/licenses/odbl/1-0/"}` in index.json and every puzzle, plus `index.attribution`. These are additive fields, so `schema_version` stays 1 (documented in `pipeline/SCHEMA.md`). |
+| L2 attribution URIs | FIXED | `source.attribution` gives the Neurosynth repo URI, the ODbL URI and the Harvard-Oxford CC BY-SA 4.0 URI. NeuroQuery puzzles add the BSD-3 notice (Copyright (c) 2020 Jérôme Dockès, osf.io/598tj). |
+| L3, L4, UI copy | NOT PIPELINE | About page link, nilearn version note, and How to Play / delete-data copy belong to web/docs owners. |
+| Fixtures | REGENERATED | `shared/fixtures/scoring.json` differs only by the 6 occurrences of the renamed unlabeled label. Both suites pass. |
+
+### Re-audit of the regenerated 40 explainers
+
+I printed all 40 texts and checked them against the per-view shares. No NEEDS EDIT remains for
+region choice: every named region covers at least 3% of the answer cells, and the first one
+named is the largest. No text contains "Unlabeled", white matter, "Brain-Stem", "reverse
+inference", "lives in" or "'do'". Remaining items are the two human-review puzzles (self,
+trust) and the optional T7 and web display alias (T6 for `peak.region`).

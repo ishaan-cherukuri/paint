@@ -1,5 +1,10 @@
 {
  "schema_version": 1,
+ "license": {
+  "data": "ODbL-1.0",
+  "uri": "https://opendatacommons.org/licenses/odbl/1-0/"
+ },
+ "attribution": "Paint the Brain puzzle database, made available under the Open Database License (ODbL) (https://opendatacommons.org/licenses/odbl/1-0/). Contains information from Neurosynth (https://github.com/neurosynth/neurosynth-data), made available here under the ODbL. NeuroQuery puzzles use the NeuroQuery model (https://osf.io/598tj/), Copyright (c) 2020 J\u00e9r\u00f4me Dock\u00e8s, BSD 3-Clause License. Region names from the Harvard-Oxford atlas (Harvard Center for Morphometric Analysis, distributed with FSL), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full notices: DATA_LICENSE.",
  "puzzles": [
   {
    "date": "2026-12-12",

@@ -9,10 +9,10 @@
 - Filtered `weak`: 379
 - Survivors: 1369 (1328 neurosynth, 41 neuroquery)
 - **Distinct clusters (true pool size): 1093** (1003 singletons, 90 with 2+ members)
-- Clusters whose representative is a curated familiar/rare term: 89
+- Clusters whose representative is a curated familiar/rare term: 88
 - Puzzles written: 40 (2026-12-12 .. 2027-01-20)
 - Puzzles by difficulty: broad 16, medium 13, rare 11
-- Max puzzle JSON size: 87,124 bytes
+- Max puzzle JSON size: 87,554 bytes
 - Calibration gate (reports/calibration.md checks): 15 excluded: smell (dilated 70 <= 70); empathy (dilated 67 <= 70); taste (dilated 67 <= 70); walking (dilated 70 <= 70); social (dilated 68 <= 70); hypnosis (dilated 68 <= 70); shame (dilated 68 <= 70); loneliness (dilated 69 <= 70); food (dilated 70 <= 70); curiosity (dilated 67 <= 70); craving (dilated 65 <= 70); anger (dilated 70 <= 70); sad (dilated 70 <= 70); stress (dilated 65 <= 70); sleep (dilated 68 <= 70)
 
 ## Grid and mask

@@ -75,9 +75,11 @@ License notice inside the database (ODbL 4.2)
   ODbL 4.2b asks for the license or its URI "both in the Database or
   Derivative Database and in any relevant documentation"; 4.2d allows a notice
   in a location such as the relevant directory when a file's structure makes it
-  impossible. This file is that notice for the repository. See
-  docs/REVIEW.md ("Licensing follow-ups") for the recommended pipeline change
-  that also puts the ODbL URI inside index.json and each puzzle JSON.
+  impossible. This file is that notice for the repository. Since the
+  2026-12-12 rebuild, index.json and each puzzle JSON also carry the notice
+  inside the database: "license": {"data": "ODbL-1.0", "uri":
+  "https://opendatacommons.org/licenses/odbl/1-0/"} (the same license page
+  as the 1.0 URI above), plus attribution text with the URIs (pipeline/SCHEMA.md).
 
 No extra restrictions (ODbL 4.7)
   We do not add terms or technical measures that restrict what the ODbL

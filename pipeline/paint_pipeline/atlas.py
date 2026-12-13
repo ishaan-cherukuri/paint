@@ -6,7 +6,8 @@ Combined labelling per voxel:
 2. the cortical atlas label, prefixed "Left"/"Right" by the sign of MNI x (the cortical
    maxprob atlas is not lateralised), else
 3. the subcortical atlas' white matter / ventricle label, else
-4. UNLABELED (the atlas has no cerebellum; such voxels fall here).
+4. UNLABELED: the atlas has no cerebellum, and boundary grey matter below the 25%
+   threshold gets no cortical label; such voxels fall here.
 """
 
 from __future__ import annotations
@@ -21,7 +22,9 @@ from paint_pipeline.maps import Grid
 from paint_pipeline.paths import ATLAS_DIR
 
 NONE_LABEL = "none"
-UNLABELED = "Unlabeled (outside Harvard-Oxford atlas)"
+# In-brain voxels with no specific label: cerebellum (not in the atlas) and grey matter at
+# atlas boundaries below the 25% max-probability threshold. Never named in explainers.
+UNLABELED = "Unlabeled area (not in the atlas)"
 _GENERIC_SUB = ("Cerebral White Matter", "Cerebral Cortex", "Lateral Ventricle")
 
 

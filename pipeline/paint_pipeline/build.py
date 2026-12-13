@@ -21,6 +21,8 @@ from paint_pipeline.calibrate import CalibResult, check_puzzle, project_views
 from paint_pipeline.cluster import cluster_labels, dice_matrix
 from paint_pipeline.encode import encode_bitset, encode_uint8
 from paint_pipeline.explain import (
+    INDEX_ATTRIBUTION,
+    LICENSE,
     NQ_ATTRIBUTION,
     NQ_CAVEAT,
     NQ_CITATION,
@@ -31,7 +33,10 @@ from paint_pipeline.explain import (
     NS_CITATION,
     NS_METHOD,
     NS_TEMPLATE,
+    REGIONS_SENTENCE,
     explainer,
+    peak_region,
+    region_shares,
     top_regions,
 )
 from paint_pipeline.filters import (
@@ -170,6 +175,7 @@ def eligible(c: Candidate) -> str | None:
 # ------------------------------------------------------------------------------ puzzles
 def make_views(z3d: np.ndarray, grid: Grid, mask3d: np.ndarray, atlas: Atlas, peak: float):
     region_names: set[str] = set()
+    cell_names: list[str] = []  # one atlas label per answer cell, three views pooled
     raw = {}
     for view in VIEWS:
         v = project_view(
@@ -198,6 +204,7 @@ def make_views(z3d: np.ndarray, grid: Grid, mask3d: np.ndarray, atlas: Atlas, pe
             name = atlas.name_at(ijk)
             lab_names[r, c] = name
             region_names.add(name)
+            cell_names.append(name)
         raw[view] = (v, lab_names)
     regions = [NONE_LABEL, *sorted(region_names)]
     if len(regions) > 255:
@@ -221,7 +228,8 @@ def make_views(z3d: np.ndarray, grid: Grid, mask3d: np.ndarray, atlas: Atlas, pe
             "overlay": encode_uint8(overlay),
             "labels": encode_uint8(labels),
         }
-    return regions, views, {k: speck_fraction(raw[k][0].answer) for k in VIEWS}
+    specks = {k: speck_fraction(raw[k][0].answer) for k in VIEWS}
+    return regions, views, specks, cell_names
 
 
 def speck_fraction(answer: np.ndarray, min_size: int = 5) -> float:
@@ -249,8 +257,10 @@ def puzzle_json(
     peak_flat = int(np.argmax(np.where(grid.mask, z3d, -np.inf)))
     peak_ijk = np.unravel_index(peak_flat, grid.shape)
     peak = float(z3d[peak_ijk])
-    regions, views, specks = make_views(z3d, grid, mask3d, atlas, peak)
-    tops = top_regions(z3d, mask3d, atlas)
+    regions, views, specks, cell_names = make_views(z3d, grid, mask3d, atlas, peak)
+    tops = top_regions(cell_names)
+    shares = region_shares(cell_names)
+    peak_name, peak_near = peak_region(atlas, peak_ijk, config.CELL_SIZE_MM)
     ns = cand.source == "neurosynth"
     definition = (
         vocab.FAMILIAR_TERMS[cand.term][1] if ns else vocab.NEUROQUERY_CANDIDATES[cand.term]
@@ -260,6 +270,7 @@ def puzzle_json(
         "date": slot.date.isoformat(),
         "number": slot.number,
         "id": slug(cand.term),
+        "license": dict(LICENSE),
         "prompt": {"term": cand.term, "definition": definition, "kind": "term"},
         "source": {
             "dataset": cand.source,
@@ -277,7 +288,8 @@ def puzzle_json(
         "peak": {
             "z": round(peak, 2),
             "mni": [round(v) for v in grid.vox_to_mm(peak_ijk)],
-            "region": atlas.name_at(peak_ijk),
+            "region": peak_name,
+            "near": peak_near,
         },
         "explainer": explainer(cand.source, cand.term, cand.n_studies if ns else nq_n, tops),
         "cluster": {
@@ -296,7 +308,13 @@ def puzzle_json(
         affine=grid.affine,
         peak_z=np.float32(peak),
     )
-    info = {"top_regions": tops, "specks": specks, "peak": puzzle["peak"]}
+    info = {
+        "top_regions": tops,
+        "top_shares": [round(shares[t], 3) for t in tops],
+        "peak_atlas_label": atlas.name_at(peak_ijk),
+        "specks": specks,
+        "peak": puzzle["peak"],
+    }
     return puzzle, info
 
 
@@ -341,9 +359,9 @@ def write_review(puzzles: list[dict]) -> None:
         "",
         "## Explainer templates (data fills `{...}`)",
         "",
-        f"- Neurosynth text: {NS_TEMPLATE}",
+        f"- Neurosynth text: {NS_TEMPLATE} {REGIONS_SENTENCE}",
         f"- Neurosynth caveat: {NS_CAVEAT}",
-        f"- NeuroQuery text: {NQ_TEMPLATE}",
+        f"- NeuroQuery text: {NQ_TEMPLATE} {REGIONS_SENTENCE}",
         f"- NeuroQuery caveat: {NQ_CAVEAT}",
         "",
         "## Per-puzzle definitions and explainers",
@@ -356,6 +374,19 @@ def write_review(puzzles: list[dict]) -> None:
             f"| {p['number']} | {p['date']} | {p['prompt']['term']} | {p['source']['dataset']} "
             f"| {p['prompt']['definition']} | {p['explainer']['text']} |"
         )
+    lines += [
+        "",
+        "## Needs human review (not decided by the pipeline)",
+        "",
+        "From docs/REVIEW.md. These terms stay in the curated lists until a human decides.",
+        "",
+        "| term | scheduled | reasoning |",
+        "|---|---|---|",
+    ]
+    sched = {p["prompt"]["term"]: p for p in puzzles}
+    for term, why in vocab.HUMAN_REVIEW.items():
+        when = f"#{sched[term]['number']} {sched[term]['date']}" if term in sched else "no"
+        lines.append(f"| {term} | {when} | {why} |")
     lines += [
         "",
         "## Other hand-curated inputs",
@@ -515,8 +546,13 @@ def main(argv: list[str] | None = None) -> None:
                 "n_studies": cand.n_studies if cand.n_studies is not None else "",
                 "peak_z": puzzle["peak"]["z"],
                 "peak_mni": " ".join(str(v) for v in puzzle["peak"]["mni"]),
-                "peak_region": puzzle["peak"]["region"],
-                "top_regions": "; ".join(info["top_regions"]),
+                "peak_region": ("near " if puzzle["peak"]["near"] else "")
+                + puzzle["peak"]["region"],
+                "peak_atlas_label": info["peak_atlas_label"],
+                "top_regions": "; ".join(
+                    f"{t} ({sh:.1%})"
+                    for t, sh in zip(info["top_regions"], info["top_shares"], strict=True)
+                ),
                 "answer_speck_frac_max": max(info["specks"].values()),
                 "calib_dilated": gate[cand.term].dilated,
                 "calib_whole_brain": gate[cand.term].whole_brain,
@@ -527,6 +563,8 @@ def main(argv: list[str] | None = None) -> None:
         )
     index = {
         "schema_version": config.SCHEMA_VERSION,
+        "license": dict(LICENSE),
+        "attribution": INDEX_ATTRIBUTION,
         "puzzles": [{"date": p["date"], "number": p["number"], "id": p["id"]} for p in puzzles],
     }
     (PUZZLES_DIR / "index.json").write_text(json.dumps(index, indent=1) + "\n")

@@ -693,7 +693,6 @@ FAMILIAR_TERMS: dict[str, tuple[str, str]] = {
     "anticipation": ("medium", "Waiting for something you expect to happen."),
     "punishment": ("medium", "Receiving a penalty or bad outcome after an action."),
     "uncertainty": ("medium", "Not knowing what will happen."),
-    "sexual": ("medium", "Sexual feelings or seeing sexual images."),
     "arousal": ("medium", "How alert, excited or worked-up you feel."),
     "interoceptive": ("medium", "Sensing what's going on inside your body, like your heartbeat."),
     "balance": ("medium", "Keeping your body steady and upright."),
@@ -715,7 +714,7 @@ FAMILIAR_TERMS: dict[str, tuple[str, str]] = {
 # (checked at build time) but present in the NeuroQuery vocabulary.
 NEUROQUERY_CANDIDATES: dict[str, str] = {
     "smell": "Detecting odors with your nose.",
-    "sadness": "Feeling down or unhappy.",
+    "sadness": "Feeling down or unhappy, or seeing sad faces.",
     "hunger": "The feeling of needing to eat.",
     "thirst": "The feeling of needing to drink.",
     "humor": "Finding something funny.",
@@ -737,7 +736,7 @@ NEUROQUERY_CANDIDATES: dict[str, str] = {
     "embarrassment": "Feeling awkward when others see you make a mistake.",
     "loneliness": "Feeling alone or disconnected from others.",
     "curiosity": "Wanting to know or learn something.",
-    "love": "Strong affection, for example for a partner or your child.",
+    "love": "Strong affection, for example for a family member or a partner.",
     "trust": "Believing someone will act fairly or keep a promise.",
     "cooperation": "Working together with others toward a shared goal.",
     "writing": "Producing words by hand on paper or screen.",
@@ -746,7 +745,7 @@ NEUROQUERY_CANDIDATES: dict[str, str] = {
     "tongue": "Moving or feeling your tongue.",
     "sweet": "The taste of sugar.",
     "melody": "A sequence of musical notes that forms a tune.",
-    "hallucinations": "Seeing or hearing things that are not there.",
+    "hallucinations": "Seeing or hearing things that are not there, a symptom of some illnesses.",
     "aggression": "Behaving in a hostile or violent way.",
     "altruism": "Helping others at a cost to yourself.",
     "crying": "Shedding tears, usually from strong emotion.",
@@ -756,6 +755,35 @@ NEUROQUERY_CANDIDATES: dict[str, str] = {
     "vestibular": "Your inner ear's sense of balance and head motion.",
     "boredom": "Feeling uninterested and restless.",
     "regret": "Wishing you had made a different choice.",
+}
+
+
+# Items a human must decide (docs/REVIEW.md). They stay in the curated lists, and the build
+# lists them with this reasoning in reports/review_list.md. "sexual" was removed from
+# FAMILIAR_TERMS for a teen audience (REVIEW.md, minor-appropriateness).
+HUMAN_REVIEW: dict[str, str] = {
+    "self": (
+        "Scheduled (Neurosynth). Lexical issue: 245 of the 1,206 'self' studies contain 'self' "
+        "only through 'self report'/'self reported', not 'self referential', so roughly 1 in 5 "
+        "studies counted may be about questionnaires. Options: keep it (the caveat now says a "
+        "word in an abstract is only a rough guide), or use the cluster-mate 'self referential' "
+        "(cluster 224) with the definition 'Thinking about whether a word or trait describes "
+        "you.'"
+    ),
+    "trust": (
+        "Scheduled (NeuroQuery). Regions match, but the map's biggest word weights are "
+        "amygdala 6.1 and face 2.1 and its similar documents are economic 'Trust Game' "
+        "studies; the face-like map overlaps the faces puzzle and may surprise players. "
+        "Decide whether it is a fair puzzle (optionally add 'Related words that shaped this "
+        "map: amygdala, face, caudate')."
+    ),
+    "smoking": "Unscheduled pool. OK if kept neutral; needs sign-off for a teen audience.",
+    "alcohol": "Unscheduled pool. OK if kept neutral; needs sign-off for a teen audience.",
+    "craving": (
+        "Unscheduled pool (also excluded by the calibration gate). Definition mentions 'a "
+        "drug'; keep, or change to '...like a snack or a cigarette'. Needs sign-off."
+    ),
+    "aggression": "Unscheduled pool. OK; needs sign-off for a teen audience.",
 }
 
 
