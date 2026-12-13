@@ -102,7 +102,7 @@ input {
   left: 12px;
   top: -60px;
   z-index: 10;
-  padding: 8px 14px;
+  padding: 12px 16px;
   border-radius: 8px;
   background: var(--paint);
   color: var(--paint-ink);
@@ -903,5 +903,223 @@ input {
   }
   .size input[type='range'] {
     width: 64px;
+  }
+}
+
+/* ---------- phone painting layout (<= 640px): one view at a time, fits one viewport ---------- */
+
+.switcher {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* The play screen is exactly one viewport tall: header, prompt, switcher, the active view
+     (takes what is left) and the tool dock. Short landscape screens fall back to scrolling. */
+  #app:has(.play) {
+    height: 100dvh;
+    min-height: 520px;
+  }
+  #app:has(.play) .main {
+    min-height: 0;
+  }
+  #app:has(.play) .dev {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + 64px);
+    right: 8px;
+    left: auto;
+    bottom: auto;
+    margin: 0;
+  }
+  .play {
+    min-height: 0;
+  }
+  .route-play .prompt {
+    padding: 10px 0 10px;
+    row-gap: 4px;
+  }
+  .route-play .term {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+  .route-play .definition {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .route-play .hint {
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .sw-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(12, 17, 24, 0.6);
+    color: var(--ink-2);
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .sw-tab:hover {
+    color: var(--ink);
+    border-color: var(--line-2);
+  }
+  .sw-tab[aria-selected='true'] {
+    color: var(--ink);
+    border-color: rgba(79, 226, 255, 0.6);
+    background:
+      radial-gradient(120% 120% at 20% 0%, rgba(79, 226, 255, 0.14), transparent 70%),
+      rgba(12, 17, 24, 0.8);
+    box-shadow: 0 0 22px -10px var(--paint-glow);
+  }
+  .sw-thumb {
+    position: relative;
+    flex: none;
+    height: 38px;
+    aspect-ratio: var(--w) / var(--h);
+  }
+  .sw-thumb canvas,
+  .sw-thumb svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .sw-thumb svg {
+    overflow: visible;
+    fill: none;
+    stroke: rgba(225, 238, 255, 0.5);
+    stroke-width: 1px;
+  }
+  .sw-tab[aria-selected='true'] .sw-thumb svg {
+    stroke: rgba(225, 238, 255, 0.85);
+  }
+  .sw-text {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+  .sw-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .sw-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    overflow: hidden;
+    font: 500 11px/1 var(--mono);
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .sw-tab[data-painted] .sw-state {
+    color: var(--paint);
+  }
+  .sw-state svg {
+    flex: none;
+  }
+
+  /* the active view fills the space between the switcher and the dock */
+  .play .views {
+    flex: 1;
+    min-height: 0;
+    container-type: size;
+  }
+  .play .view {
+    --s: min(
+      (100cqw - 2 * var(--frame) - 2px) / var(--w),
+      (100cqh - 2 * var(--frame) - 2px) / var(--h)
+    );
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    animation-duration: 0.35s;
+    animation-delay: 0s;
+  }
+  .play .view[hidden] {
+    display: none;
+  }
+  .play .view-cap {
+    /* the switcher names the view; keep the caption for assistive tech only */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .play .view-frame {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .play .dock {
+    position: static;
+    flex: none;
+    margin: 8px calc(-1 * var(--pad)) 0;
+    padding: 8px var(--pad);
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    gap: 8px;
+    animation: none;
+  }
+  .play .status {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  /* touch targets: 44px */
+  .tool,
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .rv-show .tool {
+    height: 44px;
+  }
+  .size input[type='range'] {
+    height: 44px;
+  }
+  .nav a,
+  .badge,
+  .wordmark {
+    position: relative;
+  }
+  .nav a::after,
+  .badge::after {
+    content: '';
+    position: absolute;
+    inset: -7px 0;
+  }
+  .wordmark::after {
+    content: '';
+    position: absolute;
+    inset: -12px 0;
+  }
+  .text-link {
+    padding-block: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .size-dot {
+    display: none;
   }
 }

@@ -44,7 +44,7 @@ describe('descriptions', () => {
   it('describes a view in words', () => {
     const a = analyzeView('coronal', painted, answer, brain, overlay, labels, regions)
     expect(describeView(a, null)).toBe(
-      'Coronal view: you painted 2 cells; the true map covers 4 cells; 1 overlap (Dice 33%). ' +
+      'Coronal (back) view: you painted 2 cells; the true map covers 4 cells; 1 overlap (Dice 33%). ' +
         'Strongest true activation near Right Amygdala.',
     )
   })
@@ -56,16 +56,16 @@ describe('descriptions', () => {
     expect(describeView(a, { view: 'axial', region: 'X', cells: 3 })).not.toContain('biggest miss')
   })
   it('phrases unlabelled regions', () => {
-    expect(regionPhrase('Unlabeled (outside Harvard-Oxford atlas)')).toMatch(/outside the Harvard-Oxford/)
-    expect(regionPhrase(null)).toMatch(/outside/)
+    expect(regionPhrase('Unlabeled (outside Harvard-Oxford atlas)')).toMatch(/no atlas label \(such as the cerebellum/)
+    expect(regionPhrase(null)).toMatch(/no atlas label/)
     expect(regionPhrase('Brain-Stem')).toBe('Brain-Stem')
   })
   it('builds the missed sentence', () => {
     expect(missedSentence({ view: 'coronal', region: 'Left Amygdala', cells: 40 })).toBe(
-      'Biggest region you missed: Left Amygdala (coronal view)',
+      'Biggest region you missed: Left Amygdala (back view)',
     )
     expect(missedSentence({ view: 'axial', region: null, cells: 12 })).toBe(
-      'Biggest area you missed: an unlabelled 12-cell patch (axial view)',
+      'Biggest area you missed: an unlabelled 12-cell patch (top view)',
     )
     expect(missedSentence(null)).toMatch(/Nothing missed/)
   })

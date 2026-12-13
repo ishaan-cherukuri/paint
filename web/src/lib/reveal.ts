@@ -6,6 +6,7 @@
 import { clipToBrain, components4, type MissedRegion } from './scoring.ts'
 import type { Dims, Mask, View } from './puzzle.ts'
 import { cells, pct } from './format.ts'
+import { VIEW_META } from './views.ts'
 
 export interface ViewAnalysis {
   view: View
@@ -22,10 +23,10 @@ export interface ViewAnalysis {
   peakRegion: string | null
 }
 
-export const VIEW_TITLE: Record<View, string> = {
-  sagittal: 'Sagittal',
-  coronal: 'Coronal',
-  axial: 'Axial',
+/** "Coronal (back) view" */
+export function viewName(v: View): string {
+  const m = VIEW_META[v]
+  return `${m.title} (${m.short.toLowerCase()}) view`
 }
 
 export function analyzeView(
@@ -65,17 +66,19 @@ export function analyzeView(
 
 const UNLABELED = /^unlabel/i
 
-/** Readable phrase for a region name (atlas "Unlabeled (...)" becomes a sentence fragment). */
+/**
+ * Readable phrase for a region name. The atlas's "Unlabeled" covers the cerebellum and in-brain
+ * boundary voxels, not only areas outside the atlas (docs/REVIEW.md T5).
+ */
 export function regionPhrase(region: string | null): string {
-  if (!region || UNLABELED.test(region)) return 'an area outside the Harvard-Oxford atlas labels'
+  if (!region || UNLABELED.test(region)) return 'an area with no atlas label (such as the cerebellum or a boundary area)'
   return region
 }
 
 export function describeView(a: ViewAnalysis, missed: MissedRegion | null): string {
-  const title = VIEW_TITLE[a.view]
   const you = a.painted === 0 ? 'you left this view unpainted' : `you painted ${cells(a.painted)}`
   let s =
-    `${title} view: ${you}; the true map covers ${cells(a.truth)}; ` +
+    `${viewName(a.view)}: ${you}; the true map covers ${cells(a.truth)}; ` +
     `${a.overlap} overlap (Dice ${pct(a.dice)}%).`
   if (a.peakCell >= 0) s += ` Strongest true activation near ${regionPhrase(a.peakRegion)}.`
   if (missed && missed.view === a.view) {
@@ -87,7 +90,7 @@ export function describeView(a: ViewAnalysis, missed: MissedRegion | null): stri
 /** One-line "what you missed" summary. */
 export function missedSentence(missed: MissedRegion | null): string {
   if (!missed) return 'You covered every cell of the true map. Nothing missed.'
-  const where = `(${missed.view} view)`
+  const where = `(${VIEW_META[missed.view].sub})`
   if (missed.region && !UNLABELED.test(missed.region)) {
     return `Biggest region you missed: ${missed.region} ${where}`
   }

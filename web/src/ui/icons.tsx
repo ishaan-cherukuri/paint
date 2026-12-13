@@ -50,3 +50,8 @@ export const ArrowIcon = () => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 )
+export const CheckIcon = () => (
+  <svg {...base} width={12} height={12} stroke-width={2.4}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+)

@@ -21,6 +21,14 @@ export interface ViewGridJSON {
   labels: string
 }
 
+/** Data license of the puzzle database (additive field; older files omit it). */
+export interface LicenseJSON {
+  /** e.g. "ODbL-1.0" */
+  data: string
+  /** license URL */
+  uri: string
+}
+
 export interface PuzzleJSON {
   schema_version: 1
   date: string
@@ -44,6 +52,7 @@ export interface PuzzleJSON {
   explainer: { text: string; caveat: string; flagged: boolean }
   cluster: { id: number; size: number; members: string[] }
   difficulty: 'broad' | 'medium' | 'rare'
+  license?: LicenseJSON
 }
 
 export interface IndexEntry {
@@ -55,6 +64,7 @@ export interface IndexEntry {
 export interface IndexJSON {
   schema_version: 1
   puzzles: IndexEntry[]
+  license?: LicenseJSON
 }
 
 /** One byte per cell, 0 or 1. */

@@ -121,6 +121,23 @@ export function createSave(s: SafeStore = defaultStore) {
     resetAll(): void {
       s.clearAll()
     },
+    /** What this device holds, for the About page: saved results and unfinished paintings. */
+    summary(): { games: number; unfinished: number } {
+      const keys = s.keys()
+      return {
+        games: Object.keys(this.loadHistory()).length,
+        unfinished: keys.filter((k) => k.startsWith('progress:')).length,
+      }
+    },
+    /**
+     * "Clear my data": removes every ptb:v1:* key (history, streak source, unfinished paintings)
+     * through storage.ts and nothing else. Returns how many keys were removed.
+     */
+    deleteAll(): number {
+      const n = s.keys().length
+      s.clearAll()
+      return n
+    },
   }
 }
 

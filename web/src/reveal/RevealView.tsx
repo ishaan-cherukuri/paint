@@ -5,22 +5,8 @@ import type { PaintDoc } from '../lib/paint.ts'
 import type { DecodedView, View } from '../lib/puzzle.ts'
 import { centroid, outlinePath, type ViewAnalysis } from '../lib/reveal.ts'
 import { cancelDraw, scheduleDraw, ViewRenderer, type Palette } from '../play/renderer.ts'
+import { EDGE_NAMES, VIEW_META } from '../lib/views.ts'
 import { ContourLayer, HeatLayer } from './mapRenderer.ts'
-
-const META: Record<View, { index: string; title: string; sub: string; edges: [string, string, string, string] }> = {
-  // edges: top, right, bottom, left
-  sagittal: { index: '01', title: 'Sagittal', sub: 'side view', edges: ['S', 'A', 'I', 'P'] },
-  coronal: { index: '02', title: 'Coronal', sub: 'front view', edges: ['S', 'R', 'I', 'L'] },
-  axial: { index: '03', title: 'Axial', sub: 'top view', edges: ['A', 'R', 'P', 'L'] },
-}
-const EDGE_NAMES: Record<string, string> = {
-  S: 'superior',
-  I: 'inferior',
-  A: 'anterior',
-  P: 'posterior',
-  L: 'left',
-  R: 'right',
-}
 
 /** Overlap (hit) cells: white-hot. */
 const WHITE_HOT: Palette = { edge: [255, 214, 150], core: [255, 253, 240], glow: [255, 226, 170] }
@@ -50,7 +36,7 @@ export function RevealView({ view, data, analysis, bgDoc, paintDoc, overlapDoc, 
   const overlapRef = useRef<HTMLCanvasElement>(null)
   const contourRef = useRef<HTMLCanvasElement>(null)
   const { w, h } = data
-  const meta = META[view]
+  const meta = VIEW_META[view]
 
   const [glass, setGlass] = useState<GlassView | null>(null)
   useEffect(() => {

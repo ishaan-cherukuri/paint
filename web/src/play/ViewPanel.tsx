@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import type { GlassView } from '../generated/glass.ts'
 import type { PaintDoc } from '../lib/paint.ts'
 import type { DecodedView, View } from '../lib/puzzle.ts'
+import { EDGE_NAMES, VIEW_META } from '../lib/views.ts'
 import { cancelDraw, scheduleDraw, ViewRenderer } from './renderer.ts'
 
 export type Tool = 'brush' | 'eraser'
@@ -9,21 +10,6 @@ export type Tool = 'brush' | 'eraser'
 export interface ToolState {
   tool: Tool
   size: number
-}
-
-const META: Record<View, { index: string; title: string; sub: string; edges: [string, string, string, string] }> = {
-  // edges: top, right, bottom, left
-  sagittal: { index: '01', title: 'Sagittal', sub: 'side view', edges: ['S', 'A', 'I', 'P'] },
-  coronal: { index: '02', title: 'Coronal', sub: 'front view', edges: ['S', 'R', 'I', 'L'] },
-  axial: { index: '03', title: 'Axial', sub: 'top view', edges: ['A', 'R', 'P', 'L'] },
-}
-const EDGE_NAMES: Record<string, string> = {
-  S: 'superior',
-  I: 'inferior',
-  A: 'anterior',
-  P: 'posterior',
-  L: 'left',
-  R: 'right',
 }
 
 interface Props {
@@ -35,11 +21,15 @@ interface Props {
   /** a stroke ended (or nothing changed: `changed` false) */
   onCommit: (changed: boolean) => void
   onToolKey: (key: string) => void
+  /** phone layout: this view is not the one on screen */
+  hidden?: boolean
+  /** phone layout: id of the switcher tab that labels this panel */
+  tabId?: string
 }
 
 const fmt = new Intl.NumberFormat('en-US')
 
-export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey }: Props) {
+export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey, hidden, tabId }: Props) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
@@ -48,7 +38,7 @@ export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey }
   const toolKeyRef = useRef(onToolKey)
   toolKeyRef.current = onToolKey
   const { w, h } = data
-  const meta = META[view]
+  const meta = VIEW_META[view]
   // Outline path data is a separate chunk, fetched in parallel with the puzzle.
   const [glass, setGlass] = useState<GlassView | null>(null)
   useEffect(() => {
@@ -285,10 +275,18 @@ export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey }
   }, [view, data, doc, w, h, tools])
 
   const [top, right, bottom, left] = meta.edges
-  const label = `${meta.title} view (${meta.sub}). Paint canvas: arrow keys move the cursor, hold Space to paint, E toggles the eraser, [ and ] change brush size.`
+  const label = `${meta.title} (${meta.short.toLowerCase()}) view. ${meta.orient} Paint canvas: arrow keys move the cursor, hold Space to paint, E toggles the eraser, [ and ] change brush size.`
 
   return (
-    <figure class="view" data-view={view} style={{ '--w': w, '--h': h }}>
+    <figure
+      class="view"
+      data-view={view}
+      style={{ '--w': w, '--h': h }}
+      hidden={hidden}
+      id={`panel-${view}`}
+      role={tabId ? 'tabpanel' : undefined}
+      aria-labelledby={tabId}
+    >
       <figcaption class="view-cap">
         <span class="view-idx" aria-hidden="true">
           {meta.index}
@@ -301,10 +299,10 @@ export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey }
       </figcaption>
       <div class="view-frame">
         <div class="view-box" ref={boxRef}>
-          <span class="edge edge-t" title={EDGE_NAMES[top]}>{top}</span>
-          <span class="edge edge-r" title={EDGE_NAMES[right]}>{right}</span>
-          <span class="edge edge-b" title={EDGE_NAMES[bottom]}>{bottom}</span>
-          <span class="edge edge-l" title={EDGE_NAMES[left]}>{left}</span>
+          <span class="edge edge-t" title={EDGE_NAMES[top]} aria-hidden="true">{top}</span>
+          <span class="edge edge-r" title={EDGE_NAMES[right]} aria-hidden="true">{right}</span>
+          <span class="edge edge-b" title={EDGE_NAMES[bottom]} aria-hidden="true">{bottom}</span>
+          <span class="edge edge-l" title={EDGE_NAMES[left]} aria-hidden="true">{left}</span>
           <canvas
             ref={canvasRef}
             class="view-canvas"

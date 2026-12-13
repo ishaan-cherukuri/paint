@@ -93,6 +93,37 @@ describe('save', () => {
     expect(s.loadHistory()).toEqual({})
   })
 
+  it('deleteAll (Clear my data) removes only ptb:v1 keys and forgets history and streak', () => {
+    const kv = memKV()
+    kv.setItem('other-app:settings', '{"theme":"light"}')
+    kv.setItem('ptb:v2:future', 'keep')
+    kv.setItem('ptbv1:history', 'not ours either')
+    const s = createSave(createStore(() => kv))
+    s.saveResult('2026-12-12', entry(70))
+    s.saveResult('2026-12-11', entry(60))
+    s.saveProgress('2026-12-13', masks())
+    expect(s.summary()).toEqual({ games: 2, unfinished: 1 })
+
+    expect(s.deleteAll()).toBe(2) // history + one progress key
+    expect([...kv.data.keys()].filter((k) => k.startsWith(PREFIX))).toEqual([])
+    expect(kv.data.get('other-app:settings')).toBe('{"theme":"light"}')
+    expect(kv.data.get('ptb:v2:future')).toBe('keep')
+    expect(kv.data.get('ptbv1:history')).toBe('not ours either')
+    expect(s.loadHistory()).toEqual({})
+    expect(scoresByDate(s.loadHistory())).toEqual({})
+    expect(s.loadProgress('2026-12-13', dims)).toBeNull()
+    expect(s.summary()).toEqual({ games: 0, unfinished: 0 })
+    // a fresh session on the same storage sees nothing either
+    expect(createSave(createStore(() => kv)).loadHistory()).toEqual({})
+  })
+
+  it('deleteAll also clears the in-memory copy when storage is blocked', () => {
+    const s = createSave(createStore(() => null))
+    s.saveResult('2026-12-12', entry(70))
+    expect(s.deleteAll()).toBe(1)
+    expect(s.loadHistory()).toEqual({})
+  })
+
   it('round-trips the submitted painting with the result (reveal after reload)', () => {
     const kv = memKV()
     const s = createSave(createStore(() => kv))

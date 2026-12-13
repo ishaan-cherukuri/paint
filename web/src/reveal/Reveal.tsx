@@ -8,6 +8,7 @@ import { decodePainting, type HistoryEntry } from '../lib/save.ts'
 import { largestMissedRegion } from '../lib/scoring.ts'
 import { buildShareText } from '../lib/share.ts'
 import type { Streaks } from '../lib/streak.ts'
+import { VIEW_META } from '../lib/views.ts'
 import { ArrowIcon, StreakIcon } from '../ui/icons.tsx'
 import { useCountdown } from '../ui/useCountdown.ts'
 import { RevealView } from './RevealView.tsx'
@@ -289,7 +290,11 @@ export function Reveal({ puzzle, entry, dateLabel, streaks }: Props) {
           <p class="find-miss-text" data-missed={missed ? missed.view : 'none'}>
             {painted ? missedSentence(missed) : 'No saved painting to compare.'}
           </p>
-          {missed && <p class="find-sub">Outlined on the {missed.view} view: true-map cells you didn’t paint.</p>}
+          {missed && (
+            <p class="find-sub">
+              Outlined on the {VIEW_META[missed.view].sub} ({missed.view}): true-map cells you didn’t paint.
+            </p>
+          )}
         </div>
         <div class="find">
           <h2 class="find-h">Peak activation</h2>
@@ -346,7 +351,22 @@ export function Reveal({ puzzle, entry, dateLabel, streaks }: Props) {
             </div>
             <div>
               <dt>Credit</dt>
-              <dd>{meta.source.attribution}</dd>
+              <dd>
+                {meta.source.dataset === 'neurosynth' && (
+                  <span class="odbl">
+                    Contains information from{' '}
+                    <a href="https://github.com/neurosynth/neurosynth-data" target="_blank" rel="noopener noreferrer">
+                      Neurosynth<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    , which is made available here under the{' '}
+                    <a href={meta.license?.uri ?? 'https://opendatacommons.org/licenses/odbl/1.0/'} target="_blank" rel="noopener noreferrer">
+                      Open Database License (ODbL)<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    .{' '}
+                  </span>
+                )}
+                {meta.source.attribution} <a href="#/about">Credits &amp; licenses</a>
+              </dd>
             </div>
             <div>
               <dt>Cite</dt>

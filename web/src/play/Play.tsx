@@ -4,7 +4,12 @@ import { VIEWS, viewField, type DecodedPuzzle, type Dims, type View } from '../l
 import { encodePainting, save } from '../lib/save.ts'
 import { score } from '../lib/scoring.ts'
 import { ArrowIcon, BrushIcon, ClearIcon, EraserIcon, RedoIcon, UndoIcon } from '../ui/icons.tsx'
+import { useMedia } from '../ui/useMedia.ts'
 import { ViewPanel, type Tool, type ToolState } from './ViewPanel.tsx'
+import { tabId, ViewSwitcher } from './ViewSwitcher.tsx'
+
+/** Phone layout: one large view at a time with a switcher (styles.css uses the same width). */
+export const PHONE_QUERY = '(max-width: 640px)'
 
 const MIN_SIZE = 1
 const MAX_SIZE = 8
@@ -34,7 +39,9 @@ export function Play({ puzzle, date, onSubmitted }: Props) {
   const [size, setSize] = useState(3)
   const tools = useRef<ToolState>({ tool, size })
   tools.current = { tool, size }
-  const [, setRev] = useState(0)
+  const [rev, setRev] = useState(0)
+  const phone = useMedia(PHONE_QUERY)
+  const [active, setActive] = useState<View>('sagittal')
   const [notice, setNotice] = useState('')
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -136,7 +143,8 @@ export function Play({ puzzle, date, onSubmitted }: Props) {
         : `${paintedViews} of 3 views painted. An unpainted view scores 0.`
 
   return (
-    <div class="play" ref={rootRef}>
+    <div class="play" ref={rootRef} data-layout={phone ? 'phone' : 'wide'}>
+      {phone && <ViewSwitcher active={active} onSelect={setActive} views={puzzle.views} doc={doc} rev={rev} />}
       <section class="views" aria-label="Brain views">
         {VIEWS.map((v) => (
           <ViewPanel
@@ -148,6 +156,8 @@ export function Play({ puzzle, date, onSubmitted }: Props) {
             count={doc.count(v)}
             onCommit={sync}
             onToolKey={toolKey}
+            hidden={phone && v !== active}
+            tabId={phone ? tabId(v) : undefined}
           />
         ))}
       </section>

@@ -29,6 +29,16 @@ interface StatsProps {
 }
 const loadReveal = () => import('./reveal/Reveal.tsx').then((m) => m.Reveal)
 const loadStats = () => import('./stats/Stats.tsx').then((m) => m.Stats)
+const loadHow = () => import('./info/InfoPages.tsx').then((m) => m.HowToPlay)
+const loadAbout = () => import('./info/InfoPages.tsx').then((m) => m.About)
+
+const TITLES: Record<Route, string> = {
+  play: 'Paint the Brain: a daily neuroscience game',
+  reveal: 'Your Result · Paint the Brain',
+  stats: 'Your Stats · Paint the Brain',
+  how: 'How to Play · Paint the Brain',
+  about: 'About, Data & Privacy · Paint the Brain',
+}
 
 /** A route component in its own chunk, fetched the first time `wanted` is true. */
 function useLazyComponent<P>(
@@ -103,6 +113,12 @@ export function App() {
   const [Dev, setDev] = useState<ComponentType<{ date: string }> | null>(null)
   const RevealScreen = useLazyComponent<RevealProps>(loadReveal, route === 'reveal' && !!result)
   const StatsScreen = useLazyComponent<StatsProps>(loadStats, route === 'stats')
+  const HowScreen = useLazyComponent<object>(loadHow, route === 'how')
+  const AboutScreen = useLazyComponent<{ onDataCleared: () => void }>(loadAbout, route === 'about')
+
+  useEffect(() => {
+    document.title = TITLES[route]
+  }, [route])
 
   // The reveal exists only after submitting today's painting.
   useEffect(() => {
@@ -148,7 +164,7 @@ export function App() {
           </span>
         </a>
         <nav class="nav" aria-label="Main">
-          <a href="#/how" aria-label="How to Play" aria-current={route === 'how' ? 'page' : undefined}>
+          <a href="#/how" aria-current={route === 'how' ? 'page' : undefined}>
             <span class="long">How to Play</span>
             <span class="short">Rules</span>
           </a>
@@ -170,8 +186,13 @@ export function App() {
       </header>
 
       <main id="main" class={`main route-${route}`}>
-        {route === 'how' && <HowToPlay />}
-        {route === 'about' && <About />}
+        {route === 'how' && (HowScreen ? <HowScreen /> : <p class="loading">Loading…</p>)}
+        {route === 'about' &&
+          (AboutScreen ? (
+            <AboutScreen onDataCleared={() => setHistoryRev((r) => r + 1)} />
+          ) : (
+            <p class="loading">Loading…</p>
+          ))}
         {route === 'stats' &&
           (StatsScreen ? <StatsScreen history={history} today={date} /> : <p class="loading">Loading stats…</p>)}
         {route === 'reveal' &&
@@ -264,45 +285,5 @@ function AlreadyPlayed({ entry }: { entry: HistoryEntry }) {
         Next brain in <span class="num">{countdown}</span>
       </p>
     </section>
-  )
-}
-
-function HowToPlay() {
-  return (
-    <article class="page">
-      <h1>How to Play</h1>
-      <ol>
-        <li>Read today’s term, a word that shows up in neuroscience papers.</li>
-        <li>
-          Paint where you think published brain-imaging studies report activity for it, on three
-          views of the same brain: from the side, the front and the top.
-        </li>
-        <li>Submit once. Your score (0–100) is how well your painting overlaps the published map.</li>
-      </ol>
-      <p>
-        Keyboard: focus a view with Tab, move the cursor with the arrow keys, hold Space to paint,
-        E toggles the eraser, [ and ] change brush size, Ctrl/⌘&nbsp;Z undoes.
-      </p>
-      <a class="text-link" href="#/">
-        Back to Today
-      </a>
-    </article>
-  )
-}
-
-function About() {
-  return (
-    <article class="page">
-      <h1>About</h1>
-      <p>
-        Paint the Brain is a free daily game built on open meta-analytic brain maps (Neurosynth and
-        NeuroQuery). It runs entirely in your browser: no accounts, no tracking, and your results
-        stay on this device.
-      </p>
-      <p>Full credits and data sources are coming soon.</p>
-      <a class="text-link" href="#/">
-        Back to Today
-      </a>
-    </article>
   )
 }

@@ -697,10 +697,10 @@
   margin-top: 14px;
 }
 .share-copy {
-  height: 42px;
+  height: 44px;
 }
 .ghost {
-  height: 42px;
+  height: 44px;
   padding: 0 16px;
   border: 1px solid var(--line-2);
   border-radius: 11px;
@@ -883,4 +883,16 @@
   .next-time {
     justify-items: start;
   }
+}
+
+.source dd a {
+  color: var(--paint);
+  text-underline-offset: 3px;
+  border-radius: 3px;
+}
+.source dd a:hover {
+  color: #9af0ff;
+}
+.odbl {
+  color: var(--ink);
 }
