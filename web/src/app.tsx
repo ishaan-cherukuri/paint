@@ -1,4 +1,5 @@
 import type { ComponentChildren, ComponentType } from 'preact'
+import { DevReplay } from './dev/DevReplay.tsx'
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { getActiveDate, parseDate, puzzleEntryFor } from './lib/date.ts'
 import { formatCountdown } from './lib/format.ts'
@@ -237,7 +238,7 @@ export function App() {
                   </div>
                 </section>
                 {result ? (
-                  <AlreadyPlayed entry={result} />
+                  <AlreadyPlayed entry={result} date={date} />
                 ) : (
                   <Play
                     puzzle={load.puzzle}
@@ -268,7 +269,7 @@ function Empty({ title, children }: { title: string; children: ComponentChildren
   )
 }
 
-function AlreadyPlayed({ entry }: { entry: HistoryEntry }) {
+function AlreadyPlayed({ entry, date }: { entry: HistoryEntry; date: string }) {
   const countdown = formatCountdown(useCountdown())
   return (
     <section class="played" aria-labelledby="played-h">
@@ -284,6 +285,7 @@ function AlreadyPlayed({ entry }: { entry: HistoryEntry }) {
       <p class="next">
         Next brain in <span class="num">{countdown}</span>
       </p>
+      {import.meta.env.DEV && <DevReplay date={date} />}
     </section>
   )
 }

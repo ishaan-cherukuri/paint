@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { DevReplay } from '../dev/DevReplay.tsx'
 import { countdownWords, formatCountdown, formatMni, pct } from '../lib/format.ts'
 import { PaintDoc } from '../lib/paint.ts'
 import { VIEWS, viewField, type DecodedPuzzle, type Dims, type Masks, type View } from '../lib/puzzle.ts'
@@ -377,7 +378,7 @@ export function Reveal({ puzzle, entry, dateLabel, streaks }: Props) {
 
         <aside class="side">
           <Share entry={entry} streak={streaks.current} />
-          <Next streaks={streaks} />
+          <Next streaks={streaks} date={puzzle.meta.date} />
         </aside>
       </div>
     </article>
@@ -466,7 +467,7 @@ function Share({ entry, streak }: { entry: HistoryEntry; streak: number }) {
   )
 }
 
-function Next({ streaks }: { streaks: Streaks }) {
+function Next({ streaks, date }: { streaks: Streaks; date: string }) {
   const ms = useCountdown()
   return (
     <section class="card next-card" aria-labelledby="next-h">
@@ -495,6 +496,7 @@ function Next({ streaks }: { streaks: Streaks }) {
       <a class="text-link next-link" href="#/stats">
         View Stats <ArrowIcon />
       </a>
+      {import.meta.env.DEV && <DevReplay date={date} />}
     </section>
   )
 }

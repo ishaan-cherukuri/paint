@@ -1123,3 +1123,23 @@ input {
     display: none;
   }
 }
+
+/* dev-only replay button (never rendered in production) */
+.dev-replay {
+  margin-top: 1rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px dashed #f5b14c;
+  border-radius: 10px;
+  background: transparent;
+  color: #f5b14c;
+  font: 500 0.875rem/1 'IBM Plex Mono', monospace;
+  cursor: pointer;
+}
+.dev-replay:hover {
+  background: rgb(245 177 76 / 0.1);
+}
+.dev-replay:focus-visible {
+  outline: 2px solid #f5b14c;
+  outline-offset: 2px;
+}
