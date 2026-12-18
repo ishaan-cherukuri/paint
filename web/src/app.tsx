@@ -1,22 +1,12 @@
 import type { ComponentChildren, ComponentType } from 'preact'
-import { DevReplay } from './dev/DevReplay.tsx'
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { getActiveDate, parseDate, puzzleEntryFor } from './lib/date.ts'
-import { formatCountdown } from './lib/format.ts'
 import { decodePuzzle, type DecodedPuzzle, type IndexJSON, type PuzzleJSON } from './lib/puzzle.ts'
+import { decideRoute, type Route } from './lib/route.ts'
 import { save, scoresByDate, type History, type HistoryEntry } from './lib/save.ts'
 import { computeStreaks, type Streaks } from './lib/streak.ts'
 import { Play } from './play/Play.tsx'
-import { ArrowIcon, StreakIcon } from './ui/icons.tsx'
-import { useCountdown } from './ui/useCountdown.ts'
-
-type Route = 'play' | 'reveal' | 'stats' | 'how' | 'about'
-
-function routeFromHash(hash: string): Route {
-  const h = hash.replace(/^#\/?/, '')
-  if (h === 'reveal' || h === 'stats' || h === 'how' || h === 'about') return h
-  return 'play'
-}
+import { Splats } from './ui/Splats.tsx'
 
 interface RevealProps {
   puzzle: DecodedPuzzle
@@ -28,17 +18,23 @@ interface StatsProps {
   history: History
   today: string
 }
+interface LandingProps {
+  number: number | null
+  dateLabel: string
+}
+const loadLanding = () => import('./landing/Landing.tsx').then((m) => m.Landing)
 const loadReveal = () => import('./reveal/Reveal.tsx').then((m) => m.Reveal)
 const loadStats = () => import('./stats/Stats.tsx').then((m) => m.Stats)
 const loadHow = () => import('./info/InfoPages.tsx').then((m) => m.HowToPlay)
 const loadAbout = () => import('./info/InfoPages.tsx').then((m) => m.About)
 
 const TITLES: Record<Route, string> = {
+  landing: 'Paint the Brain: a daily neuroscience game',
   play: 'Paint the Brain: a daily neuroscience game',
-  reveal: 'Your Result · Paint the Brain',
-  stats: 'Your Stats · Paint the Brain',
-  how: 'How to Play · Paint the Brain',
-  about: 'About, Data & Privacy · Paint the Brain',
+  reveal: 'Your result · Paint the Brain',
+  stats: 'Your stats · Paint the Brain',
+  how: 'How to play · Paint the Brain',
+  about: 'About, data and privacy · Paint the Brain',
 }
 
 /** A route component in its own chunk, fetched the first time `wanted` is true. */
@@ -61,16 +57,24 @@ function useLazyComponent<P>(
   return C
 }
 
-function useRoute(): Route {
-  const [route, setRoute] = useState(() => routeFromHash(location.hash))
+/** The screen to show, decided at load and on every hash change (lib/route.ts). */
+/** Decide the screen and keep the address in step: results live at #/reveal. */
+function decide(date: string): Route {
+  const route = decideRoute(date, save.loadHistory(), save.landingSeen(), location.hash)
+  if (route === 'reveal' && location.hash !== '#/reveal') window.history.replaceState(null, '', '#/reveal')
+  else if (route !== 'reveal' && location.hash === '#/reveal') window.history.replaceState(null, '', '#/')
+  return route
+}
+function useRoute(date: string): Route {
+  const [route, setRoute] = useState(() => decide(date))
   useEffect(() => {
     const on = () => {
-      setRoute(routeFromHash(location.hash))
+      setRoute(decide(date))
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
-  }, [])
+  }, [date])
   return route
 }
 
@@ -104,14 +108,15 @@ function formatDate(date: string): string {
 }
 
 export function App() {
-  const route = useRoute()
   const date = useMemo(() => getActiveDate(new Date(), location.search, import.meta.env.DEV), [])
+  const route = useRoute(date)
   const [load, setLoad] = useState<Load>({ state: 'loading' })
   const [historyRev, setHistoryRev] = useState(0)
   const history = useMemo(() => save.loadHistory(), [historyRev])
   const result = history[date] ?? null
   const streaks = computeStreaks(scoresByDate(history), date)
   const [Dev, setDev] = useState<ComponentType<{ date: string }> | null>(null)
+  const LandingScreen = useLazyComponent<LandingProps>(loadLanding, route === 'landing')
   const RevealScreen = useLazyComponent<RevealProps>(loadReveal, route === 'reveal' && !!result)
   const StatsScreen = useLazyComponent<StatsProps>(loadStats, route === 'stats')
   const HowScreen = useLazyComponent<object>(loadHow, route === 'how')
@@ -121,14 +126,13 @@ export function App() {
     document.title = TITLES[route]
   }, [route])
 
-  // The reveal exists only after submitting today's painting.
   useEffect(() => {
-    if (route === 'reveal' && !result) location.replace('#/')
-  }, [route, result])
+    if (route === 'landing') save.markLandingSeen(date)
+  }, [route, date])
 
   // Warm the reveal chunk while the player paints, so submitting feels instant.
   useEffect(() => {
-    if (route !== 'play' || load.state !== 'ready') return
+    if ((route !== 'play' && route !== 'landing') || load.state !== 'ready') return
     const t = setTimeout(() => void loadReveal().catch(() => {}), 2500)
     return () => clearTimeout(t)
   }, [route, load.state])
@@ -154,39 +158,40 @@ export function App() {
 
   return (
     <>
+      <Splats />
       <a class="skip" href="#main">
         Skip to content
       </a>
-      <header class="top">
-        <a class="wordmark" href="#/" aria-label="Paint the Brain, today’s puzzle" translate={false}>
-          <span class="wm-mark" aria-hidden="true" />
-          <span class="wm-text">
-            Paint <em>the</em> Brain
-          </span>
-        </a>
+      <header class="top" data-route={route}>
+        {route !== 'landing' && (
+          <a class="wordmark" href="#/" aria-label="Paint the Brain, today’s puzzle" translate={false}>
+            Paint the Brain
+          </a>
+        )}
         <nav class="nav" aria-label="Main">
           <a href="#/how" aria-current={route === 'how' ? 'page' : undefined}>
-            <span class="long">How to Play</span>
-            <span class="short">Rules</span>
+            How to play
+          </a>
+          <a
+            href="#/stats"
+            aria-current={route === 'stats' ? 'page' : undefined}
+            aria-label={`Stats. Current streak ${streaks.current} ${streaks.current === 1 ? 'day' : 'days'}`}
+          >
+            Stats
           </a>
           <a href="#/about" aria-current={route === 'about' ? 'page' : undefined}>
             About
           </a>
         </nav>
-        <a
-          class="badge"
-          href="#/stats"
-          aria-current={route === 'stats' ? 'page' : undefined}
-          aria-label={`Stats. Current streak ${streaks.current} ${streaks.current === 1 ? 'day' : 'days'}, best ${streaks.best}, ${Object.keys(history).length} played`}
-          title={`Stats · best streak ${streaks.best} · ${Object.keys(history).length} played`}
-        >
-          <StreakIcon />
-          <span class="badge-num">{streaks.current}</span>
-          <span class="badge-lbl">streak</span>
-        </a>
       </header>
 
       <main id="main" class={`main route-${route}`}>
+        {route === 'landing' &&
+          (LandingScreen ? (
+            <LandingScreen number={meta?.number ?? null} dateLabel={formatDate(date)} />
+          ) : (
+            <p class="loading">Loading…</p>
+          ))}
         {route === 'how' && (HowScreen ? <HowScreen /> : <p class="loading">Loading…</p>)}
         {route === 'about' &&
           (AboutScreen ? (
@@ -221,35 +226,16 @@ export function App() {
                 There’s no puzzle scheduled for {formatDate(date)}. Come back tomorrow for a new term.
               </Empty>
             )}
-            {meta && load.state === 'ready' && (
-              <>
-                <section class="prompt" aria-labelledby="term">
-                  <p class="kicker">
-                    <span>No.&nbsp;{meta.number}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{formatDate(date)}</span>
-                  </p>
-                  <h1 id="term" class="term" tabIndex={-1}>
-                    {meta.prompt.term}
-                  </h1>
-                  <div class="prompt-side">
-                    <p class="definition">{meta.prompt.definition}</p>
-                    <p class="hint">Paint where you think published studies report activation.</p>
-                  </div>
-                </section>
-                {result ? (
-                  <AlreadyPlayed entry={result} date={date} />
-                ) : (
-                  <Play
-                    puzzle={load.puzzle}
-                    date={date}
-                    onSubmitted={() => {
-                      setHistoryRev((r) => r + 1)
-                      location.hash = '#/reveal'
-                    }}
-                  />
-                )}
-              </>
+            {load.state === 'ready' && (
+              <Play
+                puzzle={load.puzzle}
+                date={date}
+                dateLabel={formatDate(date)}
+                onSubmitted={() => {
+                  setHistoryRev((r) => r + 1)
+                  location.hash = '#/reveal'
+                }}
+              />
             )}
           </>
         )}
@@ -262,30 +248,8 @@ export function App() {
 function Empty({ title, children }: { title: string; children: ComponentChildren }) {
   return (
     <section class="empty">
-      <div class="empty-glyph" aria-hidden="true" />
       <h1>{title}</h1>
       <p>{children}</p>
-    </section>
-  )
-}
-
-function AlreadyPlayed({ entry, date }: { entry: HistoryEntry; date: string }) {
-  const countdown = formatCountdown(useCountdown())
-  return (
-    <section class="played" aria-labelledby="played-h">
-      <p class="kicker">Already painted</p>
-      <h2 id="played-h">
-        You scored <span class="num">{entry.score}</span>
-      </h2>
-      <p>One painting per day. Your result is saved on this device.</p>
-      <a class="submit as-link" href="#/reveal">
-        View Result
-        <ArrowIcon />
-      </a>
-      <p class="next">
-        Next brain in <span class="num">{countdown}</span>
-      </p>
-      {import.meta.env.DEV && <DevReplay date={date} />}
     </section>
   )
 }

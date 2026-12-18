@@ -3,10 +3,10 @@
  * the cell resolution and only rescaled on resize:
  *
  * - HeatLayer: the uint8 overlay (MIP of the positive z map / peak z) through the heat colormap,
- *   bilinearly interpolated *before* colour mapping so gradients stay in-palette, plus a soft
- *   additive bloom.
+ *   bilinearly interpolated *before* colour mapping so gradients stay in-palette: matte poster
+ *   paint, no bloom.
  * - ContourLayer: the thresholded answer (the cells that were scored) as a smooth iso-line of
- *   its tent-blurred mask: a warm white line with a dark halo so it reads on any background.
+ *   its tent-blurred mask: a deep red line with a paper halo so it reads over paint.
  */
 import { heatColor } from '../lib/reveal.ts'
 
@@ -90,52 +90,29 @@ abstract class Layer {
 
 export class HeatLayer extends Layer {
   private readonly hi: HTMLCanvasElement
-  private readonly glowHalf: HTMLCanvasElement
-  private readonly glowQuarter: HTMLCanvasElement
 
   constructor(canvas: HTMLCanvasElement, w: number, h: number, overlay: Uint8Array) {
     super(canvas)
     const field = new Float32Array(w * h)
     for (let i = 0; i < field.length; i++) field[i] = overlay[i] / 255
-    // colour LUT over 256 steps
+    // colour LUT over 256 steps, posterized into flat coats like layered poster paint; the
+    // weakest values stay bare paper
+    const BANDS = 5
     const lut = new Uint32Array(256)
     for (let k = 0; k < 256; k++) {
       const t = k / 255
-      const [r, g, b] = heatColor(t)
-      lut[k] = pack(r, g, b, 255 * 0.93 * smooth(0.08, 0.5, t))
+      const [r, g, b] = heatColor(Math.min(1, Math.floor(t * BANDS) / (BANDS - 1)))
+      lut[k] = pack(r, g, b, 255 * 0.9 * smooth(0.2, 0.24, t))
     }
     this.hi = upsample(field, w, h, (f) => lut[Math.min(255, Math.max(0, Math.round(f * 255)))])
-    // bloom source at cell resolution: brightest parts only
-    const glow = makeCanvas(w, h)
-    const gctx = ctx2d(glow)
-    const gimg = gctx.createImageData(w, h)
-    const g32 = new Uint32Array(gimg.data.buffer)
-    for (let i = 0; i < field.length; i++) {
-      const [r, g, b] = heatColor(field[i])
-      g32[i] = pack(r, g, b, 255 * smooth(0.35, 1, field[i]))
-    }
-    gctx.putImageData(gimg, 0, 0)
-    this.glowHalf = makeCanvas(Math.ceil(w / 2), Math.ceil(h / 2))
-    ctx2d(this.glowHalf).drawImage(glow, 0, 0, this.glowHalf.width, this.glowHalf.height)
-    this.glowQuarter = makeCanvas(Math.ceil(w / 4), Math.ceil(h / 4))
-    ctx2d(this.glowQuarter).drawImage(this.glowHalf, 0, 0, this.glowQuarter.width, this.glowQuarter.height)
   }
 
   draw() {
     const { ctx, canvas } = this
-    const W = canvas.width
-    const H = canvas.height
-    ctx.clearRect(0, 0, W, H)
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.imageSmoothingEnabled = true
     ctx.imageSmoothingQuality = 'high'
-    ctx.globalCompositeOperation = 'lighter'
-    ctx.globalAlpha = 0.34
-    ctx.drawImage(this.glowQuarter, 0, 0, W, H)
-    ctx.globalAlpha = 0.22
-    ctx.drawImage(this.glowHalf, 0, 0, W, H)
-    ctx.globalCompositeOperation = 'source-over'
-    ctx.globalAlpha = 1
-    ctx.drawImage(this.hi, 0, 0, W, H)
+    ctx.drawImage(this.hi, 0, 0, canvas.width, canvas.height)
   }
 }
 
@@ -154,15 +131,17 @@ export class ContourLayer extends Layer {
             at(r + 1, c - 1) + 2 * at(r + 1, c) + at(r + 1, c + 1)) / 16
       }
     }
-    const LINE = [255, 240, 222]
+    const LINE = [110, 14, 24]
+    const HALO = [253, 251, 247]
     this.hi = upsample(field, w, h, (f) => {
       const d = Math.abs(f - 0.47)
       const line = 1 - smooth(0.028, 0.06, d)
       const halo = (1 - smooth(0.06, 0.13, d)) * 0.6
       const a = line + halo * (1 - line)
       if (a <= 0.004) return 0
-      const k = line / a // share of the light line in the mix (halo is black)
-      return pack(LINE[0] * k, LINE[1] * k, LINE[2] * k, 255 * a)
+      const k = line / a // share of the line in the mix (the rest is paper halo)
+      const mix = (j: number) => Math.round(LINE[j] * k + HALO[j] * (1 - k))
+      return pack(mix(0), mix(1), mix(2), 255 * a)
     })
   }
 

@@ -11,12 +11,6 @@ const base = {
   'aria-hidden': true,
 } as const
 
-export const BrushIcon = () => (
-  <svg {...base}>
-    <path d="M14.5 4.5l5 5L11 18a3 3 0 0 1-2 .9H5.1V15a3 3 0 0 1 .9-2z" />
-    <path d="M12.5 6.5l5 5" />
-  </svg>
-)
 export const EraserIcon = () => (
   <svg {...base}>
     <path d="M8.5 19.5l-4-4a2 2 0 0 1 0-2.8l8.7-8.7a2 2 0 0 1 2.8 0l4 4a2 2 0 0 1 0 2.8L13 19.5z" />
@@ -48,10 +42,5 @@ export const StreakIcon = () => (
 export const ArrowIcon = () => (
   <svg {...base} width={16} height={16}>
     <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-)
-export const CheckIcon = () => (
-  <svg {...base} width={12} height={12} stroke-width={2.4}>
-    <path d="M5 12.5l4.5 4.5L19 7.5" />
   </svg>
 )

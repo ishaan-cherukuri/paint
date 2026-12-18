@@ -252,14 +252,11 @@ license is reproduced verbatim as its condition 2 requires
 Self-hosted from npm (@fontsource packages, bundled into the site; no font
 CDN is contacted). Each package's LICENSE file holds the full OFL text.
 
-  Instrument Serif   Copyright 2022 The Instrument Serif Project Authors
-                     (https://github.com/Instrument/instrument-serif)
-                     package @fontsource/instrument-serif
-  Hanken Grotesk     Copyright 2021 The Hanken Grotesk Project Authors
-                     (https://github.com/marcologous/hanken-grotesk)
-                     package @fontsource-variable/hanken-grotesk
-  IBM Plex Mono      Copyright 2017 IBM Corp. All rights reserved.
-                     package @fontsource/ibm-plex-mono
+  Caveat Brush       Copyright 2015 Google Inc. All Rights Reserved.
+                     package @fontsource/caveat-brush
+  Figtree            Copyright 2022 The Figtree Project Authors
+                     (https://github.com/erikdkennedy/figtree)
+                     package @fontsource-variable/figtree
 
   These fonts are licensed under the SIL Open Font License, Version 1.1,
   available with a FAQ at http://scripts.sil.org/OFL (as given in each
@@ -277,3 +274,22 @@ notice is legally required here; we credit them on the About page anyway.
 NiMARE asks users to cite: Salo T et al. (2023). NiMARE: Neuroimaging
 Meta-Analysis Research Environment. Aperture Neuro 3:1-32.
 doi:10.52294/001c.87681
+
+
+7. LANDING-PAGE BRAIN POINTS: MNI152NLin6Asym brain mask, FSL licence
+----------------------------------------------------------------------
+
+web/public/brain-points.bin holds 4,000 surface points (x, y, z in mm,
+int8) sampled by pipeline/paint_pipeline/brainpoints.py from NiMARE's
+default 2 mm brain mask, tpl-MNI152NLin6Asym_res-02_desc-brain_mask.nii.gz
+("FSL's MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain
+Stereotaxic Registration Model", Janke AL), as distributed by TemplateFlow.
+
+TemplateFlow lists this template under the FSL licence
+(SPDX LicenseRef-FMRIB-FSL): "FMRIB Software Library, Release 6.0
+(c) 2018, The University of Oxford", for non-commercial use only. Full text:
+https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin6Asym/master/LICENSE
+
+The points are provided free of charge and without financial return, under
+the same conditions. They are not covered by this repository's MIT or ODbL
+terms. See docs/SOURCES.md A8 for what could not be confirmed.

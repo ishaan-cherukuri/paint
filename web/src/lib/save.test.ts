@@ -46,9 +46,28 @@ describe('save', () => {
     expect(s.loadProgress('2026-12-12', dims)).toBeNull()
     s.saveProgress('2026-12-12', masks())
     const again = createSave(createStore(() => kv)).loadProgress('2026-12-12', dims)
-    expect(again).toEqual(masks())
+    expect(again).toEqual({ masks: masks(), step: 0 })
     s.clearProgress('2026-12-12')
     expect(s.loadProgress('2026-12-12', dims)).toBeNull()
+  })
+
+  it('autosaves the current step with the painting', () => {
+    const kv = memKV()
+    const s = createSave(createStore(() => kv))
+    s.saveProgress('2026-12-12', masks(), 2)
+    expect(createSave(createStore(() => kv)).loadProgress('2026-12-12', dims)?.step).toBe(2)
+    // saves from before steps existed resume at the first step
+    kv.data.set(`${PREFIX}progress:2026-12-12`, JSON.stringify({ v: 1, views: encodePainting(masks()) }))
+    expect(createSave(createStore(() => kv)).loadProgress('2026-12-12', dims)?.step).toBe(0)
+  })
+
+  it('remembers the day the landing screen was shown', () => {
+    const kv = memKV()
+    const s = createSave(createStore(() => kv))
+    expect(s.landingSeen()).toBeNull()
+    s.markLandingSeen('2026-12-13')
+    expect(kv.data.get(`${PREFIX}landing`)).toBe('2026-12-13')
+    expect(createSave(createStore(() => kv)).landingSeen()).toBe('2026-12-13')
   })
 
   it('ignores progress with the wrong dims or garbage', () => {
@@ -144,7 +163,9 @@ describe('save', () => {
       }),
     )
     s.saveProgress('2026-12-12', masks())
-    expect(s.loadProgress('2026-12-12', dims)).toEqual(masks())
+    expect(s.loadProgress('2026-12-12', dims)?.masks).toEqual(masks())
+    s.markLandingSeen('2026-12-12')
+    expect(s.landingSeen()).toBe('2026-12-12')
     expect(s.saveResult('2026-12-12', entry(1))).toBe(true)
     expect(s.resultFor('2026-12-12')?.score).toBe(1)
   })

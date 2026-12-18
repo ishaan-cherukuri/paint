@@ -33,4 +33,6 @@ It does NOT cover:
 - web/src/generated/glass.ts, which is derived from nilearn's glass-brain
   schematics (BSD-3-Clause, (c) The nilearn developers): see DATA_LICENSE;
 - self-hosted fonts installed from npm (@fontsource packages), which are under
-  the SIL Open Font License 1.1: see DATA_LICENSE.
+  the SIL Open Font License 1.1: see DATA_LICENSE;
+- web/public/brain-points.bin, a point sample of the MNI152NLin6Asym brain
+  mask, under the FSL licence (non-commercial): see DATA_LICENSE section 7.

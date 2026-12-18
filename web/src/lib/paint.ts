@@ -1,7 +1,8 @@
 /**
  * The painting: one Uint8Array per view (1 = painted), edits restricted to in-brain cells, and
- * whole-stroke undo/redo across views. A "stroke" is everything between beginStroke() and
- * endStroke() (any number of stamps, in any views); clear() is a single stroke too.
+ * whole-stroke undo/redo kept separately per view (the game edits one view at a time, and undo
+ * must never reach a view that is already locked). A "stroke" is everything between
+ * beginStroke() and endStroke(); clear(view) is a single stroke too.
  *
  * Coordinates are in cell units with (0, 0) the top-left corner of cell (0, 0); cell (c, r)
  * has its centre at (c + 0.5, r + 0.5). A stamp of radius r covers cells whose centre lies
@@ -15,7 +16,6 @@ interface Edit {
   prev: Uint8Array
   next: Uint8Array
 }
-type Stroke = Edit[]
 
 export const MAX_UNDO = 200
 
@@ -26,8 +26,8 @@ export class PaintDoc {
   private readonly brain: Masks
   private readonly dims: Record<View, Dims>
   private readonly counts: Record<View, number> = { sagittal: 0, coronal: 0, axial: 0 }
-  private undoStack: Stroke[] = []
-  private redoStack: Stroke[] = []
+  private undoStacks: Record<View, Edit[]> = { sagittal: [], coronal: [], axial: [] }
+  private redoStacks: Record<View, Edit[]> = { sagittal: [], coronal: [], axial: [] }
   /** per view: cell -> value before the current stroke touched it */
   private pending: Map<View, Map<number, number>> | null = null
   private listeners = new Set<ChangeListener>()
@@ -76,12 +76,12 @@ export class PaintDoc {
     return this.counts.sagittal + this.counts.coronal + this.counts.axial
   }
 
-  get canUndo(): boolean {
-    return this.undoStack.length > 0
+  canUndo(v: View): boolean {
+    return this.undoStacks[v].length > 0
   }
 
-  get canRedo(): boolean {
-    return this.redoStack.length > 0
+  canRedo(v: View): boolean {
+    return this.redoStacks[v].length > 0
   }
 
   get inStroke(): boolean {
@@ -143,7 +143,7 @@ export class PaintDoc {
     const pending = this.pending
     this.pending = null
     if (!pending) return false
-    const stroke: Stroke = []
+    let changed = false
     for (const [view, rec] of pending) {
       const idx: number[] = []
       const prev: number[] = []
@@ -156,74 +156,58 @@ export class PaintDoc {
         next.push(m[i])
       }
       if (idx.length) {
-        stroke.push({
-          view,
-          idx: Int32Array.from(idx),
-          prev: Uint8Array.from(prev),
-          next: Uint8Array.from(next),
-        })
+        this.push({ view, idx: Int32Array.from(idx), prev: Uint8Array.from(prev), next: Uint8Array.from(next) })
+        changed = true
       }
     }
-    if (!stroke.length) return false
-    this.push(stroke)
+    return changed
+  }
+
+  private push(e: Edit) {
+    const stack = this.undoStacks[e.view]
+    stack.push(e)
+    if (stack.length > MAX_UNDO) stack.shift()
+    this.redoStacks[e.view] = []
+  }
+
+  /** Erase one view (one undoable stroke in that view). Returns false if already empty. */
+  clear(v: View): boolean {
+    if (this.pending) this.endStroke()
+    const m = this.masks[v]
+    const idx: number[] = []
+    for (let i = 0; i < m.length; i++) if (m[i]) idx.push(i)
+    if (!idx.length) return false
+    for (const i of idx) m[i] = 0
+    this.push({ view: v, idx: Int32Array.from(idx), prev: new Uint8Array(idx.length).fill(1), next: new Uint8Array(idx.length) })
+    this.counts[v] = 0
+    this.emit(v, null)
     return true
   }
 
-  private push(stroke: Stroke) {
-    this.undoStack.push(stroke)
-    if (this.undoStack.length > MAX_UNDO) this.undoStack.shift()
-    this.redoStack = []
+  private apply(e: Edit, which: 'prev' | 'next') {
+    const m = this.masks[e.view]
+    const vals = e[which]
+    for (let k = 0; k < e.idx.length; k++) m[e.idx[k]] = vals[k]
+    this.recount(e.view)
+    this.emit(e.view, null)
   }
 
-  /** Erase everything (one undoable stroke). Returns false if already empty. */
-  clear(): boolean {
+  /** Undo the last stroke in view `v` only. */
+  undo(v: View): boolean {
     if (this.pending) this.endStroke()
-    const stroke: Stroke = []
-    for (const v of VIEWS) {
-      const m = this.masks[v]
-      const idx: number[] = []
-      for (let i = 0; i < m.length; i++) if (m[i]) idx.push(i)
-      if (!idx.length) continue
-      for (const i of idx) m[i] = 0
-      stroke.push({
-        view: v,
-        idx: Int32Array.from(idx),
-        prev: new Uint8Array(idx.length).fill(1),
-        next: new Uint8Array(idx.length),
-      })
-      this.counts[v] = 0
-      this.emit(v, null)
-    }
-    if (!stroke.length) return false
-    this.push(stroke)
+    const e = this.undoStacks[v].pop()
+    if (!e) return false
+    this.apply(e, 'prev')
+    this.redoStacks[v].push(e)
     return true
   }
 
-  private apply(stroke: Stroke, which: 'prev' | 'next') {
-    for (const e of stroke) {
-      const m = this.masks[e.view]
-      const vals = e[which]
-      for (let k = 0; k < e.idx.length; k++) m[e.idx[k]] = vals[k]
-      this.recount(e.view)
-      this.emit(e.view, null)
-    }
-  }
-
-  undo(): boolean {
+  redo(v: View): boolean {
     if (this.pending) this.endStroke()
-    const s = this.undoStack.pop()
-    if (!s) return false
-    this.apply(s, 'prev')
-    this.redoStack.push(s)
-    return true
-  }
-
-  redo(): boolean {
-    if (this.pending) this.endStroke()
-    const s = this.redoStack.pop()
-    if (!s) return false
-    this.apply(s, 'next')
-    this.undoStack.push(s)
+    const e = this.redoStacks[v].pop()
+    if (!e) return false
+    this.apply(e, 'next')
+    this.undoStacks[v].push(e)
     return true
   }
 }

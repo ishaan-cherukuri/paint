@@ -1,199 +1,135 @@
-/* How to Play + About (lazy chunk). Editorial column with a mono section index in the margin. */
+/* How to play + About (lazy chunk): one reading column of paper sheets on the yellow table. */
 
 .ip {
-  --danger: #ff7a6b;
-  width: min(1040px, 100%);
+  max-width: 760px;
   margin: 0 auto;
-  padding: clamp(22px, 5vh, 56px) 0 clamp(36px, 8vh, 88px);
-  animation: rise 0.6s var(--ease) both;
 }
-
 .ip-head {
-  display: grid;
-  gap: 14px;
-  padding-bottom: clamp(24px, 4vh, 40px);
-  margin-left: var(--ip-gutter);
-}
-.ip {
-  --ip-gutter: clamp(0px, 12vw, 150px);
+  margin-bottom: 24px;
 }
 .ip-head h1 {
-  margin: 0;
-  font: 400 clamp(52px, 7.2vw, 100px) / 0.92 var(--serif);
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  outline: none;
+  margin: 4px 0 16px;
+  font-size: clamp(32px, 4vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
 }
 .ip-head h1:focus {
-  /* focused programmatically on arrival so screen readers start here; not an interactive control */
   outline: none;
 }
 .ip-lede {
-  margin: 4px 0 0;
-  max-width: 58ch;
-  font-size: clamp(17px, 1.45vw, 20px);
-  line-height: 1.5;
-  color: var(--ink);
-  text-wrap: pretty;
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+}
+.ip-lede strong,
+.ip strong {
+  font-weight: 600;
 }
 .ip-job {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 12px;
-  margin: 6px 0 0;
-  max-width: 58ch;
-  padding: 14px 16px;
-  border: 1px solid rgba(79, 226, 255, 0.28);
-  border-radius: 12px;
-  background: linear-gradient(90deg, rgba(79, 226, 255, 0.08), transparent 80%);
-  font: 400 clamp(20px, 2vw, 26px) / 1.25 var(--serif);
-  text-wrap: pretty;
+  gap: 8px 12px;
+  margin: 16px 0 0;
+  font-size: 17px;
+  line-height: 26px;
 }
 .ip-tag {
-  font: 500 11px/1 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--paint);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
 }
-
-/* ---------- sections ---------- */
 
 .ip-sec {
-  display: grid;
-  grid-template-columns: var(--ip-gutter) minmax(0, 1fr);
-  padding: clamp(26px, 4vh, 40px) 0;
-  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding: 24px 32px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+  box-shadow: var(--shadow);
 }
 .ip-num {
-  margin: 10px 0 0;
-  font: 500 12px/1 var(--mono);
-  letter-spacing: 0.12em;
-  color: var(--paint);
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--ink-3);
 }
-.ip-body {
-  min-width: 0;
-  max-width: 70ch;
+.ip-body > :first-child {
+  margin-top: 0;
 }
 .ip-body h2 {
-  margin: 0 0 14px;
-  font: 400 clamp(30px, 3.2vw, 42px) / 1.05 var(--serif);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  scroll-margin-top: 24px;
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
 }
 .ip-body h3 {
-  margin: 26px 0 8px;
-  font-size: 16px;
-  font-weight: 650;
-  letter-spacing: 0.005em;
-  color: var(--ink);
-  scroll-margin-top: 24px;
+  margin: 24px 0 8px;
+  font-size: 17px;
+  font-weight: 500;
 }
 .ip-body p,
-.ip-body li,
-.ip-body dd {
-  color: var(--ink-2);
-  line-height: 1.62;
-  text-wrap: pretty;
+.ip-body li {
+  font-size: 16px;
+  line-height: 25px;
 }
 .ip-body p {
   margin: 0 0 12px;
 }
-.ip-body strong {
-  color: var(--ink);
-  font-weight: 620;
+.ip-small {
+  font-size: 14px !important;
+  color: var(--ink-2);
 }
-.ip-body em {
-  font-style: italic;
+.ip-list {
+  margin: 0 0 12px;
+  padding-left: 20px;
 }
-.ip a:not(.submit, .text-link) {
-  color: var(--paint);
-  text-decoration-color: rgba(79, 226, 255, 0.45);
-  text-underline-offset: 3px;
-  border-radius: 3px;
-  transition: color 0.15s, text-decoration-color 0.15s;
+.ip-list li + li {
+  margin-top: 8px;
 }
-.ip a:not(.submit, .text-link):hover {
-  color: #9af0ff;
-  text-decoration-color: currentColor;
+.ip-medical {
+  list-style: none;
+  margin-left: -20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--raised);
 }
-.ip code,
-.ip kbd {
-  font-family: var(--mono);
+
+code,
+kbd,
+pre {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--raised);
   font-size: 0.86em;
-}
-.ip code {
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink);
   overflow-wrap: anywhere;
 }
-.ip kbd {
+kbd {
   display: inline-block;
-  min-width: 1.9em;
-  padding: 2px 6px 1px;
+  min-width: 24px;
+  padding: 1px 6px;
   border: 1px solid var(--line-2);
   border-bottom-width: 2px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--ink);
-  font-size: 12px;
-  line-height: 1.4;
+  background: #fff;
+  font-size: 13px;
+  line-height: 20px;
   text-align: center;
-  white-space: nowrap;
-}
-.ip-small {
-  font-size: 14px;
 }
 
-.ip-list {
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-}
-.ip-list li {
-  position: relative;
-  margin: 0 0 10px;
-  padding-left: 20px;
-}
-.ip-list li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 0.68em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--paint);
-  box-shadow: 0 0 8px var(--paint-glow);
-}
-.ip-caveats li::before {
-  background: var(--heat);
-  box-shadow: 0 0 8px rgba(255, 138, 61, 0.4);
-}
-.ip-medical {
-  margin-top: 16px !important;
-  padding: 12px 14px 12px 34px !important;
-  border: 1px solid rgba(255, 138, 61, 0.35);
-  border-radius: 12px;
-  background: rgba(255, 138, 61, 0.06);
-}
-.ip-medical::before {
-  left: 16px !important;
-  top: calc(12px + 0.68em) !important;
-}
-
-/* ---------- diagram ---------- */
-
+/* views diagram */
 .ip-diagram {
-  margin: 18px 0 20px;
+  margin: 16px 0;
 }
 .ipd-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1.4vw, 16px);
+  gap: 12px;
 }
 .ipd-view {
   min-width: 0;
@@ -205,13 +141,11 @@
   aspect-ratio: 1;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background:
-    radial-gradient(120% 90% at 50% 0%, rgba(120, 160, 220, 0.08), transparent 70%),
-    rgba(10, 14, 20, 0.6);
+  background: #fff;
 }
 .ipd-box {
   /* one scale for all three, so their relative sizes are true */
-  --u: calc((100cqw - 34px) / 109);
+  --u: calc((100cqw - 40px) / 109);
   position: relative;
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
@@ -223,407 +157,289 @@
   height: 100%;
   overflow: visible;
   fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .ipd-e {
   position: absolute;
-  font: 500 9.5px/1 var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
   color: var(--ink-3);
 }
 .ipd-t {
-  top: -13px;
+  top: -14px;
   left: 50%;
   translate: -50% 0;
 }
 .ipd-b {
-  bottom: -13px;
+  bottom: -14px;
   left: 50%;
   translate: -50% 0;
 }
 .ipd-l {
-  left: -13px;
+  left: -14px;
   top: 50%;
   translate: 0 -50%;
 }
 .ipd-r {
-  right: -13px;
+  right: -14px;
   top: 50%;
   translate: 0 -50%;
 }
-.ipd-view[data-view='coronal'] :is(.ipd-l, .ipd-r),
-.ipd-view[data-view='axial'] :is(.ipd-l, .ipd-r) {
-  color: var(--paint);
-}
 .ipd-cap {
-  margin: 8px 2px 0 !important;
-  font-size: 14px;
-  color: var(--ink) !important;
-  font-weight: 600;
+  margin: 8px 0 0 !important;
+  font-size: 14px !important;
+  text-align: center;
 }
 .ipd-idx,
 .ipd-plane {
-  font: 500 11px/1 var(--mono);
-  letter-spacing: 0.08em;
-  color: var(--ink-3);
-  font-weight: 500;
-}
-.ipd-idx {
-  color: var(--paint);
-  margin-right: 2px;
-}
-.ipd-plane {
-  text-transform: uppercase;
-  margin-left: 4px;
+  color: var(--ink-2);
 }
 .ip-diagram figcaption {
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-3);
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
 }
 
-/* ---------- scoring ---------- */
-
+/* scoring */
 .ip-formula {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  margin: 8px 0 16px !important;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--paint);
-  border-radius: 4px 12px 12px 4px;
-  background: rgba(12, 17, 24, 0.6);
-  font: 400 14px/1.4 var(--mono);
-  color: var(--ink) !important;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--raised);
 }
 .ipf-l {
-  color: var(--paint);
-}
-.ipf-eq {
-  color: var(--ink-3);
+  font-weight: 500;
 }
 .ipf-frac {
   display: inline-grid;
   text-align: center;
+  font-size: 15px;
 }
 .ipf-frac span:first-child {
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--ink-3);
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--ink);
 }
 .ipf-frac span:last-child {
-  padding-top: 5px;
+  padding-top: 4px;
 }
 .ip-example {
-  margin: 14px 0 8px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  margin: 12px 0;
+  padding: 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--raised);
+  border-radius: 0 12px 12px 0;
 }
 .ip-example p {
-  margin: 0 !important;
-}
-.ip-example .num {
-  color: var(--paint);
+  margin: 0;
 }
 
 .ip-table-wrap {
   overflow-x: auto;
-  margin: 0 0 14px;
-  overscroll-behavior-x: contain;
 }
 .ip-table {
   width: 100%;
-  margin: 4px 0 14px;
+  margin: 0 0 12px;
   border-collapse: collapse;
   font-size: 15px;
 }
-.ip-table-wrap .ip-table {
-  margin: 0;
+.ip-table th,
+.ip-table td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 22px;
 }
 .ip-table th {
-  padding: 0 12px 8px 0;
-  border-bottom: 1px solid var(--line-2);
-  font: 500 11px/1.2 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--ink-3);
-}
-.ip-table td {
-  padding: 10px 12px 10px 0;
-  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
   color: var(--ink-2);
-  vertical-align: top;
-  line-height: 1.5;
 }
 .ip-scores td:last-child {
   white-space: nowrap;
-}
-.ip-scores td.num,
-.ip-scores td .num {
-  color: var(--ink);
-  font: 400 22px/1 var(--serif);
-}
-.ip-keys td:first-child {
-  width: 44%;
-  color: var(--ink);
 }
 .ip-storage td:first-child {
   white-space: nowrap;
 }
 .ip-storage code {
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
-/* ---------- about ---------- */
-
+/* about */
 .ip-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 16px 0 4px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 .ip-card {
-  padding: 16px 18px 6px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(12, 17, 24, 0.55);
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--raised);
 }
 .ip-card h3 {
-  margin: 0 0 8px;
-  font: 400 26px/1.1 var(--serif);
+  margin-top: 0;
 }
 .ip-card p {
-  font-size: 15px;
-}
-
-.ip-credits {
   margin: 0;
+  font-size: 15px !important;
+  line-height: 23px !important;
 }
-.ip-credits > div {
+.ip-credits {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 4px 18px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 16px;
+  margin: 0 0 16px;
 }
-.ip-credits > div:first-child {
-  padding-top: 0;
+.ip-credits div {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 16px;
 }
 .ip-credits dt {
-  padding-top: 5px;
-  font: 500 11px/1.3 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
+  font-weight: 500;
 }
 .ip-credits dd {
   margin: 0;
   font-size: 15px;
+  line-height: 23px;
 }
 .ip-credits dd p {
-  margin: 0 0 6px;
-}
-.ip-notice {
-  color: var(--ink) !important;
+  margin: 0 0 8px;
+  font-size: 15px;
 }
 .ip-cite {
-  font-size: 13.5px;
-  color: var(--ink-3) !important;
+  color: var(--ink-2);
 }
-
 .ip-open {
-  margin: 22px 0 0;
-  padding: 16px 18px 6px;
-  border: 1px solid rgba(79, 226, 255, 0.25);
-  border-radius: 14px;
-  background: linear-gradient(160deg, rgba(79, 226, 255, 0.07), transparent 60%);
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--raised);
 }
 .ip-open h3 {
   margin-top: 0;
 }
-
+.ip-open p {
+  margin: 0;
+}
 .ip-details {
-  margin-top: 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  margin-top: 16px;
 }
 .ip-details summary {
-  padding: 12px 16px;
   min-height: 44px;
-  font: 500 12px/1.6 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  font-weight: 500;
   cursor: pointer;
-  border-radius: 12px;
-}
-.ip-details summary:hover {
-  color: var(--ink);
-}
-.ip-details[open] summary {
-  border-bottom: 1px solid var(--line);
-  border-radius: 12px 12px 0 0;
-}
-.ip-details h3,
-.ip-details pre {
-  margin-left: 16px;
-  margin-right: 16px;
 }
 .ip-details pre {
-  margin-top: 0;
-  margin-bottom: 18px;
-  font: 400 11.5px/1.55 var(--mono);
-  color: var(--ink-3);
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: var(--r-ctl);
+  background: var(--raised);
+  font-size: 12px;
+  line-height: 18px;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
-
 .ip-short {
-  padding: 14px 16px;
+  padding: 16px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
-  color: var(--ink) !important;
+  background: var(--raised);
 }
 
 /* clear my data */
 .ip-clear {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
   margin-top: 16px;
-  padding: 16px 18px;
-  border: 1px solid var(--line-2);
-  border-radius: 14px;
-  background: rgba(12, 17, 24, 0.7);
-}
-.ip-clear[data-step='confirm'] {
-  border-color: rgba(255, 122, 107, 0.55);
-  background:
-    linear-gradient(160deg, rgba(255, 122, 107, 0.08), transparent 60%),
-    rgba(12, 17, 24, 0.7);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 .ip-clear-now {
   display: grid;
-  gap: 6px;
-  margin: 0 !important;
-  color: var(--ink) !important;
-  font-variant-numeric: tabular-nums;
+  gap: 2px;
+}
+.ip-clear-now .kicker {
+  color: var(--ink-2);
+  font-size: 13px;
 }
 .ip-confirm p {
-  margin: 0 0 12px !important;
-  color: var(--ink) !important;
+  margin: 0 0 12px;
 }
 .ip-confirm-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 .ghost-btn,
 .danger {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 18px;
-  border-radius: 11px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-}
-.ghost-btn {
+  padding: 0 16px;
   border: 1px solid var(--line-2);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--ink);
+  border-radius: var(--r-ctl);
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
 }
 .ghost-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--raised);
 }
 .ghost-btn:disabled {
   color: var(--ink-3);
-  cursor: not-allowed;
-  opacity: 0.7;
+  cursor: default;
 }
 .danger-outline {
-  border-color: rgba(255, 122, 107, 0.5);
-  color: #ffb3a9;
-}
-.danger-outline:hover:not(:disabled) {
-  background: rgba(255, 122, 107, 0.1);
+  color: #a3261b;
+  border-color: rgba(163, 38, 27, 0.4);
 }
 .danger {
-  border: 0;
-  background: var(--danger);
-  color: #1d0603;
-}
-.danger:hover {
-  background: #ff9488;
+  border-color: #a3261b;
+  background: #a3261b;
+  color: #fff;
 }
 .ip-clear-status {
-  margin: 0 !important;
-  color: var(--ink) !important;
-  outline: none;
+  min-height: 20px;
+  margin: 12px 0 0 !important;
+  font-size: 14px !important;
+  color: var(--ink-2);
 }
-.ip-clear-status:empty {
-  display: none;
+.ip-clear-status:focus {
+  outline: none;
 }
 
 .ip-cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 24px;
-  margin: 8px 0 0 var(--ip-gutter);
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-.ip-cta .text-link {
-  margin-top: 0;
+  gap: 12px 24px;
+  margin: 32px 0 0;
 }
 
-@media (max-width: 760px) {
-  .ip {
-    --ip-gutter: 0px;
+@media (max-width: 640px) {
+  .ip-lede {
+    font-size: 17px;
+    line-height: 26px;
   }
   .ip-sec {
-    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px;
   }
-  .ip-num {
-    margin: 0 0 8px;
+  .ip-body h2 {
+    font-size: 21px;
   }
   .ip-pair {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
-  .ip-credits > div {
-    grid-template-columns: minmax(0, 1fr);
+  .ip-credits div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
-  .ip-credits dt {
-    padding-top: 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .ip-formula {
-    font-size: 12.5px;
-    padding: 14px;
-  }
-  .ip-table {
-    font-size: 14px;
-  }
-  .ip-keys td:first-child {
-    width: 46%;
-  }
-  .ipd-cap {
-    font-size: 13px;
-  }
-  .ipd-plane {
-    display: block;
-    margin: 4px 0 0;
-    font-size: 9.5px;
+  .ipd-row {
+    gap: 8px;
   }
   .ip-storage thead {
     position: absolute;
@@ -639,19 +455,13 @@
   }
   .ip-storage td {
     display: block;
-    padding: 3px 0;
+    padding: 2px 0;
     border: 0;
   }
   .ip-storage td:not(:first-child)::before {
     content: attr(data-label);
     display: block;
-    font: 500 10.5px/1.6 var(--mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-  .ip-cta .submit {
-    width: 100%;
-    justify-content: center;
+    font-size: 13px;
+    color: var(--ink-2);
   }
 }

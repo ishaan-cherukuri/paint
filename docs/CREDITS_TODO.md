@@ -11,11 +11,14 @@ are in `DATA_LICENSE`. Remaining work: put that copy into the About page in `web
   outline data. Done in `DATA_LICENSE` §4.
 - **Fonts** (self-hosted via @fontsource, all SIL Open Font License 1.1). The copyright lines
   below are taken from each package's LICENSE file (docs/SOURCES.md A6):
-  - Instrument Serif: The Instrument Serif Project Authors, 2022
-  - Hanken Grotesk: The Hanken Grotesk Project Authors, 2021
-  - IBM Plex Mono: IBM Corp., 2017
+  - Caveat Brush: Google Inc., 2015
+  - Figtree: The Figtree Project Authors, 2022
 
   Done in `DATA_LICENSE` §5.
 - **Harvard-Oxford atlas** (region names): CC BY-SA 4.0. Done in `DATA_LICENSE` §3.
 - **Neurosynth** ODbL 4.3 notice, and a link to `/puzzles/index.json` for ODbL 4.6: these must
   appear on the About page and next to every reveal map.
+- **Landing-page brain points** (`web/public/brain-points.bin`, from NiMARE's MNI152NLin6Asym 2 mm
+  brain mask via TemplateFlow): FSL licence (LicenseRef-FMRIB-FSL, © 2018 The University of
+  Oxford, non-commercial). Credited on About ("Landing brain") and in `DATA_LICENSE` §7. Whether the
+  licence reaches a derived point sample is not confirmed; see docs/SOURCES.md A8.

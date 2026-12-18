@@ -8,8 +8,8 @@ import { cancelDraw, scheduleDraw, ViewRenderer, type Palette } from '../play/re
 import { EDGE_NAMES, VIEW_META } from '../lib/views.ts'
 import { ContourLayer, HeatLayer } from './mapRenderer.ts'
 
-/** Overlap (hit) cells: white-hot. */
-const WHITE_HOT: Palette = { edge: [255, 214, 150], core: [255, 253, 240], glow: [255, 226, 170] }
+/** Overlap (hit) cells: ink hatching, so overlap reads by pattern and not by colour alone. */
+const INK: Palette = { edge: [31, 27, 22], core: [31, 27, 22] }
 
 interface Props {
   view: View
@@ -52,7 +52,8 @@ export function RevealView({ view, data, analysis, bgDoc, paintDoc, overlapDoc, 
     const paint = new ViewRenderer(paintRef.current!, view, w, h, data.brain, paintDoc, { background: false })
     const overlap = new ViewRenderer(overlapRef.current!, view, w, h, data.brain, overlapDoc, {
       background: false,
-      palette: WHITE_HOT,
+      palette: INK,
+      hatch: true,
     })
     const heat = new HeatLayer(heatRef.current!, w, h, data.overlay)
     const contour = new ContourLayer(contourRef.current!, w, h, data.answer)
@@ -123,19 +124,17 @@ export function RevealView({ view, data, analysis, bgDoc, paintDoc, overlapDoc, 
           <span class="edge edge-l" title={EDGE_NAMES[left]} aria-hidden="true">{left}</span>
           <div class="layers" aria-hidden="true">
             <canvas ref={bgRef} class="layer l-bg" />
+            <canvas ref={paintRef} class="layer l-paint" />
             <div class="heat-wrap">
               <canvas ref={heatRef} class="layer l-heat" />
             </div>
-            <canvas ref={paintRef} class="layer l-paint" />
             <div class="heat-wrap">
               <canvas ref={overlapRef} class="layer l-overlap" />
               <canvas ref={contourRef} class="layer l-contour" />
             </div>
-            <div class="bloom-ring" />
           </div>
           {glass && (
             <svg class="glass" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
-              <path class="glass-glow" d={glass.outline} vector-effect="non-scaling-stroke" />
               <path class="glass-detail" d={glass.detail} vector-effect="non-scaling-stroke" />
               <path class="glass-outline" d={glass.outline} vector-effect="non-scaling-stroke" />
             </svg>

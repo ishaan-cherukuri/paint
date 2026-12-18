@@ -157,11 +157,7 @@ export function Reveal({ puzzle, entry, dateLabel, streaks }: Props) {
       <header class="rv-hero">
         <div class="rv-id">
           <p class="kicker">
-            <span>No.&nbsp;{meta.number}</span>
-            <span aria-hidden="true">·</span>
-            <span>{dateLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span class="rv-kick-warm">The reveal</span>
+            No.&nbsp;{meta.number} · {dateLabel}
           </p>
           <p class="term rv-term" translate={false}>
             {meta.prompt.term}
@@ -451,8 +447,8 @@ function Share({ entry, streak }: { entry: HistoryEntry; streak: number }) {
       />
       <p class="share-note">Scores only. It never reveals where the map is.</p>
       <div class="share-actions">
-        <button type="button" class="submit share-copy" onClick={copy}>
-          Copy Result
+        <button type="button" class="primary share-copy" onClick={copy}>
+          Copy result
         </button>
         {canShare && (
           <button type="button" class="ghost" onClick={share}>
@@ -494,7 +490,7 @@ function Next({ streaks, date }: { streaks: Streaks; date: string }) {
         <span class="sr-only">{countdownWords(ms)}</span>
       </div>
       <a class="text-link next-link" href="#/stats">
-        View Stats <ArrowIcon />
+        View stats <ArrowIcon />
       </a>
       {import.meta.env.DEV && <DevReplay date={date} />}
     </section>

@@ -54,7 +54,7 @@ function Kbd({ k }: { k: string }) {
 }
 
 const KEYS: [ComponentChildren, string][] = [
-  [<Kbd k="Tab" />, 'Move between the three views'],
+  [<Kbd k="Tab" />, 'Move between the tools and the view'],
   [<>Arrow keys</>, 'Move the cursor 1 square'],
   [
     <>
@@ -74,7 +74,7 @@ const KEYS: [ComponentChildren, string][] = [
     <>
       <Kbd k="[" /> and <Kbd k="]" />
     </>,
-    'Smaller and bigger brush (sizes 1 to 8)',
+    'Smaller and bigger brush (three sizes)',
   ],
   [
     <>
@@ -146,7 +146,7 @@ export function HowToPlay() {
       <header class="ip-head">
         <p class="kicker">Rules</p>
         <h1 id="how-h" ref={h} tabIndex={-1}>
-          How to Play
+          How to play
         </h1>
         <p class="ip-lede">
           <strong>One brain a day.</strong> Every day there is one new word from brain science, such as{' '}
@@ -180,8 +180,7 @@ export function HowToPlay() {
           </li>
         </ul>
         <p>
-          You can paint one, two or all three views. A view you leave empty scores 0, so it pays to paint
-          all three. Paint outside the brain outline doesn’t count.
+          You paint all three views, one after another. Paint outside the brain outline doesn’t count.
         </p>
       </Section>
 
@@ -251,14 +250,20 @@ export function HowToPlay() {
       <Section n="04" id="how-controls" title="Controls">
         <ul class="ip-list">
           <li>
-            <strong>Mouse, pen or finger:</strong> drag on a view to paint. On a phone, tap Side, Back or Top
-            above the picture to switch views.
+            <strong>One view at a time.</strong> You paint the side view first, then press Next for the back
+            view, then Next again for the top view. Next unlocks once the current view has paint. A view
+            you’ve moved past is locked.
           </li>
           <li>
-            <strong>Brush / Eraser</strong> buttons switch tools. The size control sets the brush size.
+            <strong>Mouse, pen or finger:</strong> drag on the view to paint.
           </li>
           <li>
-            <strong>Undo, Redo, Clear.</strong> Clear wipes all three views, and Undo brings it back.
+            <strong>Brush sizes and eraser.</strong> The three dots pick a small, medium or large brush; the
+            eraser button switches to erasing.
+          </li>
+          <li>
+            <strong>Undo, Redo, Clear</strong> work on the view you’re painting. Clear wipes that view, and
+            Undo brings it back.
           </li>
           <li>
             Your painting is saved on this device as you go, so you can close the tab and come back the same
@@ -282,23 +287,19 @@ export function HowToPlay() {
             ))}
           </tbody>
         </table>
-        <p class="ip-small">
-          On a phone-sized screen, Tab reaches the Side / Back / Top switcher first; use the left and right
-          arrow keys there to change views, then Tab into the picture.
-        </p>
         <p>
-          When you’re happy, press <strong>Submit</strong>. After that, you’ll see the real map and how your
+          On the top view, the Next button becomes <strong>Submit</strong>. Press it when you’re happy. After that, you’ll see the real map and how your
           painting compared. Come back tomorrow to keep your streak going.
         </p>
       </Section>
 
       <p class="ip-cta">
-        <a class="submit as-link" href="#/">
-          Play Today’s Brain
+        <a class="primary as-link" href="#/">
+          Play today’s brain
           <ArrowIcon />
         </a>
         <a class="text-link" href="#/about">
-          About, Data &amp; Privacy
+          About, data and privacy
         </a>
       </p>
     </article>
@@ -310,7 +311,7 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
   return (
     <article class="ip" aria-labelledby="about-h">
       <header class="ip-head">
-        <p class="kicker">About · Data · Privacy</p>
+        <p class="kicker">About, data and privacy</p>
         <h1 id="about-h" ref={h} tabIndex={-1}>
           About
         </h1>
@@ -427,11 +428,21 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
             </dd>
           </div>
           <div>
+            <dt>Landing brain</dt>
+            <dd>
+              The turning brain on the first screen is a sample of surface points from the 2 mm brain mask
+              of FSL’s MNI ICBM 152 non-linear 6th generation template (MNI152NLin6Asym; Janke AL), as
+              distributed with NiMARE via TemplateFlow. FMRIB Software Library, © 2018 The University of
+              Oxford, used under the{' '}
+              <Ext href="https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin6Asym/master/LICENSE">FSL licence</Ext>{' '}
+              (non-commercial use).
+            </dd>
+          </div>
+          <div>
             <dt>Fonts</dt>
             <dd>
-              Instrument Serif (© 2022 The Instrument Serif Project Authors), Hanken Grotesk (© 2021 The
-              Hanken Grotesk Project Authors) and IBM Plex Mono (© 2017 IBM Corp.), all under the SIL Open
-              Font License 1.1.
+              Caveat Brush (© 2015 Google Inc.) and Figtree (© 2022 The Figtree Project Authors), both under
+              the SIL Open Font License 1.1.
             </dd>
           </div>
         </dl>
@@ -490,7 +501,7 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
                 <td data-label="Key">
                   <code translate={false}>{PREFIX}progress:YYYY-MM-DD</code>
                 </td>
-                <td data-label="What it holds">Your unfinished painting for that day, as three compact grids (one per view)</td>
+                <td data-label="What it holds">Your unfinished painting for that day, as three compact grids (one per view), and which view you’re on</td>
                 <td data-label="When it’s removed">When you submit</td>
               </tr>
               <tr>
@@ -501,6 +512,13 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
                   For each day you played: puzzle number, the word, your total score, your score for each
                   view, the painting you submitted, and the time you submitted
                 </td>
+                <td data-label="When it’s removed">Only when you clear it</td>
+              </tr>
+              <tr>
+                <td data-label="Key">
+                  <code translate={false}>{PREFIX}landing</code>
+                </td>
+                <td data-label="What it holds">The date you last saw the start screen, so it shows once a day</td>
                 <td data-label="When it’s removed">Only when you clear it</td>
               </tr>
             </tbody>
@@ -537,12 +555,12 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
       </Section>
 
       <p class="ip-cta">
-        <a class="submit as-link" href="#/">
-          Play Today’s Brain
+        <a class="primary as-link" href="#/">
+          Play today’s brain
           <ArrowIcon />
         </a>
         <a class="text-link" href="#/how">
-          How to Play
+          How to play
         </a>
       </p>
     </article>
@@ -604,7 +622,7 @@ function ClearData({ onCleared }: { onCleared: () => void }) {
           </p>
           <div class="ip-confirm-actions">
             <button type="button" class="danger" onClick={confirm}>
-              Delete My Data
+              Delete my data
             </button>
             <button type="button" class="ghost-btn" ref={cancelRef} onClick={cancel}>
               Cancel
@@ -619,7 +637,7 @@ function ClearData({ onCleared }: { onCleared: () => void }) {
           disabled={empty}
           onClick={() => setStep('confirm')}
         >
-          Clear My Data…
+          Clear my data…
         </button>
       )}
       <p class="ip-clear-status" role="status" aria-live="polite" ref={statusRef} tabIndex={-1}>

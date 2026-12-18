@@ -21,15 +21,9 @@ interface Props {
   /** a stroke ended (or nothing changed: `changed` false) */
   onCommit: (changed: boolean) => void
   onToolKey: (key: string) => void
-  /** phone layout: this view is not the one on screen */
-  hidden?: boolean
-  /** phone layout: id of the switcher tab that labels this panel */
-  tabId?: string
 }
 
-const fmt = new Intl.NumberFormat('en-US')
-
-export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey, hidden, tabId }: Props) {
+export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey }: Props) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
@@ -278,25 +272,7 @@ export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey, 
   const label = `${meta.title} (${meta.short.toLowerCase()}) view. ${meta.orient} Paint canvas: arrow keys move the cursor, hold Space to paint, E toggles the eraser, [ and ] change brush size.`
 
   return (
-    <figure
-      class="view"
-      data-view={view}
-      style={{ '--w': w, '--h': h }}
-      hidden={hidden}
-      id={`panel-${view}`}
-      role={tabId ? 'tabpanel' : undefined}
-      aria-labelledby={tabId}
-    >
-      <figcaption class="view-cap">
-        <span class="view-idx" aria-hidden="true">
-          {meta.index}
-        </span>
-        <span class="view-title">{meta.title}</span>
-        <span class="view-sub">{meta.sub}</span>
-        <span class="view-count" data-cells={count}>
-          {count === 0 ? 'unpainted' : `${fmt.format(count)} cells`}
-        </span>
-      </figcaption>
+    <figure class="view" data-view={view} data-cells={count} style={{ '--w': w, '--h': h }} id={`panel-${view}`}>
       <div class="view-frame">
         <div class="view-box" ref={boxRef}>
           <span class="edge edge-t" title={EDGE_NAMES[top]} aria-hidden="true">{top}</span>
@@ -313,7 +289,6 @@ export function ViewPanel({ view, data, doc, tools, count, onCommit, onToolKey, 
           />
           {glass && (
             <svg class="glass" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
-              <path class="glass-glow" d={glass.outline} vector-effect="non-scaling-stroke" />
               <path class="glass-detail" d={glass.detail} vector-effect="non-scaling-stroke" />
               <path class="glass-outline" d={glass.outline} vector-effect="non-scaling-stroke" />
             </svg>

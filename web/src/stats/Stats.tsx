@@ -39,7 +39,7 @@ export function Stats({ history, today }: Props) {
       <header class="st-head">
         <p class="kicker">Saved on this device</p>
         <h1 id="stats-h" ref={headingRef} class="st-title" tabIndex={-1}>
-          Your Stats
+          Your stats
         </h1>
       </header>
 
@@ -59,8 +59,8 @@ export function Stats({ history, today }: Props) {
         <section class="st-empty">
           <h2>No games yet</h2>
           <p>Paint today’s brain to start your streak. Your history appears here after you submit.</p>
-          <a class="submit as-link" href="#/">
-            Play Today
+          <a class="primary as-link" href="#/">
+            Play today
             <ArrowIcon />
           </a>
         </section>
@@ -114,7 +114,7 @@ export function Stats({ history, today }: Props) {
       )}
 
       <a class="text-link" href={playedToday ? '#/reveal' : '#/'}>
-        {playedToday ? 'Back to Today’s Reveal' : 'Back to Today'}
+        {playedToday ? 'Back to today’s result' : 'Back to today'}
       </a>
     </article>
   )

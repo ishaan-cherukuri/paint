@@ -102,18 +102,17 @@ describe('outlinePath', () => {
 })
 
 describe('heatColor', () => {
-  it('is perceptually ordered: luminance strictly increases', () => {
-    let prev = -1
+  it('is perceptually ordered on paper: luminance strictly decreases', () => {
+    let prev = 2
     for (let k = 0; k <= 50; k++) {
       const l = luminance(heatColor(k / 50))
-      expect(l).toBeGreaterThan(prev)
+      expect(l).toBeLessThan(prev)
       prev = l
     }
   })
-  it('clamps and hits the reserved --heat orange', () => {
-    expect(heatColor(-1)).toEqual(heatColor(0))
-    expect(heatColor(2)).toEqual([255, 244, 204])
-    expect(heatColor(0.68)).toEqual([255, 138, 61])
+  it('clamps to the ends of the scale', () => {
+    expect(heatColor(-1)).toEqual([250, 200, 128])
+    expect(heatColor(2)).toEqual([128, 18, 30])
   })
 })
 

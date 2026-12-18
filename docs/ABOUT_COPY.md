@@ -31,8 +31,7 @@ whole brain flat, the way an X-ray does, so a spot deep inside shows up in all t
 
 *[Implemented: every screen now calls the coronal view the "back view" (web/src/lib/views.ts).]*
 
-You can paint one, two or all three views. A view you leave empty scores 0, so it pays to paint
-all three. Paint outside the brain outline doesn't count.
+You paint all three views, one after another. Paint outside the brain outline doesn't count.
 
 #### The answer
 
@@ -67,10 +66,14 @@ Painting more isn't safer. Extra squares count against you.
 
 #### Controls
 
-- **Mouse, pen or finger:** drag on a view to paint. On a phone, tap Side, Back or Top above the
-  picture to switch views.
-- **Brush / Eraser** buttons switch tools. The size control sets the brush size.
-- **Undo, Redo, Clear.** Clear wipes all three views, and Undo brings it back.
+- **One view at a time.** You paint the side view first, then press Next for the back view, then
+  Next again for the top view. Next unlocks once the current view has paint. A view you've moved
+  past is locked.
+- **Mouse, pen or finger:** drag on the view to paint.
+- **Brush sizes and eraser.** The three dots pick a small, medium or large brush; the eraser button
+  switches to erasing.
+- **Undo, Redo, Clear** work on the view you're painting. Clear wipes that view, and Undo brings it
+  back.
 - Your painting is saved on this device as you go, so you can close the tab and come back the same
   day.
 
@@ -78,21 +81,18 @@ Painting more isn't safer. Extra squares count against you.
 
 | Key | Does |
 |---|---|
-| Tab | Move between the three views |
+| Tab | Move between the tools and the view |
 | Arrow keys | Move the cursor 1 square |
 | Shift + arrow keys | Move the cursor 4 squares |
 | Space or Enter (hold) | Paint; keep holding and use the arrows to paint a line |
 | E | Switch between eraser and brush |
 | B | Brush |
-| [ and ] | Smaller and bigger brush (sizes 1 to 8) |
+| [ and ] | Smaller and bigger brush (three sizes) |
 | Ctrl/⌘ + Z | Undo |
 | Shift + Ctrl/⌘ + Z (or Ctrl/⌘ + Y) | Redo |
 | Esc | Leave the view |
 
-On a phone-sized screen, Tab reaches the Side / Back / Top switcher first; use the left and right
-arrow keys there to change views, then Tab into the picture.
-
-When you're happy, press **Submit**. After that, you'll see the real map and how your painting
+On the top view, the Next button becomes **Submit**. Press it when you're happy. After that, you'll see the real map and how your painting
 compared. Come back tomorrow to keep your streak going.
 
 ---
@@ -163,9 +163,14 @@ cerebellum or some boundary areas, so those show as unlabeled.
 **Built with** NiMARE (Salo et al. 2023, *Aperture Neuro* 3:1–32, doi:10.52294/001c.87681),
 nilearn, NumPy, SciPy and nibabel, and with Preact and Vite for the site.
 
-**Fonts.** Instrument Serif (© 2022 The Instrument Serif Project Authors), Hanken Grotesk (© 2021
-The Hanken Grotesk Project Authors) and IBM Plex Mono (© 2017 IBM Corp.), all under the SIL Open
-Font License 1.1.
+**Landing brain.** The turning brain on the first screen is a sample of surface points from the
+2 mm brain mask of FSL's MNI ICBM 152 non-linear 6th generation template (MNI152NLin6Asym; Janke
+AL), as distributed with NiMARE via TemplateFlow. FMRIB Software Library, © 2018 The University of
+Oxford, used under the [FSL licence](https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin6Asym/master/LICENSE)
+(non-commercial use).
+
+**Fonts.** Caveat Brush (© 2015 Google Inc.) and Figtree (© 2022 The Figtree Project Authors),
+both under the SIL Open Font License 1.1.
 
 **The puzzle data is open.** Our puzzle files are a database made from Neurosynth, so they are
 shared under the same license, the ODbL 1.0. Download them here:
@@ -191,8 +196,9 @@ key starts with `ptb:v1:`:
 
 | Key | What it holds | When it's removed |
 |---|---|---|
-| `ptb:v1:progress:YYYY-MM-DD` | Your unfinished painting for that day, as three compact grids (one per view) | When you submit |
+| `ptb:v1:progress:YYYY-MM-DD` | Your unfinished painting for that day, as three compact grids (one per view), and which view you're on | When you submit |
 | `ptb:v1:history` | For each day you played: puzzle number, the word, your total score, your score for each view, the painting you submitted, and the time you submitted | Only when you clear it |
+| `ptb:v1:landing` | The date you last saw the start screen, so it shows once a day | Only when you clear it |
 
 Your streak and stats are worked out from `ptb:v1:history`; they aren't stored separately. If
 your browser blocks storage (some private modes), the game still works, but forgets everything

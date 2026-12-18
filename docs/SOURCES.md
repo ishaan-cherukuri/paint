@@ -257,10 +257,22 @@ Added for `DATA_LICENSE` and `docs/REVIEW.md`. Each item was fetched or run on 2
 
 ### A6. Font licences (from the installed npm packages' LICENSE files)
 
-- `@fontsource/instrument-serif` 5.3.1: "Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)", OFL-1.1.
-- `@fontsource-variable/hanken-grotesk` 5.3.1: "Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)", OFL-1.1.
-- `@fontsource/ibm-plex-mono` 5.3.2: "Copyright 2017 IBM Corp. All rights reserved.", OFL-1.1.
-- None of the three LICENSE files declares a Reserved Font Name; the word appears only in the OFL definitions. The OFL FAQ link in each file is <http://scripts.sil.org/OFL>.
+Redesign (2026-12-17) replaced Instrument Serif, Hanken Grotesk and IBM Plex Mono with:
+
+- `@fontsource/caveat-brush` 5.3.1: "Copyright 2015 Google Inc. All Rights Reserved.", OFL-1.1 (`package.json` `"license": "OFL-1.1"`). Used only for the title and the day's term.
+- `@fontsource-variable/figtree` 5.3.1: "Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)", OFL-1.1.
+- The OFL FAQ link in the LICENSE files is <http://scripts.sil.org/OFL>.
+
+### A8. Landing-page brain points: MNI152NLin6Asym brain mask (checked 2026-12-17)
+
+`web/public/brain-points.bin` (4,000 surface points, written by `uv run ptb-brainpoints`) is sampled from NiMARE 0.22.1's default mask, `nimare/resources/templates/tpl-MNI152NLin6Asym_res-02_desc-brain_mask.nii.gz` (`get_template("mni152_2mm", mask="brain")`; the docstring says it was "downloaded from TemplateFlow").
+
+- TemplateFlow `tpl-MNI152NLin6Asym/template_description.json`: `"Name": "FSL's MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model"`, `"Authors": ["Janke AL"]`, `"License": "LicenseRef-FMRIB-FSL"`. <https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin6Asym/master/template_description.json>
+- TemplateFlow `tpl-MNI152NLin6Asym/LICENSE`: "SPDX-License-Identifier: LicenseRef-FMRIB-FSL", "FMRIB Software Library, Release 6.0 (c) 2018, The University of Oxford". Use is "solely for non-commercial use"; reproduction/transfer without permission is allowed only "without financial return, the conditions of this Licence are imposed upon the receiver of the product, and all original and amended source code is included in any transmitted product." <https://raw.githubusercontent.com/templateflow/tpl-MNI152NLin6Asym/master/LICENSE>
+- NiMARE's own MIT LICENSE ("Copyright (c) 2018 NiMARE developers") covers its code; the `resources/templates` folder carries no separate notice. <https://github.com/neurostuff/NiMARE/tree/main/nimare/resources/templates>
+- The McConnell Brain Imaging Centre page <https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009> gives a permissive notice ("Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Permission to use, copy, modify, and distribute ... provided that the above copyright notice appear in all copies") but it applies to the ICBM 2009 templates, **not** to NLin6Asym.
+- **Not confirmed:** whether the FSL licence (written for software) governs a coarse point sample derived from the mask image, and whether the MNI's own permissive notice also applies to the 6th-generation template. The FSL licence page (fsl.fmrib.ox.ac.uk/fsl/fslwiki/license.html) returned the FSL landing page, not licence text; <https://nist.mni.mcgill.ca/?p=858> and the template paper (doi:10.1016/j.neuroimage.2012.01.024) were not read.
+- What we do: the game is free and non-commercial; About credits the template, FSL/University of Oxford and links the licence; DATA_LICENSE §7 repeats it. If the project ever earns money, or to remove all doubt, regenerate the points from the ICBM 2009c mask (MNI's permissive notice) instead.
 
 ### A7. Data checks behind docs/REVIEW.md (run on the local `data/` copies)
 

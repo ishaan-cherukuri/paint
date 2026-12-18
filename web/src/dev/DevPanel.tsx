@@ -27,7 +27,7 @@ export function DevPanel({ date }: { date: string }) {
           <input type="date" name="date" defaultValue={date} autocomplete="off" />
         </label>
         <div class="dev-row">
-          <button type="submit">Load Date</button>
+          <button type="submit">Load date</button>
           <button type="button" onClick={() => goToDate('')}>
             Today
           </button>
@@ -41,7 +41,7 @@ export function DevPanel({ date }: { date: string }) {
               location.reload()
             }}
           >
-            Reset This Date
+            Reset this date
           </button>
           <button
             type="button"
@@ -51,7 +51,7 @@ export function DevPanel({ date }: { date: string }) {
               location.reload()
             }}
           >
-            Reset All Local Data
+            Reset all local data
           </button>
         </div>
       </form>

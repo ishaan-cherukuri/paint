@@ -2,8 +2,9 @@
  * Saved game state on top of storage.ts: the in-progress painting per date and the history of
  * submitted results. Paintings are stored as base64 bitsets (puzzle.ts encoding).
  *
- *   ptb:v1:progress:<date> -> { v: 1, views: { sagittal: b64, coronal: b64, axial: b64 } }
+ *   ptb:v1:progress:<date> -> { v: 1, views: { sagittal: b64, coronal: b64, axial: b64 }, step?: 0|1|2 }
  *   ptb:v1:history         -> { "<date>": HistoryEntry, ... }
+ *   ptb:v1:landing         -> "YYYY-MM-DD" (the last day the landing screen was shown)
  */
 import { decodeBitset, encodeBitset, VIEWS, type Dims, type Masks, type View } from './puzzle.ts'
 import { store as defaultStore, type SafeStore } from './storage.ts'
@@ -23,10 +24,18 @@ export type History = Record<string, HistoryEntry>
 interface ProgressJSON {
   v: 1
   views: Record<View, string>
+  /** the view being painted (0 side, 1 back, 2 top); missing in saves from before steps */
+  step?: number
+}
+
+export interface Progress {
+  masks: Masks
+  step: number
 }
 
 const progressKey = (date: string) => `progress:${date}`
 const HISTORY_KEY = 'history'
+const LANDING_KEY = 'landing'
 
 const isObj = (x: unknown): x is Record<string, unknown> =>
   typeof x === 'object' && x !== null && !Array.isArray(x)
@@ -82,13 +91,21 @@ export function decodePainting(
 
 export function createSave(s: SafeStore = defaultStore) {
   return {
-    loadProgress(date: string, dims: Record<View, Dims>): Masks | null {
+    loadProgress(date: string, dims: Record<View, Dims>): Progress | null {
       const p = s.getJSON(progressKey(date), isProgress)
-      return p ? decodePainting(p.views, dims) : null
+      const masks = p ? decodePainting(p.views, dims) : null
+      return p && masks ? { masks, step: isFiniteNum(p.step) ? p.step : 0 } : null
     },
-    saveProgress(date: string, masks: Masks): boolean {
-      const body: ProgressJSON = { v: 1, views: encodePainting(masks) }
+    saveProgress(date: string, masks: Masks, step = 0): boolean {
+      const body: ProgressJSON = { v: 1, views: encodePainting(masks), step }
       return s.setJSON(progressKey(date), body)
+    },
+    /** The last date the landing screen was shown, or null. */
+    landingSeen(): string | null {
+      return s.get(LANDING_KEY)
+    },
+    markLandingSeen(date: string): void {
+      s.set(LANDING_KEY, date)
     },
     clearProgress(date: string): void {
       s.remove(progressKey(date))

@@ -191,12 +191,12 @@ export function centroid(cellList: readonly number[], { w }: Dims): [number, num
 // Heat colormap: perceptually ordered (luminance strictly increasing) deep red -> orange ->
 // pale yellow, ending on the app's reserved --heat orange in the middle.
 const HEAT_STOPS: readonly [number, [number, number, number]][] = [
-  [0, [92, 10, 22]],
-  [0.25, [176, 30, 34]],
-  [0.5, [232, 82, 36]],
-  [0.68, [255, 138, 61]],
-  [0.85, [255, 196, 110]],
-  [1, [255, 244, 204]],
+  // poster paint on off-white paper: weak = light orange, strong = deep red (darker = stronger)
+  [0, [250, 200, 128]],
+  [0.3, [244, 152, 66]],
+  [0.55, [228, 98, 44]],
+  [0.8, [196, 48, 38]],
+  [1, [128, 18, 30]],
 ]
 
 export function heatColor(t: number): [number, number, number] {
