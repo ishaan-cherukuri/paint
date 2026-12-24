@@ -1,0 +1,758 @@
+{
+ "schema_version": 1,
+ "license": {
+  "data": "ODbL-1.0",
+  "uri": "https://opendatacommons.org/licenses/odbl/1-0/"
+ },
+ "attribution": "Paint the Brain puzzle database, made available under the Open Database License (ODbL) (https://opendatacommons.org/licenses/odbl/1-0/). Contains information from Neurosynth (https://github.com/neurosynth/neurosynth-data), made available here under the ODbL. NeuroQuery puzzles use the NeuroQuery model (https://osf.io/598tj/), Copyright (c) 2020 J\u00e9r\u00f4me Dock\u00e8s, BSD 3-Clause License. Region names from the Harvard-Oxford atlas (Harvard Center for Morphometric Analysis, distributed with FSL), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full notices: DATA_LICENSE.",
+ "dives": [
+  {
+   "date": "2026-12-23",
+   "number": 1,
+   "prompts": [
+    {
+     "id": "fear",
+     "view": "sagittal"
+    },
+    {
+     "id": "reward",
+     "view": "coronal"
+    },
+    {
+     "id": "arithmetic",
+     "view": "sagittal"
+    },
+    {
+     "id": "navigation",
+     "view": "axial"
+    },
+    {
+     "id": "disgust",
+     "view": "axial"
+    },
+    {
+     "id": "sadness",
+     "view": "sagittal"
+    },
+    {
+     "id": "hunger",
+     "view": "coronal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "number": 2,
+   "prompts": [
+    {
+     "id": "faces",
+     "view": "sagittal"
+    },
+    {
+     "id": "language",
+     "view": "coronal"
+    },
+    {
+     "id": "olfactory",
+     "view": "sagittal"
+    },
+    {
+     "id": "touch",
+     "view": "axial"
+    },
+    {
+     "id": "eye-movements",
+     "view": "axial"
+    },
+    {
+     "id": "humor",
+     "view": "sagittal"
+    },
+    {
+     "id": "creativity",
+     "view": "coronal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "number": 3,
+   "prompts": [
+    {
+     "id": "reading",
+     "view": "sagittal"
+    },
+    {
+     "id": "music",
+     "view": "coronal"
+    },
+    {
+     "id": "grasping",
+     "view": "sagittal"
+    },
+    {
+     "id": "foot",
+     "view": "axial"
+    },
+    {
+     "id": "gambling",
+     "view": "axial"
+    },
+    {
+     "id": "dance",
+     "view": "sagittal"
+    },
+    {
+     "id": "swallowing",
+     "view": "coronal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "number": 4,
+   "prompts": [
+    {
+     "id": "memory",
+     "view": "sagittal"
+    },
+    {
+     "id": "motor",
+     "view": "coronal"
+    },
+    {
+     "id": "money",
+     "view": "sagittal"
+    },
+    {
+     "id": "happy",
+     "view": "axial"
+    },
+    {
+     "id": "imagery",
+     "view": "axial"
+    },
+    {
+     "id": "mental-rotation",
+     "view": "sagittal"
+    },
+    {
+     "id": "guilt",
+     "view": "coronal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "number": 5,
+   "prompts": [
+    {
+     "id": "visual",
+     "view": "sagittal"
+    },
+    {
+     "id": "emotion",
+     "view": "coronal"
+    },
+    {
+     "id": "tools",
+     "view": "sagittal"
+    },
+    {
+     "id": "scenes",
+     "view": "axial"
+    },
+    {
+     "id": "motion",
+     "view": "axial"
+    },
+    {
+     "id": "trust",
+     "view": "sagittal"
+    },
+    {
+     "id": "drawing",
+     "view": "coronal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "number": 6,
+   "prompts": [
+    {
+     "id": "decision-making",
+     "view": "sagittal"
+    },
+    {
+     "id": "self",
+     "view": "coronal"
+    },
+    {
+     "id": "conflict",
+     "view": "sagittal"
+    },
+    {
+     "id": "recognition",
+     "view": "axial"
+    },
+    {
+     "id": "punishment",
+     "view": "axial"
+    },
+    {
+     "id": "tongue",
+     "view": "sagittal"
+    },
+    {
+     "id": "smiling",
+     "view": "coronal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "number": 7,
+   "prompts": [
+    {
+     "id": "working-memory",
+     "view": "sagittal"
+    },
+    {
+     "id": "attention",
+     "view": "coronal"
+    },
+    {
+     "id": "food",
+     "view": "sagittal"
+    },
+    {
+     "id": "addiction",
+     "view": "axial"
+    },
+    {
+     "id": "pleasant",
+     "view": "sagittal"
+    },
+    {
+     "id": "walking",
+     "view": "axial"
+    },
+    {
+     "id": "cooperation",
+     "view": "coronal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "number": 8,
+   "prompts": [
+    {
+     "id": "fear",
+     "view": "coronal"
+    },
+    {
+     "id": "learning",
+     "view": "axial"
+    },
+    {
+     "id": "sad",
+     "view": "axial"
+    },
+    {
+     "id": "autobiographical-memory",
+     "view": "axial"
+    },
+    {
+     "id": "moral",
+     "view": "sagittal"
+    },
+    {
+     "id": "sadness",
+     "view": "coronal"
+    },
+    {
+     "id": "hunger",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "number": 9,
+   "prompts": [
+    {
+     "id": "reward",
+     "view": "sagittal"
+    },
+    {
+     "id": "faces",
+     "view": "axial"
+    },
+    {
+     "id": "arithmetic",
+     "view": "coronal"
+    },
+    {
+     "id": "navigation",
+     "view": "sagittal"
+    },
+    {
+     "id": "speech-production",
+     "view": "sagittal"
+    },
+    {
+     "id": "humor",
+     "view": "coronal"
+    },
+    {
+     "id": "creativity",
+     "view": "axial"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "number": 10,
+   "prompts": [
+    {
+     "id": "language",
+     "view": "axial"
+    },
+    {
+     "id": "reading",
+     "view": "axial"
+    },
+    {
+     "id": "disgust",
+     "view": "coronal"
+    },
+    {
+     "id": "olfactory",
+     "view": "coronal"
+    },
+    {
+     "id": "touch",
+     "view": "sagittal"
+    },
+    {
+     "id": "dance",
+     "view": "coronal"
+    },
+    {
+     "id": "swallowing",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "number": 11,
+   "prompts": [
+    {
+     "id": "music",
+     "view": "axial"
+    },
+    {
+     "id": "memory",
+     "view": "coronal"
+    },
+    {
+     "id": "eye-movements",
+     "view": "sagittal"
+    },
+    {
+     "id": "grasping",
+     "view": "axial"
+    },
+    {
+     "id": "foot",
+     "view": "coronal"
+    },
+    {
+     "id": "mental-rotation",
+     "view": "axial"
+    },
+    {
+     "id": "guilt",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "number": 12,
+   "prompts": [
+    {
+     "id": "motor",
+     "view": "sagittal"
+    },
+    {
+     "id": "visual",
+     "view": "axial"
+    },
+    {
+     "id": "gambling",
+     "view": "sagittal"
+    },
+    {
+     "id": "money",
+     "view": "coronal"
+    },
+    {
+     "id": "happy",
+     "view": "sagittal"
+    },
+    {
+     "id": "trust",
+     "view": "coronal"
+    },
+    {
+     "id": "drawing",
+     "view": "axial"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "number": 13,
+   "prompts": [
+    {
+     "id": "emotion",
+     "view": "axial"
+    },
+    {
+     "id": "decision-making",
+     "view": "axial"
+    },
+    {
+     "id": "imagery",
+     "view": "coronal"
+    },
+    {
+     "id": "tools",
+     "view": "coronal"
+    },
+    {
+     "id": "scenes",
+     "view": "sagittal"
+    },
+    {
+     "id": "tongue",
+     "view": "coronal"
+    },
+    {
+     "id": "smiling",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "number": 14,
+   "prompts": [
+    {
+     "id": "pain",
+     "view": "sagittal"
+    },
+    {
+     "id": "self",
+     "view": "axial"
+    },
+    {
+     "id": "motion",
+     "view": "sagittal"
+    },
+    {
+     "id": "conflict",
+     "view": "axial"
+    },
+    {
+     "id": "recognition",
+     "view": "coronal"
+    },
+    {
+     "id": "punishment",
+     "view": "coronal"
+    },
+    {
+     "id": "smell",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "number": 15,
+   "prompts": [
+    {
+     "id": "fear",
+     "view": "axial"
+    },
+    {
+     "id": "working-memory",
+     "view": "coronal"
+    },
+    {
+     "id": "attention",
+     "view": "sagittal"
+    },
+    {
+     "id": "anger",
+     "view": "sagittal"
+    },
+    {
+     "id": "body",
+     "view": "axial"
+    },
+    {
+     "id": "pleasant",
+     "view": "coronal"
+    },
+    {
+     "id": "walking",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "number": 16,
+   "prompts": [
+    {
+     "id": "reward",
+     "view": "axial"
+    },
+    {
+     "id": "learning",
+     "view": "coronal"
+    },
+    {
+     "id": "food",
+     "view": "coronal"
+    },
+    {
+     "id": "color",
+     "view": "sagittal"
+    },
+    {
+     "id": "error",
+     "view": "sagittal"
+    },
+    {
+     "id": "sadness",
+     "view": "axial"
+    },
+    {
+     "id": "cooperation",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "number": 17,
+   "prompts": [
+    {
+     "id": "faces",
+     "view": "coronal"
+    },
+    {
+     "id": "addiction",
+     "view": "coronal"
+    },
+    {
+     "id": "sad",
+     "view": "coronal"
+    },
+    {
+     "id": "autobiographical-memory",
+     "view": "sagittal"
+    },
+    {
+     "id": "action-observation",
+     "view": "sagittal"
+    },
+    {
+     "id": "hunger",
+     "view": "axial"
+    },
+    {
+     "id": "humor",
+     "view": "axial"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "number": 18,
+   "prompts": [
+    {
+     "id": "language",
+     "view": "sagittal"
+    },
+    {
+     "id": "reading",
+     "view": "coronal"
+    },
+    {
+     "id": "arithmetic",
+     "view": "axial"
+    },
+    {
+     "id": "navigation",
+     "view": "coronal"
+    },
+    {
+     "id": "moral",
+     "view": "axial"
+    },
+    {
+     "id": "speech-production",
+     "view": "axial"
+    },
+    {
+     "id": "creativity",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "number": 19,
+   "prompts": [
+    {
+     "id": "music",
+     "view": "sagittal"
+    },
+    {
+     "id": "disgust",
+     "view": "sagittal"
+    },
+    {
+     "id": "olfactory",
+     "view": "axial"
+    },
+    {
+     "id": "touch",
+     "view": "coronal"
+    },
+    {
+     "id": "eye-movements",
+     "view": "coronal"
+    },
+    {
+     "id": "dance",
+     "view": "axial"
+    },
+    {
+     "id": "swallowing",
+     "view": "axial"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "number": 20,
+   "prompts": [
+    {
+     "id": "memory",
+     "view": "axial"
+    },
+    {
+     "id": "motor",
+     "view": "axial"
+    },
+    {
+     "id": "grasping",
+     "view": "coronal"
+    },
+    {
+     "id": "foot",
+     "view": "sagittal"
+    },
+    {
+     "id": "gambling",
+     "view": "coronal"
+    },
+    {
+     "id": "imagery",
+     "view": "sagittal"
+    },
+    {
+     "id": "mental-rotation",
+     "view": "coronal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "number": 21,
+   "prompts": [
+    {
+     "id": "visual",
+     "view": "coronal"
+    },
+    {
+     "id": "emotion",
+     "view": "sagittal"
+    },
+    {
+     "id": "money",
+     "view": "axial"
+    },
+    {
+     "id": "happy",
+     "view": "coronal"
+    },
+    {
+     "id": "tools",
+     "view": "axial"
+    },
+    {
+     "id": "guilt",
+     "view": "axial"
+    },
+    {
+     "id": "drawing",
+     "view": "sagittal"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "number": 22,
+   "prompts": [
+    {
+     "id": "decision-making",
+     "view": "coronal"
+    },
+    {
+     "id": "self",
+     "view": "sagittal"
+    },
+    {
+     "id": "scenes",
+     "view": "coronal"
+    },
+    {
+     "id": "motion",
+     "view": "coronal"
+    },
+    {
+     "id": "recognition",
+     "view": "sagittal"
+    },
+    {
+     "id": "trust",
+     "view": "axial"
+    },
+    {
+     "id": "tongue",
+     "view": "axial"
+    }
+   ]
+  }
+ ]
+}

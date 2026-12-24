@@ -1,0 +1,155 @@
+number,date,slot,id,term,view,difficulty,cluster_id
+1,2026-12-23,1,fear,fear,sagittal,broad,49
+1,2026-12-23,2,reward,reward,coronal,broad,47
+1,2026-12-23,3,arithmetic,arithmetic,sagittal,medium,60
+1,2026-12-23,4,navigation,navigation,axial,medium,606
+1,2026-12-23,5,disgust,disgust,axial,medium,262
+1,2026-12-23,6,sadness,sadness,sagittal,rare,1087
+1,2026-12-23,7,hunger,hunger,coronal,rare,1077
+2,2026-12-24,1,faces,faces,sagittal,broad,379
+2,2026-12-24,2,language,language,coronal,broad,150
+2,2026-12-24,3,olfactory,olfactory,sagittal,medium,644
+2,2026-12-24,4,touch,touch,axial,medium,878
+2,2026-12-24,5,eye-movements,eye movements,axial,medium,376
+2,2026-12-24,6,humor,humor,sagittal,rare,1084
+2,2026-12-24,7,creativity,creativity,coronal,rare,1080
+3,2026-12-25,1,reading,reading,sagittal,broad,335
+3,2026-12-25,2,music,music,coronal,broad,11
+3,2026-12-25,3,grasping,grasping,sagittal,medium,432
+3,2026-12-25,4,foot,foot,axial,medium,407
+3,2026-12-25,5,gambling,gambling,axial,medium,418
+3,2026-12-25,6,dance,dance,sagittal,rare,1079
+3,2026-12-25,7,swallowing,swallowing,coronal,rare,1091
+4,2026-12-26,1,memory,memory,sagittal,broad,574
+4,2026-12-26,2,motor,motor,coronal,broad,195
+4,2026-12-26,3,money,money,sagittal,medium,588
+4,2026-12-26,4,happy,happy,axial,medium,391
+4,2026-12-26,5,imagery,imagery,axial,medium,461
+4,2026-12-26,6,mental-rotation,mental rotation,sagittal,rare,721
+4,2026-12-26,7,guilt,guilt,coronal,rare,1083
+5,2026-12-27,1,visual,visual,sagittal,broad,637
+5,2026-12-27,2,emotion,emotion,coronal,broad,30
+5,2026-12-27,3,tools,tools,sagittal,medium,1008
+5,2026-12-27,4,scenes,scenes,axial,medium,708
+5,2026-12-27,5,motion,motion,axial,medium,595
+5,2026-12-27,6,trust,trust,sagittal,rare,1076
+5,2026-12-27,7,drawing,drawing,coronal,rare,1082
+6,2026-12-28,1,decision-making,decision making,sagittal,broad,119
+6,2026-12-28,2,self,self,coronal,broad,224
+6,2026-12-28,3,conflict,conflict,sagittal,medium,167
+6,2026-12-28,4,recognition,recognition,axial,medium,790
+6,2026-12-28,5,punishment,punishment,axial,medium,763
+6,2026-12-28,6,tongue,tongue,sagittal,rare,1092
+6,2026-12-28,7,smiling,smiling,coronal,rare,1090
+7,2026-12-29,1,working-memory,working memory,sagittal,broad,546
+7,2026-12-29,2,attention,attention,coronal,broad,73
+7,2026-12-29,3,food,food,sagittal,medium,298
+7,2026-12-29,4,addiction,addiction,axial,medium,21
+7,2026-12-29,5,pleasant,pleasant,sagittal,medium,80
+7,2026-12-29,6,walking,walking,axial,rare,1093
+7,2026-12-29,7,cooperation,cooperation,coronal,rare,1078
+8,2026-12-30,1,fear,fear,coronal,broad,49
+8,2026-12-30,2,learning,learning,axial,broad,532
+8,2026-12-30,3,sad,sad,axial,medium,856
+8,2026-12-30,4,autobiographical-memory,autobiographical memory,axial,medium,76
+8,2026-12-30,5,moral,moral,sagittal,medium,593
+8,2026-12-30,6,sadness,sadness,coronal,rare,1087
+8,2026-12-30,7,hunger,hunger,sagittal,rare,1077
+9,2026-12-31,1,reward,reward,sagittal,broad,47
+9,2026-12-31,2,faces,faces,axial,broad,379
+9,2026-12-31,3,arithmetic,arithmetic,coronal,medium,60
+9,2026-12-31,4,navigation,navigation,sagittal,medium,606
+9,2026-12-31,5,speech-production,speech production,sagittal,medium,662
+9,2026-12-31,6,humor,humor,coronal,rare,1084
+9,2026-12-31,7,creativity,creativity,axial,rare,1080
+10,2027-01-01,1,language,language,axial,broad,150
+10,2027-01-01,2,reading,reading,axial,broad,335
+10,2027-01-01,3,disgust,disgust,coronal,medium,262
+10,2027-01-01,4,olfactory,olfactory,coronal,medium,644
+10,2027-01-01,5,touch,touch,sagittal,medium,878
+10,2027-01-01,6,dance,dance,coronal,rare,1079
+10,2027-01-01,7,swallowing,swallowing,sagittal,rare,1091
+11,2027-01-02,1,music,music,axial,broad,11
+11,2027-01-02,2,memory,memory,coronal,broad,574
+11,2027-01-02,3,eye-movements,eye movements,sagittal,medium,376
+11,2027-01-02,4,grasping,grasping,axial,medium,432
+11,2027-01-02,5,foot,foot,coronal,medium,407
+11,2027-01-02,6,mental-rotation,mental rotation,axial,rare,721
+11,2027-01-02,7,guilt,guilt,sagittal,rare,1083
+12,2027-01-03,1,motor,motor,sagittal,broad,195
+12,2027-01-03,2,visual,visual,axial,broad,637
+12,2027-01-03,3,gambling,gambling,sagittal,medium,418
+12,2027-01-03,4,money,money,coronal,medium,588
+12,2027-01-03,5,happy,happy,sagittal,medium,391
+12,2027-01-03,6,trust,trust,coronal,rare,1076
+12,2027-01-03,7,drawing,drawing,axial,rare,1082
+13,2027-01-04,1,emotion,emotion,axial,broad,30
+13,2027-01-04,2,decision-making,decision making,axial,broad,119
+13,2027-01-04,3,imagery,imagery,coronal,medium,461
+13,2027-01-04,4,tools,tools,coronal,medium,1008
+13,2027-01-04,5,scenes,scenes,sagittal,medium,708
+13,2027-01-04,6,tongue,tongue,coronal,rare,1092
+13,2027-01-04,7,smiling,smiling,sagittal,rare,1090
+14,2027-01-05,1,pain,pain,sagittal,broad,498
+14,2027-01-05,2,self,self,axial,broad,224
+14,2027-01-05,3,motion,motion,sagittal,medium,595
+14,2027-01-05,4,conflict,conflict,axial,medium,167
+14,2027-01-05,5,recognition,recognition,coronal,medium,790
+14,2027-01-05,6,punishment,punishment,coronal,medium,763
+14,2027-01-05,7,smell,smell,sagittal,rare,1089
+15,2027-01-06,1,fear,fear,axial,broad,49
+15,2027-01-06,2,working-memory,working memory,coronal,broad,546
+15,2027-01-06,3,attention,attention,sagittal,broad,73
+15,2027-01-06,4,anger,anger,sagittal,medium,42
+15,2027-01-06,5,body,body,axial,medium,104
+15,2027-01-06,6,pleasant,pleasant,coronal,medium,80
+15,2027-01-06,7,walking,walking,sagittal,rare,1093
+16,2027-01-07,1,reward,reward,axial,broad,47
+16,2027-01-07,2,learning,learning,coronal,broad,532
+16,2027-01-07,3,food,food,coronal,medium,298
+16,2027-01-07,4,color,color,sagittal,medium,138
+16,2027-01-07,5,error,error,sagittal,medium,345
+16,2027-01-07,6,sadness,sadness,axial,rare,1087
+16,2027-01-07,7,cooperation,cooperation,sagittal,rare,1078
+17,2027-01-08,1,faces,faces,coronal,broad,379
+17,2027-01-08,2,addiction,addiction,coronal,medium,21
+17,2027-01-08,3,sad,sad,coronal,medium,856
+17,2027-01-08,4,autobiographical-memory,autobiographical memory,sagittal,medium,76
+17,2027-01-08,5,action-observation,action observation,sagittal,medium,12
+17,2027-01-08,6,hunger,hunger,axial,rare,1077
+17,2027-01-08,7,humor,humor,axial,rare,1084
+18,2027-01-09,1,language,language,sagittal,broad,150
+18,2027-01-09,2,reading,reading,coronal,broad,335
+18,2027-01-09,3,arithmetic,arithmetic,axial,medium,60
+18,2027-01-09,4,navigation,navigation,coronal,medium,606
+18,2027-01-09,5,moral,moral,axial,medium,593
+18,2027-01-09,6,speech-production,speech production,axial,medium,662
+18,2027-01-09,7,creativity,creativity,sagittal,rare,1080
+19,2027-01-10,1,music,music,sagittal,broad,11
+19,2027-01-10,2,disgust,disgust,sagittal,medium,262
+19,2027-01-10,3,olfactory,olfactory,axial,medium,644
+19,2027-01-10,4,touch,touch,coronal,medium,878
+19,2027-01-10,5,eye-movements,eye movements,coronal,medium,376
+19,2027-01-10,6,dance,dance,axial,rare,1079
+19,2027-01-10,7,swallowing,swallowing,axial,rare,1091
+20,2027-01-11,1,memory,memory,axial,broad,574
+20,2027-01-11,2,motor,motor,axial,broad,195
+20,2027-01-11,3,grasping,grasping,coronal,medium,432
+20,2027-01-11,4,foot,foot,sagittal,medium,407
+20,2027-01-11,5,gambling,gambling,coronal,medium,418
+20,2027-01-11,6,imagery,imagery,sagittal,medium,461
+20,2027-01-11,7,mental-rotation,mental rotation,coronal,rare,721
+21,2027-01-12,1,visual,visual,coronal,broad,637
+21,2027-01-12,2,emotion,emotion,sagittal,broad,30
+21,2027-01-12,3,money,money,axial,medium,588
+21,2027-01-12,4,happy,happy,coronal,medium,391
+21,2027-01-12,5,tools,tools,axial,medium,1008
+21,2027-01-12,6,guilt,guilt,axial,rare,1083
+21,2027-01-12,7,drawing,drawing,sagittal,rare,1082
+22,2027-01-13,1,decision-making,decision making,coronal,broad,119
+22,2027-01-13,2,self,self,sagittal,broad,224
+22,2027-01-13,3,scenes,scenes,coronal,medium,708
+22,2027-01-13,4,motion,motion,coronal,medium,595
+22,2027-01-13,5,recognition,recognition,sagittal,medium,790
+22,2027-01-13,6,trust,trust,axial,rare,1076
+22,2027-01-13,7,tongue,tongue,axial,rare,1092

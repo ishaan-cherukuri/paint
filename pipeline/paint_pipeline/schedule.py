@@ -80,3 +80,151 @@ def check_schedule(slots: list[Slot]) -> list[str]:
         if s.pick.difficulty == "broad" and s.date.weekday() >= 3:
             problems.append(f"broad puzzle on Thu-Sun {s.date}")
     return problems
+
+
+# ------------------------------------------------------------------------------ Daily Dive
+DIFFICULTY_ORDER = ("broad", "medium", "rare")
+DIVE_VIEWS = ("sagittal", "coronal", "axial")
+DIVE_SIZE = 7
+DIVE_MIN_PER_VIEW = 2
+DIVE_TERM_GAP = 3  # a term used on day d may not appear on days d+1 .. d+3
+
+
+@dataclass(frozen=True)
+class DiveTerm:
+    id: str
+    cluster: int
+    difficulty: str
+    rank: int
+    views: tuple[str, ...]  # playable views (passed per-view calibration)
+
+
+def _assign_views(terms: list[DiveTerm], free: dict[str, set[str]], left: dict[str, int]):
+    """Best view per term with every view used >= DIVE_MIN_PER_VIEW times, else None.
+
+    Prefers the views with the most unused pairs left in the pool (keeps views balanced).
+    Brute force over at most 3**7 = 2187 combinations.
+    """
+    opts = [sorted(free[t.id], key=lambda v: (-left[v], DIVE_VIEWS.index(v))) for t in terms]
+    best = None
+    for combo in itertools.product(*opts):
+        if all(combo.count(v) >= DIVE_MIN_PER_VIEW for v in DIVE_VIEWS):
+            key = sum(left[v] for v in combo)
+            if best is None or key > best[0]:
+                best = (key, combo)
+    return None if best is None else best[1]
+
+
+def _pick_day(cands: list[DiveTerm], free, left):
+    """First 7 candidates (in priority order) with distinct clusters whose views can be mixed.
+
+    Depth-first, so it backtracks when a greedy choice leaves no valid view assignment."""
+    chosen: list[DiveTerm] = []
+
+    def dfs(i: int):
+        if len(chosen) == DIVE_SIZE:
+            return _assign_views(chosen, free, left)
+        need = DIVE_SIZE - len(chosen)
+        for v in DIVE_VIEWS:  # prune: each view needs enough possible providers
+            have = sum(v in free[t.id] for t in chosen)
+            if have + need < DIVE_MIN_PER_VIEW:
+                return None
+        for j in range(i, len(cands) - need + 1):
+            t = cands[j]
+            if any(c.cluster == t.cluster for c in chosen):
+                continue
+            chosen.append(t)
+            res = dfs(j + 1)
+            if res is not None:
+                return res
+            chosen.pop()
+        return None
+
+    views = dfs(0)
+    return None if views is None else list(zip(chosen, views, strict=True))
+
+
+def make_dives(terms: list[DiveTerm], start: dt.date) -> list[dict]:
+    """Consecutive days of 7 (term, view) prompts until the pool cannot fill a valid day.
+
+    Priority each day: within each difficulty, terms with the most unused views first (they
+    need the most days to drain), then the longest since last use, then curated rank and id;
+    difficulties are interleaved by their share of unused pairs. Deterministic."""
+    free = {t.id: set(t.views) for t in terms}
+    last: dict[str, int] = {}
+    dives = []
+    for day in itertools.count():
+        left = {v: sum(v in f for f in free.values()) for v in DIVE_VIEWS}
+        avail = sorted(
+            (t for t in terms if free[t.id] and day - last.get(t.id, -99) > DIVE_TERM_GAP),
+            key=lambda t: (-len(free[t.id]), last.get(t.id, -99), t.rank, t.id),
+        )
+        # interleave difficulties in proportion to their unused pairs, so each day mixes
+        # broad, medium and rare instead of draining one tier at a time
+        share = {
+            k: sum(len(free[t.id]) for t in terms if t.difficulty == k) for k in DIFFICULTY_ORDER
+        }
+        pos: dict[str, int] = {}
+        keyed = []
+        for t in avail:
+            i = pos[t.difficulty] = pos.get(t.difficulty, -1) + 1
+            keyed.append(((i + 0.5) / share[t.difficulty], DIFFICULTY_ORDER.index(t.difficulty), t))
+        cands = [t for *_, t in sorted(keyed, key=lambda x: x[:2])]
+        picked = _pick_day(cands, free, left)
+        if picked is None:
+            return dives
+        picked.sort(key=lambda tv: (DIFFICULTY_ORDER.index(tv[0].difficulty), tv[0].rank, tv[0].id))
+        for t, v in picked:
+            free[t.id].discard(v)
+            last[t.id] = day
+        dives.append(
+            {
+                "date": (start + dt.timedelta(days=day)).isoformat(),
+                "number": day + 1,
+                "prompts": [{"id": t.id, "view": v} for t, v in picked],
+            }
+        )
+
+
+def check_dives(dives: list[dict], terms: dict[str, DiveTerm]) -> list[str]:
+    """Every Daily Dive schedule rule (docs/DIVE.md); returns the violations."""
+    problems = []
+    seen_pairs: set[tuple[str, str]] = set()
+    last: dict[str, dt.date] = {}
+    for i, d in enumerate(dives):
+        date = dt.date.fromisoformat(d["date"])
+        tag = f"dive {d['number']} {d['date']}"
+        if d["number"] != i + 1:
+            problems.append(f"{tag}: number should be {i + 1}")
+        if i and (date - dt.date.fromisoformat(dives[i - 1]["date"])).days != 1:
+            problems.append(f"{tag}: not the day after the previous dive")
+        ps = d["prompts"]
+        ids = [p["id"] for p in ps]
+        if len(ps) != DIVE_SIZE:
+            problems.append(f"{tag}: {len(ps)} prompts, want {DIVE_SIZE}")
+        if len(set(ids)) != len(ids):
+            problems.append(f"{tag}: repeated term")
+        unknown = [x for x in ids if x not in terms]
+        if unknown:
+            problems.append(f"{tag}: unknown terms {unknown}")
+            continue
+        clusters = [terms[x].cluster for x in ids]
+        if len(set(clusters)) != len(clusters):
+            problems.append(f"{tag}: cluster twice in a day")
+        for v in DIVE_VIEWS:
+            if sum(p["view"] == v for p in ps) < DIVE_MIN_PER_VIEW:
+                problems.append(f"{tag}: view {v} used < {DIVE_MIN_PER_VIEW} times")
+        diffs = [DIFFICULTY_ORDER.index(terms[x].difficulty) for x in ids]
+        if diffs != sorted(diffs):
+            problems.append(f"{tag}: not ordered broad -> medium -> rare")
+        for p in ps:
+            pair = (p["id"], p["view"])
+            if p["view"] not in terms[p["id"]].views:
+                problems.append(f"{tag}: {pair} is not a playable view")
+            if pair in seen_pairs:
+                problems.append(f"{tag}: {pair} repeated")
+            seen_pairs.add(pair)
+            if p["id"] in last and (date - last[p["id"]]).days <= DIVE_TERM_GAP:
+                problems.append(f"{tag}: {p['id']} reused within {DIVE_TERM_GAP} days")
+            last[p["id"]] = date
+    return problems

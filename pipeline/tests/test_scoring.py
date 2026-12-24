@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from paint_pipeline.calibrate import blob_radius, check_puzzle, random_blobs
+from paint_pipeline.calibrate import blob_radius, check_puzzle, check_views, random_blobs
 from paint_pipeline.encode import decode_bitset, decode_uint8
 from paint_pipeline.fixtures import FIXTURE_PATH, synthetic_cases
 from paint_pipeline.project import top_fraction, top_fraction_despeckled
@@ -121,3 +121,19 @@ def test_check_puzzle_on_compact_answer_passes():
     res = check_puzzle("synthetic", views)
     assert res.perfect == 100
     assert res.passed, res.failures
+
+
+def test_check_views_gates_each_view_alone():
+    brain = np.zeros((80, 80), dtype=bool)
+    brain[5:75, 5:75] = True
+    compact = np.zeros_like(brain)
+    compact[30:46, 30:46] = True
+    specks = np.zeros_like(brain)  # 256 isolated cells: one-cell slop wrecks the dilated case
+    specks[8:72:4, 8:72:4] = True
+    views = {"sagittal": (brain, compact), "coronal": (brain, specks), "axial": (brain, compact)}
+    res = check_views("synthetic", views)
+    assert res["sagittal"].passed and res["axial"].passed
+    assert res["sagittal"].perfect == 100
+    assert not res["coronal"].passed
+    assert any(f.startswith("dilated") for f in res["coronal"].failures)
+    assert check_views("synthetic", views)["sagittal"] == res["sagittal"]  # deterministic

@@ -17,7 +17,7 @@ import numpy as np
 
 from paint_pipeline import config, vocab
 from paint_pipeline.atlas import NONE_LABEL, Atlas, load_atlas
-from paint_pipeline.calibrate import CalibResult, check_puzzle, project_views
+from paint_pipeline.calibrate import CalibResult, check_puzzle, check_views, project_views
 from paint_pipeline.cluster import cluster_labels, dice_matrix
 from paint_pipeline.encode import encode_bitset, encode_uint8
 from paint_pipeline.explain import (
@@ -57,9 +57,23 @@ from paint_pipeline.maps import (
     load_neurosynth_dataset,
     neuroquery_vocabulary,
 )
-from paint_pipeline.paths import DERIVED_DIR, NEUROQUERY_DIR, PUZZLES_DIR, REPORTS_DIR
+from paint_pipeline.paths import (
+    DERIVED_DIR,
+    DIVES_PATH,
+    NEUROQUERY_DIR,
+    PUZZLES_DIR,
+    REPORTS_DIR,
+    TERMS_DIR,
+)
 from paint_pipeline.project import VIEWS, check_ras, project_view, top_fraction
-from paint_pipeline.schedule import Pick, check_schedule, make_schedule
+from paint_pipeline.schedule import (
+    DiveTerm,
+    Pick,
+    check_dives,
+    check_schedule,
+    make_dives,
+    make_schedule,
+)
 
 
 @dataclass
@@ -250,8 +264,9 @@ def nq_corpus_size() -> int:
 
 
 def puzzle_json(
-    slot, cand: Candidate, z: np.ndarray, grid: Grid, atlas: Atlas, cluster: dict, nq_n: int
+    pick: Pick, cand: Candidate, z: np.ndarray, grid: Grid, atlas: Atlas, cluster: dict, nq_n: int
 ) -> tuple[dict, dict]:
+    """Puzzle JSON without ``date``/``number`` (the term file shape) + report info."""
     z3d = grid.unmask(z.astype(np.float64))
     mask3d = grid.unmask(cand.mask)
     peak_flat = int(np.argmax(np.where(grid.mask, z3d, -np.inf)))
@@ -267,8 +282,6 @@ def puzzle_json(
     )
     puzzle = {
         "schema_version": config.SCHEMA_VERSION,
-        "date": slot.date.isoformat(),
-        "number": slot.number,
         "id": slug(cand.term),
         "license": dict(LICENSE),
         "prompt": {"term": cand.term, "definition": definition, "kind": "term"},
@@ -297,7 +310,7 @@ def puzzle_json(
             "size": cluster["size"],
             "members": [m["term"] for m in cluster["members"]],
         },
-        "difficulty": slot.pick.difficulty,
+        "difficulty": pick.difficulty,
     }
     DERIVED_DIR.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
@@ -462,6 +475,127 @@ def gated_schedule(picks, start, by_term, mats, nq, grid):
             return slots, zmaps, gate, rejected
 
 
+# ------------------------------------------------------------------------------ Daily Dive
+def per_view_gate(picks, by_term, zmaps, mats, nq, grid) -> dict[str, dict[str, CalibResult]]:
+    """Per-view calibration (``check_views``) of every curated cluster representative."""
+    ns_idx = {t: i for i, t in enumerate(mats.terms)}
+    new_ns = sorted(
+        p.term for p in picks if p.term not in zmaps and by_term[p.term].source == "neurosynth"
+    )
+    for i, z in association_z(mats, [ns_idx[t] for t in new_ns]):
+        zmaps[mats.terms[i]] = z
+    for p in picks:
+        if p.term not in zmaps:
+            zmaps[p.term] = nq.zmap(p.term)
+    out = {}
+    for p in sorted(picks, key=lambda p: p.term):
+        views = project_views(
+            grid.unmask(zmaps[p.term].astype(np.float64)),
+            grid.mask,
+            grid.unmask(by_term[p.term].mask),
+            config.PROJECTION_METHOD,
+        )
+        out[p.term] = check_views(slug(p.term), views)
+    return out
+
+
+def write_terms_and_dives(
+    dive_terms, dives, view_gate, by_term, zmaps, grid, atlas, cl_by_id, nq_n
+) -> None:
+    TERMS_DIR.mkdir(parents=True, exist_ok=True)
+    for old in sorted(TERMS_DIR.glob("*.json")):
+        old.unlink()
+    term_info = {}
+    for name, dt_ in sorted(dive_terms.items()):
+        cand = by_term[name]
+        pick = Pick(name, dt_.cluster, dt_.difficulty, dt_.rank)
+        term, _ = puzzle_json(pick, cand, zmaps[name], grid, atlas, cl_by_id[dt_.cluster], nq_n)
+        term["playable_views"] = list(dt_.views)
+        (TERMS_DIR / f"{term['id']}.json").write_text(dump_json(term))
+        term_info[term["id"]] = (name, dt_)
+    DIVES_PATH.write_text(
+        json.dumps(
+            {
+                "schema_version": config.SCHEMA_VERSION,
+                "license": dict(LICENSE),
+                "attribution": INDEX_ATTRIBUTION,
+                "dives": dives,
+            },
+            indent=1,
+        )
+        + "\n"
+    )
+    with (REPORTS_DIR / "dives.csv").open("w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["number", "date", "slot", "id", "term", "view", "difficulty", "cluster_id"])
+        for d in dives:
+            for k, p in enumerate(d["prompts"], 1):
+                name, t = term_info[p["id"]]
+                w.writerow(
+                    [d["number"], d["date"], k, p["id"], name, p["view"], t.difficulty, t.cluster]
+                )
+    rows = [(name, v, r) for name, res in view_gate.items() for v, r in res.items()]
+    with (REPORTS_DIR / "calibration_per_view.csv").open("w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(
+            [
+                "id",
+                "term",
+                "view",
+                "perfect",
+                "dilated",
+                "whole_brain",
+                "random_blobs",
+                "passed",
+                "failures",
+            ]
+        )
+        for name, v, r in rows:
+            w.writerow(
+                [
+                    slug(name),
+                    name,
+                    v,
+                    r.perfect,
+                    r.dilated,
+                    r.whole_brain,
+                    r.random_blobs,
+                    int(r.passed),
+                    "; ".join(r.failures),
+                ]
+            )
+    used = {(p["id"], p["view"]) for d in dives for p in d["prompts"]}
+    n_pass = sum(r.passed for _, _, r in rows)
+    md = [
+        "# Per-view calibration (Daily Dive)",
+        "",
+        "Generated by `uv run ptb-build`. The `ptb-calibrate` cases (perfect = 100, dilated > 70,",
+        "whole brain < 25, random blobs < 15) scored on one view at a time",
+        "(`calibrate.check_views`): a (term, view) pair is playable only if that view passes.",
+        "Random blobs: 20 draws, a fresh RNG per view seeded by sha256(term id).",
+        "",
+        f"Curated clusters checked: {len(view_gate)}. Passing pairs: **{n_pass} / {len(rows)}**. "
+        f"Eligible terms (>= 1 passing view): **{len(dive_terms)}**. "
+        f"Pairs scheduled in dives.json: {len(used)}.",
+        "",
+        "| view | passing | dilated fails | whole-brain fails | random-blob fails |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for v in VIEWS:
+        rs = [r for _, vv, r in rows if vv == v]
+        md.append(
+            f"| {v} | {sum(r.passed for r in rs)} / {len(rs)} "
+            f"| {sum(any(f.startswith('dilated') for f in r.failures) for r in rs)} "
+            f"| {sum(any(f.startswith('whole') for f in r.failures) for r in rs)} "
+            f"| {sum(any(f.startswith('random') for f in r.failures) for r in rs)} |"
+        )
+    md += ["", "## Failing pairs", ""]
+    md += [f"- `{slug(n)}` {v}: {'; '.join(r.failures)}" for n, v, r in rows if not r.passed]
+    dropped = sorted(n for n in view_gate if n not in dive_terms)
+    md += ["", f"Terms with no playable view (excluded): {', '.join(dropped) or 'none'}", ""]
+    (REPORTS_DIR / "calibration_per_view.md").write_text("\n".join(md))
+
+
 # ------------------------------------------------------------------------------ main
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="ptb-build")
@@ -506,6 +640,28 @@ def main(argv: list[str] | None = None) -> None:
     if len(slots) < config.MIN_PUZZLES:
         raise SystemExit(f"only {len(slots)} puzzles schedulable (< {config.MIN_PUZZLES})")
 
+    view_gate = per_view_gate(picks, by_term, zmaps, mats, nq, grid)
+    dive_terms = {
+        p.term: DiveTerm(
+            slug(p.term),
+            p.cluster,
+            p.difficulty,
+            p.rank,
+            tuple(v for v in VIEWS if view_gate[p.term][v].passed),
+        )
+        for p in picks
+        if any(r.passed for r in view_gate[p.term].values())
+    }
+    dive_start = dt.date.fromisoformat(config.DIVE_START_DATE)
+    dives = make_dives(list(dive_terms.values()), dive_start)
+    problems = check_dives(dives, {t.id: t for t in dive_terms.values()})
+    if problems:
+        raise SystemExit("dive schedule violations: " + "; ".join(problems))
+    n_pairs = sum(len(t.views) for t in dive_terms.values())
+    log(f"dives: {len(dive_terms)} eligible terms, {n_pairs} playable pairs, {len(dives)} days")
+    if len(dives) < config.MIN_DIVE_DAYS:
+        raise SystemExit(f"only {len(dives)} dive days schedulable (< {config.MIN_DIVE_DAYS})")
+
     atlas = load_atlas(grid)
     nq_n = nq_corpus_size()
     cl_by_id = {c["id"]: c for c in clusters}
@@ -514,7 +670,7 @@ def main(argv: list[str] | None = None) -> None:
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json|index\.json", old.name):
             old.unlink()
     # calibration caches are per scheduled puzzle; drop stale ones (e.g. gate-excluded terms)
-    keep = {f"{slug(sl.pick.term)}.npz" for sl in slots}
+    keep = {f"{slug(sl.pick.term)}.npz" for sl in slots} | {f"{slug(t)}.npz" for t in dive_terms}
     for old in sorted(DERIVED_DIR.glob("*.npz")):
         if old.name not in keep:
             old.unlink()
@@ -526,7 +682,14 @@ def main(argv: list[str] | None = None) -> None:
             top_fraction(z, np.ones_like(cand.mask), config.TOP_FRACTION), cand.mask
         ):
             raise RuntimeError(f"mask mismatch on recompute for {cand.term}")
-        puzzle, info = puzzle_json(s, cand, z, grid, atlas, cl_by_id[s.pick.cluster], nq_n)
+        term, info = puzzle_json(s.pick, cand, z, grid, atlas, cl_by_id[s.pick.cluster], nq_n)
+        # dict merge keeps schema_version first, then date/number, then the term fields
+        puzzle = {
+            "schema_version": term["schema_version"],
+            "date": s.date.isoformat(),
+            "number": s.number,
+            **term,
+        }
         text = dump_json(puzzle)
         if len(text.encode()) > 150_000:
             raise RuntimeError(f"{puzzle['id']} JSON is {len(text)} bytes")
@@ -573,6 +736,7 @@ def main(argv: list[str] | None = None) -> None:
         w.writeheader()
         w.writerows(sched_rows)
     write_review(puzzles)
+    write_terms_and_dives(dive_terms, dives, view_gate, by_term, zmaps, grid, atlas, cl_by_id, nq_n)
 
     counts = flog.counts()
     n_ns_vocab = len(mats.terms)
@@ -602,6 +766,11 @@ def main(argv: list[str] | None = None) -> None:
             if rejected
             else ""
         ),
+        f"- Daily Dive, per-view calibration of all {len(picks)} curated clusters: "
+        f"{len(dive_terms)} eligible terms (>= 1 passing view), {n_pairs} playable "
+        f"(term, view) pairs of {3 * len(picks)} (reports/calibration_per_view.md)",
+        f"- Dive days written: {len(dives)} ({dives[0]['date']} .. {dives[-1]['date']}), "
+        "7 prompts each (web/public/dives.json, reports/dives.csv)",
         "",
         "## Grid and mask",
         "",

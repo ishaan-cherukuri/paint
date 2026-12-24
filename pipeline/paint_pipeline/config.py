@@ -57,4 +57,8 @@ CLUSTER_DICE = 0.5
 N_PUZZLES = 40
 MIN_PUZZLES = 30
 START_DATE = "2026-12-12"
+
+# Daily Dive (docs/DIVE.md): 7 (term, view) prompts a day from the per-view calibrated pool.
+DIVE_START_DATE = "2026-12-23"
+MIN_DIVE_DAYS = 14
 # No step uses randomness (all ties are broken by index/name), so no RNG seed is needed.

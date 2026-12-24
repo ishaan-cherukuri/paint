@@ -27,7 +27,7 @@ from scipy import ndimage
 from paint_pipeline import config
 from paint_pipeline.paths import DERIVED_DIR, REPORTS_DIR
 from paint_pipeline.project import VIEWS, project_view
-from paint_pipeline.scoring import score
+from paint_pipeline.scoring import dice, score
 
 METHODS = ("threshold_then_project", "project_then_threshold")
 N_DRAWS = 20
@@ -122,15 +122,54 @@ def check_puzzle(pid: str, views: Views) -> CalibResult:
         {v: round(radius[v], 3) for v in VIEWS},
         {v: int(answer[v].sum()) for v in VIEWS},
     )
-    if perfect != TARGETS["perfect"]:
-        res.failures.append(f"perfect {perfect} != 100")
-    if not dil > TARGETS["dilated"]:
-        res.failures.append(f"dilated {dil} <= {TARGETS['dilated']}")
-    if not whole < TARGETS["whole_brain"]:
-        res.failures.append(f"whole-brain {whole} >= {TARGETS['whole_brain']}")
-    if not rand < TARGETS["random_blobs"]:
-        res.failures.append(f"random-blobs {rand} >= {TARGETS['random_blobs']}")
+    return _gate(res)
+
+
+def _gate(res: CalibResult) -> CalibResult:
+    if res.perfect != TARGETS["perfect"]:
+        res.failures.append(f"perfect {res.perfect} != 100")
+    if not res.dilated > TARGETS["dilated"]:
+        res.failures.append(f"dilated {res.dilated} <= {TARGETS['dilated']}")
+    if not res.whole_brain < TARGETS["whole_brain"]:
+        res.failures.append(f"whole-brain {res.whole_brain} >= {TARGETS['whole_brain']}")
+    if not res.random_blobs < TARGETS["random_blobs"]:
+        res.failures.append(f"random-blobs {res.random_blobs} >= {TARGETS['random_blobs']}")
     return res
+
+
+def view_total(painted: np.ndarray, answer: np.ndarray, brain: np.ndarray) -> int:
+    """One view's 0-100 score, rounded like ``total_from_dices``."""
+    return int(np.floor(100 * dice(painted & brain, answer) + 0.5))
+
+
+def check_views(pid: str, views: Views) -> dict[str, CalibResult]:
+    """The ``check_puzzle`` cases scored on each view alone (the Daily Dive plays one view).
+
+    Same paintings and thresholds; random blobs use a fresh RNG per view seeded by
+    sha256(puzzle id), so a view's result does not depend on the other views.
+    """
+    out = {}
+    sq = np.ones((3, 3), dtype=bool)
+    for v in VIEWS:
+        brain, answer = views[v]
+        radius = blob_radius(answer)
+        rng = np.random.default_rng(puzzle_seed(pid))
+        n = int(answer.sum())
+        rand = [
+            view_total(random_blobs(brain, n, radius, rng), answer, brain) for _ in range(N_DRAWS)
+        ]
+        out[v] = _gate(
+            CalibResult(
+                pid,
+                view_total(answer, answer, brain),
+                view_total(ndimage.binary_dilation(answer, structure=sq), answer, brain),
+                view_total(brain, answer, brain),
+                round(float(np.mean(rand)), 2),
+                {v: round(radius, 3)},
+                {v: n},
+            )
+        )
+    return out
 
 
 def project_views(
