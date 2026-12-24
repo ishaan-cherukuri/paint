@@ -1,104 +1,146 @@
 /**
- * Saved game state on top of storage.ts: the in-progress painting per date and the history of
- * submitted results. Paintings are stored as base64 bitsets (puzzle.ts encoding).
+ * Saved game state on top of storage.ts (never throws). The Daily Dive (docs/DIVE.md):
  *
- *   ptb:v1:progress:<date> -> { v: 1, views: { sagittal: b64, coronal: b64, axial: b64 }, step?: 0|1|2 }
- *   ptb:v1:history         -> { "<date>": HistoryEntry, ... }
- *   ptb:v1:landing         -> "YYYY-MM-DD" (the last day the landing screen was shown)
+ *   ptb:v2:dive:<date> -> DiveSave: finished prompts (with their paintings) and the prompt in
+ *                         progress (its stored deadline and autosaved strokes)
+ *   ptb:v2:history     -> { "<date>": HistoryEntry, ... }   one entry per finished dive
+ *   ptb:v2:landing     -> "YYYY-MM-DD" (the last day the landing screen was shown)
+ *
+ * Only today's dive record is kept (paintings are for the results screen); history keeps the
+ * scores for stats and streaks.
  */
-import { decodeBitset, encodeBitset, VIEWS, type Dims, type Masks, type View } from './puzzle.ts'
+import { diveTotal, PROMPTS_PER_DIVE, type PromptResult } from './dive.ts'
+import { decodeBitset, encodeBitset, VIEWS } from './puzzle.ts'
 import { store as defaultStore, type SafeStore } from './storage.ts'
 
 export interface HistoryEntry {
   number: number
-  term: string
-  score: number
-  views: Record<View, number>
-  /** base64 bitsets of the submitted painting */
-  painting?: Record<View, string>
-  submittedAt: string
+  total: number
+  /** points of the 7 prompts, in order */
+  points: number[]
+  finishedAt: string
 }
 
 export type History = Record<string, HistoryEntry>
 
-interface ProgressJSON {
-  v: 1
-  views: Record<View, string>
-  /** the view being painted (0 side, 1 back, 2 top); missing in saves from before steps */
-  step?: number
+export interface CurrentPrompt {
+  /** epoch ms when the prompt's 30 s run out */
+  deadline: number
+  /** autosaved strokes, base64 bitset of the prompt's view */
+  painting?: string
 }
 
-export interface Progress {
-  masks: Masks
-  step: number
+export interface DiveSave {
+  v: 2
+  number: number
+  done: PromptResult[]
+  current: CurrentPrompt | null
 }
 
-const progressKey = (date: string) => `progress:${date}`
+const diveKey = (date: string) => `dive:${date}`
 const HISTORY_KEY = 'history'
 const LANDING_KEY = 'landing'
 
 const isObj = (x: unknown): x is Record<string, unknown> =>
   typeof x === 'object' && x !== null && !Array.isArray(x)
-
-function isViewRecord<T>(x: unknown, item: (y: unknown) => y is T): x is Record<View, T> {
-  return isObj(x) && VIEWS.every((v) => item(x[v]))
-}
 const isString = (x: unknown): x is string => typeof x === 'string'
 const isFiniteNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
 
-function isProgress(x: unknown): x is ProgressJSON {
-  return isObj(x) && x.v === 1 && isViewRecord(x.views, isString)
+function isPromptResult(x: unknown): x is PromptResult {
+  return (
+    isObj(x) &&
+    isString(x.id) &&
+    isString(x.term) &&
+    VIEWS.includes(x.view as never) &&
+    isFiniteNum(x.dice) &&
+    isFiniteNum(x.points) &&
+    isString(x.painting)
+  )
+}
+
+function isDiveSave(x: unknown): x is DiveSave {
+  return (
+    isObj(x) &&
+    x.v === 2 &&
+    isFiniteNum(x.number) &&
+    Array.isArray(x.done) &&
+    x.done.length <= PROMPTS_PER_DIVE &&
+    x.done.every(isPromptResult) &&
+    (x.current === null ||
+      (isObj(x.current) &&
+        isFiniteNum(x.current.deadline) &&
+        (x.current.painting === undefined || isString(x.current.painting))))
+  )
 }
 
 export function isHistoryEntry(x: unknown): x is HistoryEntry {
   return (
     isObj(x) &&
     isFiniteNum(x.number) &&
-    isString(x.term) &&
-    isFiniteNum(x.score) &&
-    isViewRecord(x.views, isFiniteNum) &&
-    isString(x.submittedAt) &&
-    (x.painting === undefined || isViewRecord(x.painting, isString))
+    isFiniteNum(x.total) &&
+    Array.isArray(x.points) &&
+    x.points.every(isFiniteNum) &&
+    isString(x.finishedAt)
   )
 }
 
-function isHistoryObject(x: unknown): x is Record<string, unknown> {
-  return isObj(x)
-}
+/** Encode one view's painting for storage. */
+export const encodeView = (mask: Uint8Array): string => encodeBitset(mask)
 
-/** Encode a painting for storage. */
-export function encodePainting(masks: Masks): Record<View, string> {
-  return {
-    sagittal: encodeBitset(masks.sagittal),
-    coronal: encodeBitset(masks.coronal),
-    axial: encodeBitset(masks.axial),
-  }
-}
-
-/** Decode a stored painting; null if any view is malformed for these dims. */
-export function decodePainting(
-  enc: Record<View, string>,
-  dims: Record<View, Dims>,
-): Masks | null {
+/** Decode a stored view painting; null if malformed for `n` cells. */
+export function decodeView(enc: string | undefined, n: number): Uint8Array | null {
+  if (!enc) return null
   try {
-    const out = {} as Masks
-    for (const v of VIEWS) out[v] = decodeBitset(enc[v], dims[v].w * dims[v].h)
-    return out
+    return decodeBitset(enc, n)
   } catch {
     return null
   }
 }
 
 export function createSave(s: SafeStore = defaultStore) {
-  return {
-    loadProgress(date: string, dims: Record<View, Dims>): Progress | null {
-      const p = s.getJSON(progressKey(date), isProgress)
-      const masks = p ? decodePainting(p.views, dims) : null
-      return p && masks ? { masks, step: isFiniteNum(p.step) ? p.step : 0 } : null
+  const write = (date: string, d: DiveSave) => s.setJSON(diveKey(date), d)
+  const self = {
+    loadDive(date: string): DiveSave | null {
+      return s.getJSON(diveKey(date), isDiveSave)
     },
-    saveProgress(date: string, masks: Masks, step = 0): boolean {
-      const body: ProgressJSON = { v: 1, views: encodePainting(masks), step }
-      return s.setJSON(progressKey(date), body)
+    /**
+     * Starts the timer of the next prompt unless one is already running (a reload keeps the
+     * first deadline). Returns the prompt in progress. Drops other days' dive records.
+     */
+    startPrompt(date: string, number: number, deadline: number): CurrentPrompt {
+      const d = self.loadDive(date) ?? { v: 2, number, done: [], current: null }
+      if (d.current) return d.current
+      if (!d.done.length) for (const k of s.keys()) if (k.startsWith('dive:') && k !== diveKey(date)) s.remove(k)
+      d.current = { deadline }
+      write(date, d)
+      return d.current
+    },
+    /** Autosave the strokes of the prompt in progress. */
+    autosave(date: string, painting: string): void {
+      const d = self.loadDive(date)
+      if (!d?.current) return
+      d.current.painting = painting
+      write(date, d)
+    },
+    /**
+     * Records a finished prompt (index `k`; ignored if it is not the next one, so a double
+     * submit cannot record twice). After the 7th, writes the day to history.
+     */
+    finishPrompt(date: string, k: number, result: PromptResult): DiveSave | null {
+      const d = self.loadDive(date)
+      if (!d || d.done.length !== k) return d
+      d.done.push(result)
+      d.current = null
+      write(date, d)
+      if (d.done.length === PROMPTS_PER_DIVE) {
+        const h = self.loadHistory()
+        if (!h[date]) {
+          const points = d.done.map((p) => p.points)
+          h[date] = { number: d.number, total: diveTotal(points), points, finishedAt: new Date().toISOString() }
+          s.setJSON(HISTORY_KEY, h)
+        }
+      }
+      return d
     },
     /** The last date the landing screen was shown, or null. */
     landingSeen(): string | null {
@@ -107,47 +149,36 @@ export function createSave(s: SafeStore = defaultStore) {
     markLandingSeen(date: string): void {
       s.set(LANDING_KEY, date)
     },
-    clearProgress(date: string): void {
-      s.remove(progressKey(date))
-    },
     /** Valid entries only; corrupted entries are dropped. */
     loadHistory(): History {
-      const raw = s.getJSON(HISTORY_KEY, isHistoryObject) ?? {}
+      const raw = s.getJSON(HISTORY_KEY, isObj) ?? {}
       const out: History = {}
       for (const [date, e] of Object.entries(raw)) if (isHistoryEntry(e)) out[date] = e
       return out
     },
-    /** Records a result. Returns false (and changes nothing) if `date` already has one. */
-    saveResult(date: string, entry: HistoryEntry): boolean {
-      const h = this.loadHistory()
-      if (h[date]) return false
-      h[date] = entry
-      s.setJSON(HISTORY_KEY, h)
-      return true
-    },
     resultFor(date: string): HistoryEntry | null {
-      return this.loadHistory()[date] ?? null
+      return self.loadHistory()[date] ?? null
     },
-    /** Dev helper: forget the result and progress of one date. */
+    /** Dev helper: forget the dive and result of one date. */
     resetDate(date: string): void {
-      const h = this.loadHistory()
+      const h = self.loadHistory()
       delete h[date]
       s.setJSON(HISTORY_KEY, h)
-      s.remove(progressKey(date))
+      s.remove(diveKey(date))
     },
     resetAll(): void {
       s.clearAll()
     },
-    /** What this device holds, for the About page: saved results and unfinished paintings. */
+    /** What this device holds, for the About page: finished dives and unfinished ones. */
     summary(): { games: number; unfinished: number } {
-      const keys = s.keys()
+      const h = self.loadHistory()
       return {
-        games: Object.keys(this.loadHistory()).length,
-        unfinished: keys.filter((k) => k.startsWith('progress:')).length,
+        games: Object.keys(h).length,
+        unfinished: s.keys().filter((k) => k.startsWith('dive:') && !h[k.slice(5)]).length,
       }
     },
     /**
-     * "Clear my data": removes every ptb:v1:* key (history, streak source, unfinished paintings)
+     * "Clear my data": removes every ptb:v2:* key (history, streak source, dive in progress)
      * through storage.ts and nothing else. Returns how many keys were removed.
      */
     deleteAll(): number {
@@ -156,14 +187,15 @@ export function createSave(s: SafeStore = defaultStore) {
       return n
     },
   }
+  return self
 }
 
 export type Save = ReturnType<typeof createSave>
 export const save: Save = createSave()
 
-/** date -> score, the shape streak.ts expects. */
+/** date -> total, the shape streak.ts expects. */
 export function scoresByDate(h: History): Record<string, number> {
   const out: Record<string, number> = {}
-  for (const [d, e] of Object.entries(h)) out[d] = e.score
+  for (const [d, e] of Object.entries(h)) out[d] = e.total
   return out
 }

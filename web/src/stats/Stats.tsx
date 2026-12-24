@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'preact/hooks'
 import { parseDate } from '../lib/date.ts'
+import { formatDepth, layerAt, MAX_TOTAL } from '../lib/dive.ts'
 import { BANDS, bandRange } from '../lib/rating.ts'
 import type { History } from '../lib/save.ts'
 import { computeStats } from '../lib/stats.ts'
@@ -25,13 +26,13 @@ export function Stats({ history, today }: Props) {
   }, [])
   const maxBand = Math.max(1, ...s.distribution)
   const playedToday = Boolean(history[today])
-  const todayBand = playedToday ? s.recent.find((r) => r.date === today)?.band : undefined
 
   const tiles: [string, string | number, string?][] = [
     ['Current streak', s.current, s.current === 1 ? 'day' : 'days'],
     ['Best streak', s.best, s.best === 1 ? 'day' : 'days'],
-    ['Played', s.played],
-    ['Average score', s.average ?? '–'],
+    ['Dives', s.played],
+    ['Average', s.average ?? '–', s.average === null ? undefined : `/ ${MAX_TOTAL}`],
+    ['Deepest', s.deepest === null ? '–' : formatDepth(s.deepest)],
   ]
 
   return (
@@ -57,8 +58,8 @@ export function Stats({ history, today }: Props) {
 
       {s.played === 0 ? (
         <section class="st-empty">
-          <h2>No games yet</h2>
-          <p>Paint today’s brain to start your streak. Your history appears here after you submit.</p>
+          <h2>No dives yet</h2>
+          <p>Finish today’s dive to start your streak. Your history appears here afterwards.</p>
           <a class="primary as-link" href="#/">
             Play today
             <ArrowIcon />
@@ -68,24 +69,21 @@ export function Stats({ history, today }: Props) {
         <div class="st-grid">
           <section class="st-card" aria-labelledby="dist-h">
             <h2 id="dist-h" class="st-h">
-              Score distribution
+              Prompt scores
             </h2>
             <ol class="dist">
               {[...BANDS].reverse().map((b) => {
                 const n = s.distribution[b.index]
                 return (
-                  <li key={b.index} data-band={b.index} data-today={todayBand === b.index ? '' : undefined}>
+                  <li key={b.index} data-band={b.index}>
                     <span class="dist-range num">{bandRange(b)}</span>
-                    <span class="dist-name">
-                      {b.name}
-                      {todayBand === b.index && <span class="dist-today">Today</span>}
-                    </span>
+                    <span class="dist-name">{b.name}</span>
                     <span class="dist-bar" aria-hidden="true">
                       <span style={{ '--v': n / maxBand }} />
                     </span>
                     <span class="dist-n num">
                       {n}
-                      <span class="sr-only">{n === 1 ? ' game' : ' games'}</span>
+                      <span class="sr-only">{n === 1 ? ' prompt' : ' prompts'}</span>
                     </span>
                   </li>
                 )
@@ -95,17 +93,17 @@ export function Stats({ history, today }: Props) {
 
           <section class="st-card" aria-labelledby="recent-h">
             <h2 id="recent-h" class="st-h">
-              Recent games
+              Recent dives
             </h2>
             <ol class="recent">
               {s.recent.map((r) => (
                 <li key={r.date}>
                   <span class="recent-date num">{fmtDate(r.date)}</span>
                   <span class="recent-term">
-                    <span class="recent-no num">#{r.number}</span> {r.term}
+                    <span class="recent-no num">#{r.number}</span> {layerAt(r.depth).name}
                   </span>
-                  <span class="recent-band">{BANDS[r.band].name}</span>
-                  <span class="recent-score num">{r.score}</span>
+                  <span class="recent-band num">{formatDepth(r.depth)}</span>
+                  <span class="recent-score num">{r.total}</span>
                 </li>
               ))}
             </ol>
@@ -113,8 +111,8 @@ export function Stats({ history, today }: Props) {
         </div>
       )}
 
-      <a class="text-link" href={playedToday ? '#/reveal' : '#/'}>
-        {playedToday ? 'Back to today’s result' : 'Back to today'}
+      <a class="text-link" href={playedToday ? '#/results' : '#/'}>
+        {playedToday ? 'Back to today’s dive' : 'Back to today'}
       </a>
     </article>
   )

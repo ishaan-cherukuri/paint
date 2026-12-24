@@ -42,10 +42,10 @@ export function Landing({ number, dateLabel }: Props) {
         Play
       </button>
       <p class="landing-date">
-        {number !== null && <>No.&nbsp;{number} · </>}
+        {number !== null && <>Dive No.&nbsp;{number} · </>}
         {dateLabel}
       </p>
-      <p class="landing-rules">3 views · paint where studies report activity · one try a day</p>
+      <p class="landing-rules">7 terms · 30 seconds each · one dive a day</p>
     </section>
   )
 }

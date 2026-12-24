@@ -27,9 +27,9 @@ web/src/ except web/src/generated/glass.ts, shared/, and build/config files).
 
 It does NOT cover:
 
-- the puzzle data in web/public/puzzles/*.json, which is licensed under the
-  Open Database License 1.0 with additional third-party notices: see
-  DATA_LICENSE;
+- the game data in web/public/dives.json and web/public/terms/*.json, which
+  is licensed under the Open Database License 1.0 with additional
+  third-party notices: see DATA_LICENSE;
 - web/src/generated/glass.ts, which is derived from nilearn's glass-brain
   schematics (BSD-3-Clause, (c) The nilearn developers): see DATA_LICENSE;
 - self-hosted fonts installed from npm (@fontsource packages), which are under

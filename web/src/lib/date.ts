@@ -2,8 +2,6 @@
  * Puzzle calendar: one puzzle per America/New_York calendar day, unlocked at 00:00 ET.
  * Dates are "YYYY-MM-DD" strings. No libraries: Intl.DateTimeFormat with timeZone only.
  */
-import type { IndexEntry, IndexJSON } from './puzzle.ts'
-
 export const PUZZLE_TZ = 'America/New_York'
 const DAY_MS = 86_400_000
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/
@@ -121,12 +119,4 @@ export function getActiveDate(now: Date, search: string, isDev: boolean): string
     if (q && parseDate(q)) return q
   }
   return puzzleDateFor(now)
-}
-
-export function puzzleEntryFor(index: IndexJSON, date: string): IndexEntry | null {
-  return index.puzzles.find((p) => p.date === date) ?? null
-}
-
-export function puzzleNumberFor(index: IndexJSON, date: string): number | null {
-  return puzzleEntryFor(index, date)?.number ?? null
 }

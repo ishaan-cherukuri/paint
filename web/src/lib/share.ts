@@ -1,46 +1,42 @@
 /**
- * Share text. Encodes only per-view score buckets (no spatial information, so it cannot reveal
- * where the answer is): one row per view with its letter, 5 squares filled in proportion to that
- * view's Dice, and the percent so the meaning is not carried by color alone.
+ * Share text for a finished dive. Encodes only per-prompt score bands (no terms, no spatial
+ * information, so it spoils nothing): one square per prompt, coloured by its rating band.
  *
- *   Paint the Brain #12 · fear
- *   Score 71 · 12-day streak
- *   S 🟩🟩🟩🟩⬜ 78%
- *   C 🟩🟩🟩⬜⬜ 64%
- *   A 🟩🟩🟩🟩⬜ 72%
+ *   Paint the Brain · Dive #12
+ *   412/700 · 41.2 mm, white matter
+ *   🟧🟦⬜🟨🟥🟧🟨
+ *   12-day streak
  */
-import { VIEWS, type View } from './puzzle.ts'
+import { depthMm, formatDepth, layerAt, MAX_TOTAL } from './dive.ts'
+import { bandIndex } from './rating.ts'
 
-export const SHARE_SQUARES = 5
-const FILLED = '🟩'
-const EMPTY = '⬜'
-const LETTER: Record<View, string> = { sagittal: 'S', coronal: 'C', axial: 'A' }
+/** Static, Flicker, Signal, Sharp, Bullseye (rating.ts BANDS order) */
+export const BAND_SQUARES = ['⬜', '🟨', '🟧', '🟦', '🟥'] as const
 
 export interface ShareInput {
   number: number
-  term: string
-  total: number
+  /** points of the 7 prompts, in order */
+  points: readonly number[]
   /** current streak including today; omitted from the text when < 1 */
   streak: number
-  /** per-view Dice in [0, 1] */
-  views: Record<View, number>
   /** optional link appended as the last line */
   url?: string
 }
 
-const roundHalfUp = (x: number) => Math.floor(x + 0.5)
-
-export function viewRow(view: View, d: number): string {
-  const clamped = Math.min(1, Math.max(0, d))
-  const filled = roundHalfUp(clamped * SHARE_SQUARES)
-  const pct = roundHalfUp(100 * clamped)
-  return `${LETTER[view]} ${FILLED.repeat(filled)}${EMPTY.repeat(SHARE_SQUARES - filled)} ${pct}%`
+export function bandSquares(points: readonly number[]): string {
+  return points.map((p) => BAND_SQUARES[bandIndex(p)]).join('')
 }
 
 export function buildShareText(s: ShareInput): string {
-  const head = `Paint the Brain #${s.number} · ${s.term}`
-  const scoreLine =
-    s.streak >= 1 ? `Score ${s.total} · ${s.streak}-day streak` : `Score ${s.total}`
-  const rows = VIEWS.map((v) => viewRow(v, s.views[v]))
-  return [head, scoreLine, ...rows, ...(s.url ? [s.url] : [])].join('\n') + '\n'
+  const total = s.points.reduce((a, b) => a + b, 0)
+  const mm = depthMm(total)
+  return (
+    [
+      `Paint the Brain · Dive #${s.number}`,
+      `${total}/${MAX_TOTAL} · ${formatDepth(mm)}, ${layerAt(mm).name.toLowerCase()}`,
+      bandSquares(s.points),
+      ...(s.streak >= 1 ? [`${s.streak}-day streak`] : []),
+      ...(s.url ? [s.url] : []),
+    ].join('\n') + '\n'
+  )
 }

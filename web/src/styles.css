@@ -789,3 +789,265 @@ em {
     width: min(92vw, (100dvh - 360px) * 1.25);
   }
 }
+
+/* ---------- daily dive: depth gauge, pips, ring timer ---------- */
+
+.play {
+  grid-template-areas:
+    'head head head head head'
+    'gauge tools stage history .'
+    '. . foot . .';
+}
+.play-gauge {
+  grid-area: gauge;
+  justify-self: end;
+  align-self: center;
+}
+.gauge {
+  --track-h: clamp(200px, 46dvh, 400px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  width: 200px;
+  text-align: right;
+}
+.gauge-now {
+  margin: 0;
+  line-height: 1.2;
+}
+.gauge-mm {
+  display: block;
+  font-size: 24px;
+  font-weight: 500;
+}
+.gauge-layer {
+  display: none; /* the ruler marks the current layer; the phone bar shows it in words */
+  font-size: 14px;
+  color: var(--ink-2y);
+}
+.gauge-track {
+  position: relative;
+  width: 8px;
+  height: var(--track-h);
+  margin-right: 4px;
+  border-radius: 4px;
+  background: rgba(31, 27, 22, 0.12);
+}
+.gauge-fill {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--d) * 100%);
+  border-radius: 4px;
+  background: var(--ink);
+  transition: height 1400ms var(--ease);
+}
+.gauge-needle {
+  position: absolute;
+  right: -6px;
+  top: calc(var(--d) * 100%);
+  width: 20px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ink);
+  transition: top 1400ms var(--ease);
+}
+.gauge-mark {
+  position: absolute;
+  right: 20px;
+  top: calc(var(--at) * 100%);
+  translate: 0 -50%;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink-2y);
+}
+.gauge-mark::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  width: 6px;
+  border-top: 1px solid var(--ink-3);
+}
+.gauge-mark[data-on] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.gauge-fact {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2y);
+}
+
+.pips {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(31, 27, 22, 0.35);
+}
+.pip[data-current] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--sun), 0 0 0 3.5px var(--ink);
+}
+/* band ramp, Static -> Bullseye: paper, then deepening cobalt, then the true map's red */
+[data-band='0'] {
+  --band-c: #e9e2d4;
+}
+[data-band='1'] {
+  --band-c: #a9b8e8;
+}
+[data-band='2'] {
+  --band-c: #6383dc;
+}
+[data-band='3'] {
+  --band-c: var(--accent);
+}
+[data-band='4'] {
+  --band-c: var(--red);
+}
+.pip[data-band] {
+  border-color: var(--ink);
+  background: var(--band-c);
+}
+
+.foot-go {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.timer {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+.timer svg {
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+}
+.timer circle {
+  fill: none;
+  stroke-width: 4;
+}
+.timer-track {
+  stroke: rgba(31, 27, 22, 0.14);
+}
+.timer-ring {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 200ms linear;
+}
+.timer[data-low] .timer-ring {
+  stroke: var(--red);
+}
+.timer-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .gauge {
+    width: 150px;
+  }
+}
+
+@media (max-width: 640px) {
+  .play {
+    grid-template-areas:
+      'head head'
+      'gauge gauge'
+      'stage stage'
+      'tools history'
+      'foot foot';
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  }
+  .play .view {
+    --s: max(2px, min((100vw - 32px - 2 * var(--frame) - 2px) / var(--w), (100dvh - 420px) / var(--h)));
+  }
+  /* the gauge becomes one thin horizontal bar with the depth beside it */
+  .play-gauge {
+    justify-self: stretch;
+  }
+  .gauge {
+    --track-h: 6px;
+    flex-direction: row-reverse;
+    align-items: center;
+    width: auto;
+    gap: 12px;
+  }
+  .gauge-now {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .gauge-mm {
+    font-size: 15px;
+  }
+  .gauge-layer {
+    display: inline;
+    font-size: 13px;
+  }
+  .gauge {
+    flex-wrap: wrap;
+  }
+  .gauge-fact {
+    flex-basis: 100%;
+    text-align: left;
+  }
+  .gauge-track {
+    flex: 1;
+    width: auto;
+    margin: 0;
+    border-radius: 3px;
+  }
+  .gauge-fill {
+    inset: 0 auto 0 0;
+    height: 100%;
+    width: calc(var(--d) * 100%);
+    transition: width 1400ms var(--ease);
+  }
+  .gauge-needle {
+    right: auto;
+    top: -5px;
+    left: calc(var(--d) * 100%);
+    width: 2px;
+    height: 16px;
+    margin: 0 0 0 -1px;
+    transition: left 1400ms var(--ease);
+  }
+  .gauge-mark {
+    display: none;
+  }
+  .pip {
+    width: 12px;
+    height: 12px;
+  }
+  .pips {
+    gap: 5px;
+  }
+  .foot-go {
+    gap: 10px;
+  }
+  .timer {
+    width: 44px;
+    height: 44px;
+  }
+  .timer-num {
+    font-size: 15px;
+  }
+}

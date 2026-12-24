@@ -12,7 +12,7 @@ import { NEUROQUERY_NOTICE, NILEARN_NOTICE } from './notices.ts'
 import './info.css'
 
 const BASE = import.meta.env.BASE_URL
-const INDEX_URL = `${BASE}puzzles/index.json`
+const DIVES_URL = `${BASE}dives.json`
 
 const ODBL = 'https://opendatacommons.org/licenses/odbl/1.0/'
 const NEUROSYNTH_DATA = 'https://github.com/neurosynth/neurosynth-data'
@@ -149,20 +149,21 @@ export function HowToPlay() {
           How to play
         </h1>
         <p class="ip-lede">
-          <strong>One brain a day.</strong> Every day there is one new word from brain science, such as{' '}
-          <em>fear</em> or <em>reading</em>. Everyone gets the same word. A new puzzle unlocks at midnight
-          New York time (Eastern Time), and you get one try per day.
+          <strong>One dive a day.</strong> Every day there are seven words from brain science, such as{' '}
+          <em>fear</em> or <em>reading</em>, each with one view of the brain. Everyone gets the same seven,
+          ordered from easier to harder. A new dive unlocks at midnight New York time (Eastern Time), and you
+          get one try per day.
         </p>
         <p class="ip-job">
-          <span class="ip-tag">Your job</span> Paint where brain-imaging studies report activity for that
-          word.
+          <span class="ip-tag">Your job</span> Paint where brain-imaging studies report activity for each
+          word. You have 30 seconds per word.
         </p>
       </header>
 
       <Section n="01" id="how-views" title="The three views">
         <p>
-          You paint on three see-through (“glass”) pictures of the same brain. Each picture squashes the
-          whole brain flat, the way an X-ray does, so a spot deep inside shows up in all three.
+          Each word comes with one of three see-through (“glass”) pictures of the brain. Each picture
+          squashes the whole brain flat, the way an X-ray does, so a spot deep inside still shows up.
         </p>
         <ViewsDiagram />
         <ul class="ip-list">
@@ -179,9 +180,7 @@ export function HowToPlay() {
             brain’s left side is on your left.
           </li>
         </ul>
-        <p>
-          You paint all three views, one after another. Paint outside the brain outline doesn’t count.
-        </p>
+        <p>The prompt tells you which view you’re painting. Paint outside the brain outline doesn’t count.</p>
       </Section>
 
       <Section n="02" id="how-answer" title="The answer">
@@ -194,7 +193,7 @@ export function HowToPlay() {
       </Section>
 
       <Section n="03" id="how-score" title="Scoring">
-        <p>For each view, we measure how much your painting overlaps the answer:</p>
+        <p>For each word, we measure how much your painting overlaps the answer in its view:</p>
         <p class="ip-formula">
           <span class="ipf-l">overlap score</span>
           <span class="ipf-eq">=</span>
@@ -204,18 +203,23 @@ export function HowToPlay() {
           </span>
         </p>
         <p>
-          That gives 1 for a perfect match and 0 for no overlap. Your score is the average of the three
-          views × 100, rounded.
+          That gives 1 for a perfect match and 0 for no overlap. Each word scores the overlap × 100, rounded,
+          so 0 to 100. An empty view scores 0. The seven words add up to a dive score out of 700.
         </p>
         <div class="ip-example">
           <p>
-            <strong>Example.</strong> In one view the answer has 20 squares. You paint 30 squares, and 15 of
-            them are in the answer. That view scores 2 × 15 ÷ (30 + 20) = 0.6. If your other two views score
-            0.8 and 0.4, your total is (0.6 + 0.8 + 0.4) ÷ 3 × 100 = <strong class="num">60</strong>.
+            <strong>Example.</strong> The answer has 20 squares. You paint 30 squares, and 15 of them are in
+            the answer. That word scores 2 × 15 ÷ (30 + 20) = 0.6 × 100 = <strong class="num">60</strong>.
           </p>
         </div>
+        <h3>The descent</h3>
+        <p>
+          Every point sinks you 0.1 mm into the head: through the scalp, the skull, the fluid around the
+          brain, the cortex and the white matter, down to the deep nuclei. A perfect 700 reaches 70 mm, the
+          deep core. The depth gauge shows how far you’ve come.
+        </p>
         <h3>What’s a good score?</h3>
-        <p class="ip-small">Measured on our first 40 puzzles:</p>
+        <p class="ip-small">Every scheduled word and view is checked so that, on that one view:</p>
         <table class="ip-table ip-scores">
           <thead>
             <tr>
@@ -226,17 +230,21 @@ export function HowToPlay() {
           <tbody>
             <tr>
               <td>paint random blobs</td>
-              <td class="num">5</td>
+              <td>
+                under <span class="num">15</span>
+              </td>
             </tr>
             <tr>
               <td>paint the whole brain</td>
               <td>
-                <span class="num">10</span> (always exactly 10)
+                under <span class="num">25</span>
               </td>
             </tr>
             <tr>
               <td>nail the shape but spill one square past every edge</td>
-              <td class="num">75</td>
+              <td>
+                over <span class="num">70</span>
+              </td>
             </tr>
             <tr>
               <td>match the answer perfectly</td>
@@ -250,9 +258,8 @@ export function HowToPlay() {
       <Section n="04" id="how-controls" title="Controls">
         <ul class="ip-list">
           <li>
-            <strong>One view at a time.</strong> You paint the side view first, then press Next for the back
-            view, then Next again for the top view. Next unlocks once the current view has paint. A view
-            you’ve moved past is locked.
+            <strong>30 seconds a word.</strong> Paint, then press <strong>Dive</strong>. When the ring runs
+            out, whatever you’ve painted is submitted for you.
           </li>
           <li>
             <strong>Mouse, pen or finger:</strong> drag on the view to paint.
@@ -262,12 +269,12 @@ export function HowToPlay() {
             eraser button switches to erasing.
           </li>
           <li>
-            <strong>Undo, Redo, Clear</strong> work on the view you’re painting. Clear wipes that view, and
-            Undo brings it back.
+            <strong>Undo, Redo, Clear</strong> work on the word you’re painting. Clear wipes it, and Undo
+            brings it back.
           </li>
           <li>
-            Your painting is saved on this device as you go, so you can close the tab and come back the same
-            day.
+            Your dive is saved on this device as you go. If you close the tab, the clock keeps running:
+            you come back to the time that’s left, and a word whose time ran out is scored as painted.
           </li>
         </ul>
         <h3 id="how-keys">Keyboard</h3>
@@ -288,14 +295,15 @@ export function HowToPlay() {
           </tbody>
         </table>
         <p>
-          On the top view, the Next button becomes <strong>Submit</strong>. Press it when you’re happy. After that, you’ll see the real map and how your
-          painting compared. Come back tomorrow to keep your streak going.
+          After each word you see the real map over your painting and how deep you sank. Press{' '}
+          <strong>Descend</strong> for the next word. After the seventh you get your dive score, and you can
+          come back tomorrow to keep your streak going.
         </p>
       </Section>
 
       <p class="ip-cta">
         <a class="primary as-link" href="#/">
-          Play today’s brain
+          Play today’s dive
           <ArrowIcon />
         </a>
         <a class="text-link" href="#/about">
@@ -323,7 +331,7 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
       </header>
 
       <Section n="01" id="ab-maps" title="Where the maps come from">
-        <p>Each puzzle’s map comes from one of two open research projects. The puzzle tells you which one.</p>
+        <p>Each word’s map comes from one of two open research projects. The game tells you which one.</p>
         <div class="ip-pair">
           <div class="ip-card">
             <h3>Neurosynth</h3>
@@ -393,7 +401,7 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
             <dt>NeuroQuery</dt>
             <dd>
               <p>
-                Some puzzles use the NeuroQuery model, Copyright (c) 2020, Jérôme Dockès, released under the
+                Some words use the NeuroQuery model, Copyright (c) 2020, Jérôme Dockès, released under the
                 BSD 3-Clause License (full notice below).
               </p>
               <p class="ip-cite">
@@ -448,14 +456,15 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
         </dl>
 
         <div class="ip-open">
-          <h3>The puzzle data is open</h3>
+          <h3>The game data is open</h3>
           <p>
-            Our puzzle files are a database made from Neurosynth, so they are shared under the same license,
+            Our term files are a database made from Neurosynth, so they are shared under the same license,
             the <Ext href={ODBL}>ODbL 1.0</Ext>. Download them here:{' '}
-            <a href={INDEX_URL} translate={false}>
-              puzzles/index.json
+            <a href={DIVES_URL} translate={false}>
+              dives.json
             </a>{' '}
-            lists every puzzle, and each day’s file is at <code translate={false}>puzzles/YYYY-MM-DD.json</code>.
+            lists every day’s seven prompts, and each word’s file is at{' '}
+            <code translate={false}>terms/&lt;id&gt;.json</code>.
             These JSON files are the machine-readable copy of the whole derived database. The game’s code is
             MIT-licensed.
           </p>
@@ -477,9 +486,9 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
         </p>
         <h3>What the site downloads</h3>
         <p>
-          Only its own files, from the same website: the page, its code, styles and fonts, the puzzle list (
-          <code translate={false}>puzzles/index.json</code>) and today’s puzzle (
-          <code translate={false}>puzzles/YYYY-MM-DD.json</code>). It doesn’t contact any other server. The
+          Only its own files, from the same website: the page, its code, styles and fonts, the dive schedule (
+          <code translate={false}>dives.json</code>) and today’s seven word files (
+          <code translate={false}>terms/&lt;id&gt;.json</code>). It doesn’t contact any other server. The
           fonts are stored with the site, not loaded from a font service.
         </p>
         <h3 id="ab-stored">What is saved on your device</h3>
@@ -499,18 +508,21 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
             <tbody>
               <tr>
                 <td data-label="Key">
-                  <code translate={false}>{PREFIX}progress:YYYY-MM-DD</code>
+                  <code translate={false}>{PREFIX}dive:YYYY-MM-DD</code>
                 </td>
-                <td data-label="What it holds">Your unfinished painting for that day, as three compact grids (one per view), and which view you’re on</td>
-                <td data-label="When it’s removed">When you submit</td>
+                <td data-label="What it holds">
+                  Today’s dive: each finished word with its view, score and painting (a compact grid), and the
+                  word in progress with its painting and the time its 30 seconds run out
+                </td>
+                <td data-label="When it’s removed">When you start the next day’s dive</td>
               </tr>
               <tr>
                 <td data-label="Key">
                   <code translate={false}>{PREFIX}history</code>
                 </td>
                 <td data-label="What it holds">
-                  For each day you played: puzzle number, the word, your total score, your score for each
-                  view, the painting you submitted, and the time you submitted
+                  For each dive you finished: the dive number, your score for each of the seven words, your
+                  total, and the time you finished
                 </td>
                 <td data-label="When it’s removed">Only when you clear it</td>
               </tr>
@@ -531,8 +543,8 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
         </p>
         <h3>Sharing</h3>
         <p>
-          The Share button only builds a short text: puzzle number, word, score, streak and colored squares
-          for each view’s score. It never includes where you painted. Depending on your device, the text is
+          The Share button only builds a short text: dive number, total score, depth, streak and one colored
+          square per word for its score band. It never includes the words or where you painted. Depending on your device, the text is
           copied to your clipboard or put in your device’s share menu, and it goes nowhere unless you paste
           or send it.
         </p>
@@ -556,7 +568,7 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
 
       <p class="ip-cta">
         <a class="primary as-link" href="#/">
-          Play today’s brain
+          Play today’s dive
           <ArrowIcon />
         </a>
         <a class="text-link" href="#/how">
@@ -569,7 +581,7 @@ export function About({ onDataCleared }: { onDataCleared: () => void }) {
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
-/** Two-step, in-page confirmation (no window.confirm). Deletes only ptb:v1:* keys. */
+/** Two-step, in-page confirmation (no window.confirm). Deletes only ptb:v2:* keys. */
 function ClearData({ onCleared }: { onCleared: () => void }) {
   const [step, setStep] = useState<'idle' | 'confirm' | 'done'>('idle')
   const [summary, setSummary] = useState(() => save.summary())
@@ -603,7 +615,7 @@ function ClearData({ onCleared }: { onCleared: () => void }) {
         ) : (
           <span>
             {plural(summary.games, 'saved result', 'saved results')} ·{' '}
-            {plural(summary.unfinished, 'unfinished painting', 'unfinished paintings')}
+            {plural(summary.unfinished, 'unfinished dive', 'unfinished dives')}
           </span>
         )}
       </p>

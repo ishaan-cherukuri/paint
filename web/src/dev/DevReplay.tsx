@@ -13,7 +13,7 @@ export function DevReplay({ date }: { date: string }) {
         location.reload()
       }}
     >
-      ↺ Play again (dev only)
+      ↺ Dive again (dev only)
     </button>
   )
 }

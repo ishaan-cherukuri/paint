@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { depthMm, diveState, diveTotal, PROMPT_MS, PROMPTS_PER_DIVE, promptPoints, type PromptResult } from '../lib/dive.ts'
+import { loadTerm } from '../lib/load.ts'
 import { PaintDoc } from '../lib/paint.ts'
-import { VIEWS, viewField, type DecodedPuzzle, type Dims, type View } from '../lib/puzzle.ts'
-import { encodePainting, save } from '../lib/save.ts'
-import { score } from '../lib/scoring.ts'
-import { canAdvance, LAST_STEP, nextStep, resumeStep, viewAt, type Step } from '../lib/steps.ts'
+import { dimsOf, oneView, viewField, type DecodedPuzzle, type DiveEntry, type View } from '../lib/puzzle.ts'
+import { decodeView, encodeView, save } from '../lib/save.ts'
+import { clipToBrain, dice } from '../lib/scoring.ts'
 import { VIEW_META } from '../lib/views.ts'
+import { PromptReveal } from '../reveal/PromptReveal.tsx'
+import { DepthGauge } from '../ui/DepthGauge.tsx'
 import { ArrowIcon, ClearIcon, EraserIcon, RedoIcon, UndoIcon } from '../ui/icons.tsx'
+import { Pips } from '../ui/Pips.tsx'
+import { RingTimer } from './RingTimer.tsx'
 import { ViewPanel, type Tool, type ToolState } from './ViewPanel.tsx'
 
 /** Brush radii in cells (one cell is 2 mm), smallest first. */
@@ -13,33 +18,111 @@ export const SIZES = [2, 3, 5] as const
 const SIZE_NAMES = ['Small', 'Medium', 'Large']
 
 interface Props {
-  puzzle: DecodedPuzzle
+  dive: DiveEntry
   date: string
   dateLabel: string
-  onSubmitted: () => void
+  onFinished: () => void
 }
-
-function dimsOf(p: DecodedPuzzle): Record<View, Dims> {
-  const d = {} as Record<View, Dims>
-  for (const v of VIEWS) d[v] = { w: p.views[v].w, h: p.views[v].h }
-  return d
-}
-
-const countsOf = (doc: PaintDoc) => ({ sagittal: doc.count('sagittal'), coronal: doc.count('coronal'), axial: doc.count('axial') })
 
 const isEditable = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
 
-export function Play({ puzzle, date, dateLabel, onSubmitted }: Props) {
-  const meta = puzzle.meta
-  const dims = useMemo(() => dimsOf(puzzle), [puzzle])
-  const saved = useMemo(() => save.loadProgress(date, dims), [date, dims])
-  const doc = useMemo(
-    () => new PaintDoc(viewField(puzzle, 'brain'), dims, saved?.masks ?? null),
-    [puzzle, dims, saved],
+/** The dive: prompt k of 7, then its reveal, then the next prompt, until all 7 are done. */
+export function Play({ dive, date, dateLabel, onFinished }: Props) {
+  const [done, setDone] = useState<PromptResult[]>(() => save.loadDive(date)?.done ?? [])
+  // the prompt just finished, shown until "Descend"
+  const [revealing, setRevealing] = useState<PromptResult | null>(null)
+  const k = revealing ? done.length - 1 : done.length
+  const prompt = dive.prompts[k]
+  const [term, setTerm] = useState<{ id: string; puzzle: DecodedPuzzle } | null>(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!revealing && done.length >= PROMPTS_PER_DIVE) onFinished()
+  }, [revealing, done.length, onFinished])
+
+  useEffect(() => {
+    if (!prompt) return
+    let alive = true
+    setError('')
+    loadTerm(prompt.id).then(
+      (puzzle) => alive && setTerm({ id: prompt.id, puzzle }),
+      (e: unknown) => alive && setError(String(e)),
+    )
+    const next = dive.prompts[k + 1]
+    if (next) void loadTerm(next.id).catch(() => {}) // prefetch
+    return () => {
+      alive = false
+    }
+  }, [prompt, dive, k])
+
+  if (!prompt) return <p class="loading">Surfacing…</p>
+  if (error) {
+    return (
+      <section class="empty">
+        <h1>Couldn’t load this prompt</h1>
+        <p>Check your connection and reload the page. Your dive is saved. ({error})</p>
+      </section>
+    )
+  }
+  if (!term || term.id !== prompt.id) return <p class="loading">Loading prompt {k + 1}…</p>
+
+  const before = diveTotal(done.slice(0, k).map((p) => p.points))
+  if (revealing) {
+    return (
+      <PromptReveal
+        key={`r${k}`}
+        puzzle={term.puzzle}
+        result={revealing}
+        k={k}
+        points={done.map((p) => p.points)}
+        fromMm={depthMm(before)}
+        toMm={depthMm(before + revealing.points)}
+        onNext={() => setRevealing(null)}
+      />
+    )
+  }
+  return (
+    <Prompt
+      key={`p${k}`}
+      puzzle={term.puzzle}
+      view={prompt.view}
+      k={k}
+      date={date}
+      dateLabel={dateLabel}
+      number={dive.number}
+      points={done.map((p) => p.points)}
+      depth={depthMm(before)}
+      onSubmit={(r, all) => {
+        setDone(all)
+        setRevealing(r)
+      }}
+    />
   )
-  const [step, setStep] = useState<Step>(() => resumeStep(saved?.step, countsOf(doc)))
-  const view = viewAt(step)
+}
+
+interface PromptProps {
+  puzzle: DecodedPuzzle
+  view: View
+  k: number
+  date: string
+  dateLabel: string
+  number: number
+  points: number[]
+  depth: number
+  onSubmit: (result: PromptResult, done: PromptResult[]) => void
+}
+
+function Prompt({ puzzle, view, k, date, dateLabel, number, points, depth, onSubmit }: PromptProps) {
+  const meta = puzzle.meta
+  const data = puzzle.views[view]
+  const n = data.w * data.h
+  // Starts the 30 s on first sight; a reload resumes the stored deadline and strokes.
+  const current = useMemo(() => save.startPrompt(date, number, Date.now() + PROMPT_MS), [date, number])
+  const doc = useMemo(
+    () => new PaintDoc(viewField(puzzle, 'brain'), dimsOf(puzzle), oneView(puzzle, view, decodeView(current.painting, n))),
+    [puzzle, view, current, n],
+  )
   const [tool, setTool] = useState<Tool>('brush')
   const [size, setSize] = useState<number>(SIZES[1])
   const tools = useRef<ToolState>({ tool, size })
@@ -47,17 +130,39 @@ export function Play({ puzzle, date, dateLabel, onSubmitted }: Props) {
   const [, setRev] = useState(0)
   const [notice, setNotice] = useState('')
   const rootRef = useRef<HTMLDivElement>(null)
-  const stepRef = useRef(step)
-  stepRef.current = step
+  const submitted = useRef(false)
 
   const sync = useCallback(
     (changed: boolean) => {
       if (!changed) return
       setRev((r) => r + 1)
-      save.saveProgress(date, doc.masks, stepRef.current)
+      save.autosave(date, encodeView(doc.masks[view]))
     },
-    [date, doc],
+    [date, doc, view],
   )
+
+  const submit = useCallback(() => {
+    if (submitted.current) return
+    submitted.current = true
+    if (doc.inStroke) doc.endStroke()
+    const painted = clipToBrain(doc.masks[view], data.brain)
+    const d = dice(painted, data.answer)
+    const result: PromptResult = {
+      id: meta.id,
+      term: meta.prompt.term,
+      view,
+      dice: d,
+      points: promptPoints(d, doc.count(view)),
+      painting: encodeView(painted),
+    }
+    const rec = save.finishPrompt(date, k, result)
+    onSubmit(result, rec?.done ?? [])
+  }, [doc, view, data, meta, date, k, onSubmit])
+
+  // The deadline passed while away: score the saved strokes now.
+  useEffect(() => {
+    if (diveState(k, current, Date.now()).kind === 'expired') submit()
+  }, [k, current, submit])
 
   const announceTools = () =>
     requestAnimationFrame(() =>
@@ -73,21 +178,21 @@ export function Play({ puzzle, date, dateLabel, onSubmitted }: Props) {
   }, [])
 
   const undo = useCallback(() => {
-    if (doc.undo(viewAt(stepRef.current))) {
+    if (doc.undo(view)) {
       sync(true)
       setNotice('Undid last stroke')
     }
-  }, [doc, sync])
+  }, [doc, sync, view])
   const redo = useCallback(() => {
-    if (doc.redo(viewAt(stepRef.current))) {
+    if (doc.redo(view)) {
       sync(true)
       setNotice('Redid stroke')
     }
-  }, [doc, sync])
+  }, [doc, sync, view])
   const clear = () => {
     if (doc.clear(view)) {
       sync(true)
-      setNotice(`Cleared the ${VIEW_META[view].sub}. Undo brings it back.`)
+      setNotice('Cleared the painting. Undo brings it back.')
     }
   }
 
@@ -120,47 +225,28 @@ export function Play({ puzzle, date, dateLabel, onSubmitted }: Props) {
     announceTools()
   }, [tool, size])
 
-  const ready = canAdvance(step, countsOf(doc))
-  const last = step === LAST_STEP
-
-  const advance = () => {
-    if (!ready) return
-    if (doc.inStroke) doc.endStroke()
-    const next = nextStep(step)
-    if (next === null) return submit()
-    setStep(next)
-    save.saveProgress(date, doc.masks, next)
-    setNotice(`Step ${next + 1} of 3: ${VIEW_META[viewAt(next)].sub}. The ${VIEW_META[view].sub} is locked.`)
-    requestAnimationFrame(() => rootRef.current?.querySelector<HTMLCanvasElement>('.view-canvas')?.focus({ preventScroll: true }))
-  }
-
-  const submit = () => {
-    const result = score(doc.masks, viewField(puzzle, 'answer'), viewField(puzzle, 'brain'))
-    save.saveResult(date, {
-      number: meta.number,
-      term: meta.prompt.term,
-      score: result.total,
-      views: result.views,
-      painting: encodePainting(doc.masks),
-      submittedAt: new Date().toISOString(),
-    })
-    save.clearProgress(date)
-    onSubmitted()
-  }
+  useEffect(() => {
+    rootRef.current?.querySelector<HTMLElement>('#term')?.focus({ preventScroll: true })
+  }, [])
 
   const m = VIEW_META[view]
+  const painted = doc.count(view) > 0
 
   return (
-    <div class="play" ref={rootRef} data-step={step}>
+    <div class="play" ref={rootRef} data-prompt={k}>
       <header class="play-head">
         <p class="play-date">
-          {dateLabel} · No.&nbsp;{meta.number}
+          {dateLabel} · Dive No.&nbsp;{number}
         </p>
         <h1 id="term" class="term" tabIndex={-1} translate={false}>
           {meta.prompt.term}
         </h1>
         <p class="definition">{meta.prompt.definition}</p>
       </header>
+
+      <aside class="play-gauge" aria-label="Depth">
+        <DepthGauge mm={depth} />
+      </aside>
 
       <div class="rail rail-tools" role="toolbar" aria-label="Brush and eraser">
         {SIZES.map((s, i) => (
@@ -193,13 +279,15 @@ export function Play({ puzzle, date, dateLabel, onSubmitted }: Props) {
 
       <section class="stage" aria-labelledby="step-h">
         <h2 id="step-h" class="step">
-          <span class="num">{step + 1} of 3</span> · {m.short} view
+          <span class="num">
+            {k + 1} of {PROMPTS_PER_DIVE}
+          </span>{' '}
+          · {m.short} view
           <span class="step-plane"> ({m.title.toLowerCase()})</span>
         </h2>
         <ViewPanel
-          key={view}
           view={view}
-          data={puzzle.views[view]}
+          data={data}
           doc={doc}
           tools={tools}
           count={doc.count(view)}
@@ -215,20 +303,23 @@ export function Play({ puzzle, date, dateLabel, onSubmitted }: Props) {
         <button type="button" class="tool" onClick={redo} disabled={!doc.canRedo(view)} aria-label="Redo" title="Redo (Shift Ctrl/⌘ Z)">
           <RedoIcon />
         </button>
-        <button type="button" class="tool" onClick={clear} disabled={doc.count(view) === 0} aria-label="Clear this view" title="Clear this view (undoable)">
+        <button type="button" class="tool" onClick={clear} disabled={!painted} aria-label="Clear the painting" title="Clear the painting (undoable)">
           <ClearIcon />
         </button>
       </div>
 
       <div class="play-foot">
-        <p class="status" aria-live="polite">
-          <span class="sr-only">{notice}</span>
-          <span class="status-text">{ready ? (last ? 'All three views painted' : 'Ready for the next view') : `Paint the ${m.sub} to continue`}</span>
+        <Pips points={points} current={k} />
+        <p class="sr-only" aria-live="polite">
+          {notice}
         </p>
-        <button type="button" class="primary next" disabled={!ready} onClick={advance}>
-          {last ? 'Submit' : 'Next'}
-          <ArrowIcon />
-        </button>
+        <div class="foot-go">
+          <RingTimer deadline={current.deadline} onExpire={submit} />
+          <button type="button" class="primary next" onClick={submit}>
+            Dive
+            <ArrowIcon />
+          </button>
+        </div>
       </div>
     </div>
   )

@@ -7,9 +7,8 @@ import {
   msUntilNextPuzzle,
   parseDate,
   puzzleDateFor,
-  puzzleNumberFor,
 } from './date.ts'
-import type { IndexJSON } from './puzzle.ts'
+import { diveFor, type DivesJSON } from './puzzle.ts'
 
 const H = 3_600_000
 const M = 60_000
@@ -99,15 +98,15 @@ describe('calendar helpers', () => {
     expect(parseDate('2026-02-29')).toBeNull()
     expect(parseDate('2026-2-01')).toBeNull()
   })
-  it('puzzle number lookup from index.json', () => {
-    const index: IndexJSON = {
+  it('dive lookup from dives.json', () => {
+    const dives: DivesJSON = {
       schema_version: 1,
-      puzzles: [
-        { date: '2026-12-12', number: 1, id: 'a' },
-        { date: '2026-12-13', number: 2, id: 'b' },
+      dives: [
+        { date: '2026-12-23', number: 1, prompts: [] },
+        { date: '2026-12-24', number: 2, prompts: [] },
       ],
     }
-    expect(puzzleNumberFor(index, '2026-12-13')).toBe(2)
-    expect(puzzleNumberFor(index, '2026-12-14')).toBeNull()
+    expect(diveFor(dives, '2026-12-24')?.number).toBe(2)
+    expect(diveFor(dives, '2026-12-25')).toBeNull()
   })
 })

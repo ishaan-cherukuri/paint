@@ -1,18 +1,22 @@
 import type { ComponentChildren, ComponentType } from 'preact'
-import { useEffect, useMemo, useState } from 'preact/hooks'
-import { getActiveDate, parseDate, puzzleEntryFor } from './lib/date.ts'
-import { decodePuzzle, type DecodedPuzzle, type IndexJSON, type PuzzleJSON } from './lib/puzzle.ts'
+import { useCallback, useEffect, useMemo, useState } from 'preact/hooks'
+import { getActiveDate, parseDate } from './lib/date.ts'
+import type { PromptResult } from './lib/dive.ts'
+import { loadDives } from './lib/load.ts'
+import { diveFor, type DiveEntry } from './lib/puzzle.ts'
 import { decideRoute, type Route } from './lib/route.ts'
 import { save, scoresByDate, type History, type HistoryEntry } from './lib/save.ts'
 import { computeStreaks, type Streaks } from './lib/streak.ts'
 import { Play } from './play/Play.tsx'
 import { Splats } from './ui/Splats.tsx'
 
-interface RevealProps {
-  puzzle: DecodedPuzzle
+interface ResultsProps {
+  dive: DiveEntry
   entry: HistoryEntry
+  done: PromptResult[]
   dateLabel: string
   streaks: Streaks
+  date: string
 }
 interface StatsProps {
   history: History
@@ -23,7 +27,7 @@ interface LandingProps {
   dateLabel: string
 }
 const loadLanding = () => import('./landing/Landing.tsx').then((m) => m.Landing)
-const loadReveal = () => import('./reveal/Reveal.tsx').then((m) => m.Reveal)
+const loadResults = () => import('./reveal/Results.tsx').then((m) => m.Results)
 const loadStats = () => import('./stats/Stats.tsx').then((m) => m.Stats)
 const loadHow = () => import('./info/InfoPages.tsx').then((m) => m.HowToPlay)
 const loadAbout = () => import('./info/InfoPages.tsx').then((m) => m.About)
@@ -31,7 +35,7 @@ const loadAbout = () => import('./info/InfoPages.tsx').then((m) => m.About)
 const TITLES: Record<Route, string> = {
   landing: 'Paint the Brain: a daily neuroscience game',
   play: 'Paint the Brain: a daily neuroscience game',
-  reveal: 'Your result · Paint the Brain',
+  results: 'Your dive · Paint the Brain',
   stats: 'Your stats · Paint the Brain',
   how: 'How to play · Paint the Brain',
   about: 'About, data and privacy · Paint the Brain',
@@ -57,12 +61,11 @@ function useLazyComponent<P>(
   return C
 }
 
-/** The screen to show, decided at load and on every hash change (lib/route.ts). */
-/** Decide the screen and keep the address in step: results live at #/reveal. */
+/** Decide the screen (lib/route.ts) and keep the address in step: results live at #/results. */
 function decide(date: string): Route {
-  const route = decideRoute(date, save.loadHistory(), save.landingSeen(), location.hash)
-  if (route === 'reveal' && location.hash !== '#/reveal') window.history.replaceState(null, '', '#/reveal')
-  else if (route !== 'reveal' && location.hash === '#/reveal') window.history.replaceState(null, '', '#/')
+  const route = decideRoute(date, !!save.resultFor(date), save.landingSeen(), location.hash)
+  if (route === 'results' && location.hash !== '#/results') window.history.replaceState(null, '', '#/results')
+  else if (route !== 'results' && /^#\/(results|reveal)$/.test(location.hash)) window.history.replaceState(null, '', '#/')
   return route
 }
 function useRoute(date: string): Route {
@@ -82,19 +85,7 @@ type Load =
   | { state: 'loading' }
   | { state: 'missing' }
   | { state: 'error'; message: string }
-  | { state: 'ready'; puzzle: DecodedPuzzle }
-
-const BASE = import.meta.env.BASE_URL
-
-async function loadPuzzle(date: string): Promise<Load> {
-  const idxRes = await fetch(`${BASE}puzzles/index.json`)
-  if (!idxRes.ok) throw new Error(`index.json: HTTP ${idxRes.status}`)
-  const index = (await idxRes.json()) as IndexJSON
-  if (!puzzleEntryFor(index, date)) return { state: 'missing' }
-  const res = await fetch(`${BASE}puzzles/${date}.json`)
-  if (!res.ok) throw new Error(`${date}.json: HTTP ${res.status}`)
-  return { state: 'ready', puzzle: decodePuzzle((await res.json()) as PuzzleJSON) }
-}
+  | { state: 'ready'; dive: DiveEntry }
 
 const longDate = new Intl.DateTimeFormat('en-US', {
   weekday: 'long',
@@ -117,7 +108,7 @@ export function App() {
   const streaks = computeStreaks(scoresByDate(history), date)
   const [Dev, setDev] = useState<ComponentType<{ date: string }> | null>(null)
   const LandingScreen = useLazyComponent<LandingProps>(loadLanding, route === 'landing')
-  const RevealScreen = useLazyComponent<RevealProps>(loadReveal, route === 'reveal' && !!result)
+  const ResultsScreen = useLazyComponent<ResultsProps>(loadResults, route === 'results' && !!result)
   const StatsScreen = useLazyComponent<StatsProps>(loadStats, route === 'stats')
   const HowScreen = useLazyComponent<object>(loadHow, route === 'how')
   const AboutScreen = useLazyComponent<{ onDataCleared: () => void }>(loadAbout, route === 'about')
@@ -130,17 +121,20 @@ export function App() {
     if (route === 'landing') save.markLandingSeen(date)
   }, [route, date])
 
-  // Warm the reveal chunk while the player paints, so submitting feels instant.
+  // Warm the results chunk during the dive, so the last "See your dive" feels instant.
   useEffect(() => {
-    if ((route !== 'play' && route !== 'landing') || load.state !== 'ready') return
-    const t = setTimeout(() => void loadReveal().catch(() => {}), 2500)
+    if (route !== 'play' || load.state !== 'ready') return
+    const t = setTimeout(() => void loadResults().catch(() => {}), 2500)
     return () => clearTimeout(t)
   }, [route, load.state])
 
   useEffect(() => {
     let alive = true
-    loadPuzzle(date).then(
-      (l) => alive && setLoad(l),
+    loadDives().then(
+      (d) => {
+        const dive = diveFor(d, date)
+        if (alive) setLoad(dive ? { state: 'ready', dive } : { state: 'missing' })
+      },
       (e: unknown) => alive && setLoad({ state: 'error', message: String(e) }),
     )
     return () => {
@@ -154,7 +148,11 @@ export function App() {
     }
   }, [])
 
-  const meta = load.state === 'ready' ? load.puzzle.meta : null
+  const dive = load.state === 'ready' ? load.dive : null
+  const onFinished = useCallback(() => {
+    setHistoryRev((r) => r + 1)
+    location.hash = '#/results'
+  }, [])
 
   return (
     <>
@@ -164,7 +162,7 @@ export function App() {
       </a>
       <header class="top" data-route={route}>
         {route !== 'landing' && (
-          <a class="wordmark" href="#/" aria-label="Paint the Brain, today’s puzzle" translate={false}>
+          <a class="wordmark" href="#/" aria-label="Paint the Brain, today’s dive" translate={false}>
             Paint the Brain
           </a>
         )}
@@ -188,7 +186,7 @@ export function App() {
       <main id="main" class={`main route-${route}`}>
         {route === 'landing' &&
           (LandingScreen ? (
-            <LandingScreen number={meta?.number ?? null} dateLabel={formatDate(date)} />
+            <LandingScreen number={dive?.number ?? null} dateLabel={formatDate(date)} />
           ) : (
             <p class="loading">Loading…</p>
           ))}
@@ -201,42 +199,39 @@ export function App() {
           ))}
         {route === 'stats' &&
           (StatsScreen ? <StatsScreen history={history} today={date} /> : <p class="loading">Loading stats…</p>)}
-        {route === 'reveal' &&
+        {route === 'results' &&
           result &&
           (load.state === 'error' || load.state === 'missing' ? (
-            <Empty title="Couldn’t load the puzzle">
+            <Empty title="Couldn’t load the dive">
               Check your connection and reload the page.
               {load.state === 'error' && ` (${load.message})`}
             </Empty>
-          ) : RevealScreen && load.state === 'ready' ? (
-            <RevealScreen puzzle={load.puzzle} entry={result} dateLabel={formatDate(date)} streaks={streaks} />
+          ) : ResultsScreen && dive ? (
+            <ResultsScreen
+              dive={dive}
+              entry={result}
+              done={save.loadDive(date)?.done ?? []}
+              dateLabel={formatDate(date)}
+              streaks={streaks}
+              date={date}
+            />
           ) : (
-            <p class="loading">Developing the map…</p>
+            <p class="loading">Surfacing…</p>
           ))}
         {route === 'play' && (
           <>
-            {load.state === 'loading' && <p class="loading">Loading today’s brain…</p>}
+            {load.state === 'loading' && <p class="loading">Loading today’s dive…</p>}
             {load.state === 'error' && (
-              <Empty title="Couldn’t load the puzzle">
+              <Empty title="Couldn’t load the dive">
                 Check your connection and reload the page. ({load.message})
               </Empty>
             )}
             {load.state === 'missing' && (
-              <Empty title="No brain to paint today">
-                There’s no puzzle scheduled for {formatDate(date)}. Come back tomorrow for a new term.
+              <Empty title="No dive today">
+                There’s no dive scheduled for {formatDate(date)}. Come back tomorrow for seven new terms.
               </Empty>
             )}
-            {load.state === 'ready' && (
-              <Play
-                puzzle={load.puzzle}
-                date={date}
-                dateLabel={formatDate(date)}
-                onSubmitted={() => {
-                  setHistoryRev((r) => r + 1)
-                  location.hash = '#/reveal'
-                }}
-              />
-            )}
+            {dive && <Play dive={dive} date={date} dateLabel={formatDate(date)} onFinished={onFinished} />}
           </>
         )}
       </main>

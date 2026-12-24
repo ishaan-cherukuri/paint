@@ -61,7 +61,6 @@ from paint_pipeline.paths import (
     DERIVED_DIR,
     DIVES_PATH,
     NEUROQUERY_DIR,
-    PUZZLES_DIR,
     REPORTS_DIR,
     TERMS_DIR,
 )
@@ -665,10 +664,6 @@ def main(argv: list[str] | None = None) -> None:
     atlas = load_atlas(grid)
     nq_n = nq_corpus_size()
     cl_by_id = {c["id"]: c for c in clusters}
-    PUZZLES_DIR.mkdir(parents=True, exist_ok=True)
-    for old in sorted(PUZZLES_DIR.glob("*.json")):
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json|index\.json", old.name):
-            old.unlink()
     # calibration caches are per scheduled puzzle; drop stale ones (e.g. gate-excluded terms)
     keep = {f"{slug(sl.pick.term)}.npz" for sl in slots} | {f"{slug(t)}.npz" for t in dive_terms}
     for old in sorted(DERIVED_DIR.glob("*.npz")):
@@ -693,7 +688,6 @@ def main(argv: list[str] | None = None) -> None:
         text = dump_json(puzzle)
         if len(text.encode()) > 150_000:
             raise RuntimeError(f"{puzzle['id']} JSON is {len(text)} bytes")
-        (PUZZLES_DIR / f"{puzzle['date']}.json").write_text(text)
         puzzles.append(puzzle)
         sched_rows.append(
             {
@@ -724,13 +718,6 @@ def main(argv: list[str] | None = None) -> None:
                 "note": s.note,
             }
         )
-    index = {
-        "schema_version": config.SCHEMA_VERSION,
-        "license": dict(LICENSE),
-        "attribution": INDEX_ATTRIBUTION,
-        "puzzles": [{"date": p["date"], "number": p["number"], "id": p["id"]} for p in puzzles],
-    }
-    (PUZZLES_DIR / "index.json").write_text(json.dumps(index, indent=1) + "\n")
     with (REPORTS_DIR / "schedule.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(sched_rows[0]), lineterminator="\n")
         w.writeheader()
@@ -754,7 +741,8 @@ def main(argv: list[str] | None = None) -> None:
         f"({sum(c['size'] == 1 for c in clusters)} singletons, "
         f"{sum(c['size'] > 1 for c in clusters)} with 2+ members)",
         f"- Clusters whose representative is a curated familiar/rare term: {len(picks)}",
-        f"- Puzzles written: {len(puzzles)} ({puzzles[0]['date']} .. {puzzles[-1]['date']})",
+        f"- Single-term schedule (reports only, not published): {len(puzzles)} "
+        f"({puzzles[0]['date']} .. {puzzles[-1]['date']})",
         "- Puzzles by difficulty: "
         + ", ".join(
             f"{k} {sum(p['difficulty'] == k for p in puzzles)}" for k in ("broad", "medium", "rare")
@@ -806,7 +794,7 @@ def main(argv: list[str] | None = None) -> None:
             )
         summ.append("")
     (REPORTS_DIR / "build_summary.md").write_text("\n".join(summ))
-    log(f"wrote {len(puzzles)} puzzles to {PUZZLES_DIR}")
+    log(f"wrote {len(dive_terms)} terms to {TERMS_DIR} and {len(dives)} dives to {DIVES_PATH}")
     print("\n".join(summ[:16]))
 
 

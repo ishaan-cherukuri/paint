@@ -23,7 +23,7 @@ export function DevPanel({ date }: { date: string }) {
         }}
       >
         <label>
-          Puzzle date
+          Dive date
           <input type="date" name="date" defaultValue={date} autocomplete="off" />
         </label>
         <div class="dev-row">

@@ -8,7 +8,7 @@
  * rejects writes. All keys are namespaced with PREFIX.
  */
 
-export const PREFIX = 'ptb:v1:'
+export const PREFIX = 'ptb:v2:'
 
 /** The subset of the Storage interface we use (lets tests pass fakes). */
 export interface KV {

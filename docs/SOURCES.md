@@ -280,3 +280,36 @@ Redesign (2026-12-17) replaced Instrument Serif, Hanken Grotesk and IBM Plex Mon
 - "self": every study with "self referential" (166), "self report" (77) or "self reported" (184) also has non-zero "self". 245 of the 1,206 "self" studies have "self report"/"self reported" but not "self referential".
 - "happy": all 75 "happy faces" studies are among the 225 "happy" studies.
 - NeuroQuery `similar_words` (`weight_in_brain_map`), local model: drawing = visual 17.0, face 16.4, cerebellum 11.9, parietal 11.0, sma 4.9, motor 2.9; trust = amygdala 6.1, face 2.1, caudate 1.7. The top similar documents for each term are studies of that term, for example "The Neural Basis of Mark Making: A Functional MRI Study of Drawing" and "What motivates repayment? Neural correlates of reciprocity in the Trust Game".
+
+---
+
+## Depth gauge facts (Daily Dive)
+
+Checked 2026-12-23 against the abstracts / pages below. These are the only facts shown on the depth
+gauge (`web/src/lib/dive.ts`, `LAYERS`). The gauge depths themselves are a game scale (700 points =
+70 mm) with the layers spaced out for legibility; only the facts are claims, not the gauge positions.
+
+- **Scalp, about 7 mm; skull, about 6 mm.** Strangman GE, Zhang Q, Li Z. "Scalp and skull influence on
+  near infrared photon propagation in the Colin27 brain template." NeuroImage 85 (2014) 136–149.
+  Abstract: "the average scalp thickness was 6.9 ± 3.6 mm (range: 3.6-11.2mm), while the average skull
+  thickness was 6.0 ± 1.9 mm (range: 2.5-10.5mm)." <https://doi.org/10.1016/j.neuroimage.2013.04.090>
+  (PMID 23660029)
+- **Cerebrospinal fluid, 125–150 mL, replenished about every 7.5 hours.** Margetis K et al.
+  "Neuroanatomy, Cerebrospinal Fluid." StatPearls (2025). "Production occurs at a rate of approximately
+  500 mL per day. Estimates suggest a total volume of 125 to 150 mL in the body at any given time. …
+  the total volume may be replenished approximately every 7.5 hours."
+  <https://www.ncbi.nlm.nih.gov/books/NBK470578/> (PMID 29262203)
+- **Cortex 1–4.5 mm thick, about 2.5 mm on average.** Fischl B, Dale AM. "Measuring the thickness of
+  the human cerebral cortex from magnetic resonance images." PNAS 97 (2000) 11050–11055
+  (<https://doi.org/10.1073/pnas.200033797>), as recorded by BioNumbers 110098, "Thickness of cerebral
+  cortex: ~2.5 (1 - 4.5) mm" <https://bionumbers.hms.harvard.edu/bionumber.aspx?id=110098>. The
+  published abstract itself does not state the figure; BioNumbers cites this paper for it.
+- **White matter: about 149,000–176,000 km of myelinated fibre at age 20.** Marner L, Nyengaard JR,
+  Tang Y, Pakkenberg B. "Marked loss of myelinated nerve fibers in the human brain with age."
+  J Comp Neurol 462 (2003) 144–152. Abstract: "Males were found to have a total myelinated fiber length
+  of 176,000 km at the age of 20 … the total length in females was 149,000 km at the age of 20."
+  <https://doi.org/10.1002/cne.10714> (PMID 12794739)
+- **Thalamus relays sensory and motor signals and helps regulate alertness.** Torrico TJ, Munakomi S.
+  "Neuroanatomy, Thalamus." StatPearls (2023). "The thalamus is composed of different nuclei that each
+  serve a unique role, ranging from relaying sensory and motor signals, as well as regulation of
+  consciousness and alertness." <https://www.ncbi.nlm.nih.gov/books/NBK542184/> (PMID 31194341)

@@ -1,67 +1,37 @@
 import { describe, expect, it } from 'vitest'
-import { buildShareText, viewRow } from './share.ts'
-import { score } from './scoring.ts'
-import type { Masks } from './puzzle.ts'
+import { bandSquares, buildShareText } from './share.ts'
 
 describe('buildShareText', () => {
-  it('formats header, score/streak and one row per view', () => {
-    const text = buildShareText({
-      number: 12,
-      term: 'fear',
-      total: 71,
-      streak: 12,
-      views: { sagittal: 0.78, coronal: 0.64, axial: 0.72 },
-    })
+  it('formats dive number, total, depth, one square per prompt and the streak', () => {
+    const text = buildShareText({ number: 12, points: [45, 70, 3, 22, 95, 41, 30], streak: 12 })
     expect(text).toBe(
-      'Paint the Brain #12 · fear\n' +
-        'Score 71 · 12-day streak\n' +
-        'S 🟩🟩🟩🟩⬜ 78%\n' +
-        'C 🟩🟩🟩⬜⬜ 64%\n' +
-        'A 🟩🟩🟩🟩⬜ 72%\n',
+      'Paint the Brain · Dive #12\n' + '306/700 · 30.6 mm, white matter\n' + '🟧🟦⬜🟨🟥🟧🟨\n' + '12-day streak\n',
     )
   })
 
   it('omits a zero streak and appends an optional url', () => {
-    const text = buildShareText({
-      number: 1,
-      term: 'pain',
-      total: 0,
-      streak: 0,
-      views: { sagittal: 0, coronal: 0, axial: 0 },
-      url: 'https://example.com',
-    })
+    const text = buildShareText({ number: 1, points: [0, 0, 0, 0, 0, 0, 0], streak: 0, url: 'https://example.com' })
     expect(text.split('\n')).toEqual([
-      'Paint the Brain #1 · pain',
-      'Score 0',
-      'S ⬜⬜⬜⬜⬜ 0%',
-      'C ⬜⬜⬜⬜⬜ 0%',
-      'A ⬜⬜⬜⬜⬜ 0%',
+      'Paint the Brain · Dive #1',
+      '0/700 · 0.0 mm, scalp',
+      '⬜⬜⬜⬜⬜⬜⬜',
       'https://example.com',
       '',
     ])
   })
 
-  it('buckets: 5 squares, round half up, clamped', () => {
-    expect(viewRow('sagittal', 1)).toBe('S 🟩🟩🟩🟩🟩 100%')
-    expect(viewRow('coronal', 0.5)).toBe('C 🟩🟩🟩⬜⬜ 50%')
-    expect(viewRow('axial', 0.09)).toBe('A ⬜⬜⬜⬜⬜ 9%')
-    expect(viewRow('axial', 1.2)).toBe('A 🟩🟩🟩🟩🟩 100%')
+  it('reaches the deep core with a perfect dive', () => {
+    expect(buildShareText({ number: 3, points: Array(7).fill(100), streak: 1 })).toContain(
+      '700/700 · 70.0 mm, deep nuclei and thalamus',
+    )
   })
 
-  it('reveals no location: identical scores from different paintings give identical text', () => {
-    // 1x8 strip, answer in the middle; two paintings on opposite sides with the same overlap
-    const u = (...xs: number[]) => Uint8Array.from(xs)
-    const all = (m: Uint8Array): Masks => ({ sagittal: m, coronal: m, axial: m })
-    const brain = all(u(1, 1, 1, 1, 1, 1, 1, 1))
-    const answer = all(u(0, 0, 1, 1, 1, 1, 0, 0))
-    const left = all(u(1, 1, 1, 1, 0, 0, 0, 0))
-    const right = all(u(0, 0, 0, 0, 1, 1, 1, 1))
-    const a = score(left, answer, brain)
-    const b = score(right, answer, brain)
-    expect(a).toEqual(b)
-    const share = (s: typeof a) =>
-      buildShareText({ number: 3, term: 'x', total: s.total, streak: 2, views: s.views })
-    expect(share(a)).toBe(share(b))
-    expect(share(a)).not.toMatch(/left|right|anterior|posterior|superior|inferior|\(/i)
+  it('band squares follow the rating bands (20-point steps)', () => {
+    expect(bandSquares([0, 19, 20, 39, 40, 59, 60, 79, 80, 100])).toBe('⬜⬜🟨🟨🟧🟧🟦🟦🟥🟥')
+  })
+
+  it('reveals no term or location', () => {
+    const text = buildShareText({ number: 3, points: [50, 50, 50, 50, 50, 50, 50], streak: 2 })
+    expect(text).not.toMatch(/left|right|anterior|posterior|superior|inferior|sagittal|coronal|axial|side|top|back/i)
   })
 })

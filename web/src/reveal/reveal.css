@@ -651,3 +651,223 @@
     align-items: flex-start;
   }
 }
+
+/* ---------- daily dive: the reveal after each prompt ---------- */
+
+.dive-reveal {
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas:
+    'head head head'
+    'gauge stage verdict'
+    '. foot .';
+}
+.dive-reveal .play-head .term {
+  margin: 0;
+}
+/* the verdict carries the score; the caption stays for screen readers only */
+.dive-reveal .view-cap > :not(.sr-only),
+.dive-reveal .rv-foot {
+  display: none;
+}
+.verdict {
+  grid-area: verdict;
+  align-self: center;
+  max-width: 300px;
+}
+.verdict-points {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.verdict-points:focus {
+  outline: none;
+}
+.verdict .band-name {
+  margin: 12px 0 0;
+}
+.verdict .band-blurb {
+  margin: 4px 0 0;
+}
+.verdict-line {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+.credit {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-2y);
+}
+.credit a {
+  color: inherit;
+}
+.dive-reveal .play-foot .next {
+  min-width: 180px;
+}
+.dive-reveal[data-anim='on'] .verdict {
+  animation: fade-in 500ms var(--ease) 700ms backwards;
+}
+
+/* ---------- daily dive: results ---------- */
+
+.res-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+  margin-bottom: 32px;
+}
+.res-score {
+  display: grid;
+  gap: 12px;
+  padding: 24px 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.res-score .kicker {
+  margin: 0;
+  color: var(--ink-2);
+}
+.res-depth {
+  margin: 0;
+  font-size: 18px;
+}
+.res-hero .gauge {
+  --track-h: 220px;
+  width: 260px;
+}
+.res-thumbs {
+  --s: 1.1px;
+  --frame: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 16px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1100px) {
+  .res-thumbs {
+    --s: 1.05px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+.thumb {
+  display: grid;
+  gap: 6px;
+}
+/* equal square frames, so the seven captions line up whatever the view's shape */
+.thumb .view-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+.thumb .view-cap,
+.thumb .rv-foot,
+.thumb .edge {
+  display: none;
+}
+.thumb-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0 4px;
+  font-weight: 500;
+}
+.thumb-cap .num {
+  min-width: 2.4em;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--band-c);
+  text-align: center;
+}
+.thumb-cap [data-band='3'],
+.thumb-cap [data-band='4'] {
+  color: var(--panel);
+}
+.res-terms {
+  display: grid;
+  gap: 8px;
+}
+.term-note {
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--panel);
+}
+.term-note summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.term-note-name {
+  font-weight: 600;
+}
+.term-note-meta {
+  color: var(--ink-2);
+}
+.term-note-body {
+  padding: 0 16px 16px;
+}
+.term-note-body > p {
+  max-width: 40rem;
+}
+.term-note .credit {
+  margin: 0 0 4px;
+}
+.res-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+@media (max-width: 900px) {
+  .dive-reveal {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'stage' 'verdict' 'gauge' 'foot';
+  }
+  .dive-reveal .play-gauge {
+    justify-self: stretch;
+  }
+  .verdict {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .route-play:has(.dive-reveal) {
+    padding-bottom: 32px;
+  }
+  .dive-reveal {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'stage' 'verdict' 'gauge' 'foot';
+    grid-template-rows: none;
+  }
+  .dive-reveal .view {
+    --s: max(2px, min((100vw - 32px - 2 * var(--frame) - 2px) / var(--w), 3.2px));
+  }
+  .verdict-points {
+    font-size: 48px;
+  }
+  .res-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .res-hero .gauge {
+    --track-h: 6px;
+    width: auto;
+  }
+  .res-thumbs {
+    --s: 1.35px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

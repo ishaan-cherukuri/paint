@@ -12,7 +12,7 @@ from paint_pipeline.explain import (
     peak_region,
     top_regions,
 )
-from paint_pipeline.paths import PUZZLES_DIR
+from paint_pipeline.paths import DIVES_PATH, TERMS_DIR
 
 
 def test_join_regions():
@@ -75,13 +75,10 @@ def test_peak_region_fallbacks():
 
 
 def _puzzles():
-    idx = PUZZLES_DIR / "index.json"
-    if not idx.exists():
-        pytest.skip("no built puzzles")
-    index = json.loads(idx.read_text())
-    return index, [
-        json.loads((PUZZLES_DIR / f"{e['date']}.json").read_text()) for e in index["puzzles"]
-    ]
+    if not DIVES_PATH.exists():
+        pytest.skip("no built dives")
+    index = json.loads(DIVES_PATH.read_text())
+    return index, [json.loads(f.read_text()) for f in sorted(TERMS_DIR.glob("*.json"))]
 
 
 def test_built_puzzles_explainers_and_license():

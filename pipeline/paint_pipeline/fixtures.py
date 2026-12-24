@@ -17,7 +17,7 @@ from scipy import ndimage
 
 from paint_pipeline.calibrate import blob_radius, puzzle_seed, random_blobs
 from paint_pipeline.encode import decode_bitset, decode_uint8, encode_bitset, encode_uint8
-from paint_pipeline.paths import PUZZLES_DIR, REPO_DIR
+from paint_pipeline.paths import REPO_DIR, TERMS_DIR
 from paint_pipeline.scoring import VIEWS, largest_missed_region, score
 
 FIXTURE_PATH = REPO_DIR / "shared" / "fixtures" / "scoring.json"
@@ -221,12 +221,12 @@ def synthetic_cases() -> list[dict]:
 
 
 def real_cases() -> list[dict]:
-    index = json.loads((PUZZLES_DIR / "index.json").read_text())["puzzles"]
+    index = sorted(TERMS_DIR.glob("*.json"))
     picks = index[:: max(1, len(index) // REAL_PUZZLES)][:REAL_PUZZLES]
     kinds = ["dilated", "random_blobs", "random_cells", "top_half", "shifted", "shifted_union"]
     cases = []
-    for e, kind in zip(picks, kinds, strict=True):
-        p = json.loads((PUZZLES_DIR / f"{e['date']}.json").read_text())
+    for f, kind in zip(picks, kinds, strict=True):
+        p = json.loads(f.read_text())
         rng = np.random.default_rng(puzzle_seed(p["id"]) ^ 0xF1C7)
         brain, answer, labels, painted = {}, {}, {}, {}
         for v in VIEWS:
@@ -254,7 +254,7 @@ def real_cases() -> list[dict]:
         cases.append(
             make_case(
                 f"real_{p['id']}_{kind}",
-                f"puzzle {p['date']} ({p['id']}), painting: {kind}",
+                f"term {p['id']}, painting: {kind}",
                 brain,
                 answer,
                 painted,

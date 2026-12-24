@@ -1,5 +1,6 @@
 /**
- * Puzzle JSON types and decoders (schema_version 1, see pipeline/SCHEMA.md).
+ * Term and dive JSON types and decoders (schema_version 1, see pipeline/SCHEMA.md:
+ * web/public/terms/<id>.json and web/public/dives.json).
  *
  * Cells are row-major, row 0 at the top, index i = row * w + col. Masks are decoded to a
  * Uint8Array with one byte per cell (0 or 1).
@@ -29,10 +30,9 @@ export interface LicenseJSON {
   uri: string
 }
 
-export interface PuzzleJSON {
+/** terms/<id>.json */
+export interface TermJSON {
   schema_version: 1
-  date: string
-  number: number
   id: string
   prompt: { term: string; definition: string; kind: string }
   source: {
@@ -54,18 +54,31 @@ export interface PuzzleJSON {
   cluster: { id: number; size: number; members: string[] }
   difficulty: 'broad' | 'medium' | 'rare'
   license?: LicenseJSON
+  /** views whose single-view calibration passes; only these are scheduled */
+  playable_views: View[]
 }
 
-export interface IndexEntry {
+export interface DivePrompt {
+  id: string
+  view: View
+}
+
+export interface DiveEntry {
   date: string
   number: number
-  id: string
+  prompts: DivePrompt[]
 }
 
-export interface IndexJSON {
+/** dives.json */
+export interface DivesJSON {
   schema_version: 1
-  puzzles: IndexEntry[]
+  dives: DiveEntry[]
   license?: LicenseJSON
+  attribution?: string
+}
+
+export function diveFor(dives: DivesJSON, date: string): DiveEntry | null {
+  return dives.dives.find((d) => d.date === date) ?? null
 }
 
 /** One byte per cell, 0 or 1. */
@@ -84,7 +97,7 @@ export interface DecodedView extends Dims {
 }
 
 export interface DecodedPuzzle {
-  meta: PuzzleJSON
+  meta: TermJSON
   views: Record<View, DecodedView>
 }
 
@@ -137,7 +150,7 @@ export function decodeView(g: ViewGridJSON): DecodedView {
   }
 }
 
-export function decodePuzzle(p: PuzzleJSON): DecodedPuzzle {
+export function decodePuzzle(p: TermJSON): DecodedPuzzle {
   if (p.schema_version !== 1) throw new Error(`unsupported schema_version ${p.schema_version}`)
   return {
     meta: p,
@@ -155,4 +168,17 @@ export function viewField<K extends 'brain' | 'answer' | 'labels'>(
   key: K,
 ): Masks {
   return { sagittal: p.views.sagittal[key], coronal: p.views.coronal[key], axial: p.views.axial[key] }
+}
+
+export function dimsOf(p: DecodedPuzzle): Record<View, Dims> {
+  const d = {} as Record<View, Dims>
+  for (const v of VIEWS) d[v] = { w: p.views[v].w, h: p.views[v].h }
+  return d
+}
+
+/** Masks with `mask` in `view` and the other views empty (PaintDoc keeps all three). */
+export function oneView(p: DecodedPuzzle, view: View, mask: Uint8Array | null): Masks {
+  const m = {} as Masks
+  for (const v of VIEWS) m[v] = v === view && mask ? mask : new Uint8Array(p.views[v].w * p.views[v].h)
+  return m
 }

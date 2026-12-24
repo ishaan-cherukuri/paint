@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-from paint_pipeline.paths import PUZZLES_DIR, REPO_DIR
+from paint_pipeline.paths import REPO_DIR, TERMS_DIR
 
 OUT_PATH = REPO_DIR / "web" / "src" / "generated" / "glass.ts"
 
@@ -144,7 +144,7 @@ def check_alignment(view: str, samples: np.ndarray, puzzle: dict) -> dict[str, f
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=OUT_PATH)
-    ap.add_argument("--check", metavar="DATE", help="report alignment against a puzzle date")
+    ap.add_argument("--check", metavar="ID", help="report alignment against a term file")
     args = ap.parse_args()
 
     views = {v: convert_view(v) for v in NILEARN_VIEWS}
@@ -166,7 +166,7 @@ def main() -> None:
     print(f"wrote {args.out} ({args.out.stat().st_size} bytes)")
 
     if args.check:
-        puzzle = json.loads((PUZZLES_DIR / f"{args.check}.json").read_text())
+        puzzle = json.loads((TERMS_DIR / f"{args.check}.json").read_text())
         for v, d in views.items():
             stats = check_alignment(v, d["_samples"], puzzle)  # type: ignore[arg-type]
             print(v, " ".join(f"{k}={val:.2f}" for k, val in stats.items()))
