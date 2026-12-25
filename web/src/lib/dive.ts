@@ -4,6 +4,7 @@
  * every point sinks the player 0.1 mm into the head (700 points = 70 mm, the deep core).
  */
 import type { View } from './puzzle.ts'
+import { pointsFromD } from './scoring.ts'
 
 export const PROMPTS_PER_DIVE = 7
 export const PROMPT_MS = 30_000
@@ -15,16 +16,17 @@ export interface PromptResult {
   id: string
   term: string
   view: View
+  /** weighted Dice D of scoring v2 (scoring.ts) */
   dice: number
   points: number
-  /** base64 bitset of the painted view (puzzle.ts encoding) */
+  /** the painted view's paint levels 0..3 (save.ts encodeView) */
   painting: string
 }
 
-/** floor(100 × dice + 0.5), the same rounding as the old total; an empty view scores 0. */
-export function promptPoints(dice: number, paintedCells: number): number {
-  if (paintedCells === 0 || !Number.isFinite(dice)) return 0
-  return Math.floor(100 * Math.min(1, Math.max(0, dice)) + 0.5)
+/** The v2 points curve of weighted Dice D (scoring.ts); an empty view scores 0. */
+export function promptPoints(d: number, paintedCells: number): number {
+  if (paintedCells === 0 || !Number.isFinite(d)) return 0
+  return pointsFromD(d)
 }
 
 export function diveTotal(points: readonly number[]): number {

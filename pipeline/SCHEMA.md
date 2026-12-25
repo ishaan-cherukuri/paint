@@ -46,7 +46,8 @@ Written by `ptb-build`; the web app loads only these.
 `number`, plus `playable_views`, the views (keys of `views`, in `sagittal, coronal, axial`
 order) whose single-view calibration passes (`calibrate.check_views`: perfect = 100,
 dilated > 70, whole brain < 25, random blobs < 15, each scored as
-`floor(100 * dice + 0.5)` on that one view). A term is eligible if at least one view passes;
+v2 points on that one view, see "Scoring" below; perfect = each answer cell at the paint
+level of its truth weight, the other paintings at level 1). A term is eligible if at least one view passes;
 all curated familiar/rare cluster representatives are checked
 (`reports/calibration_per_view.md`). Only playable views may be scheduled; the other views
 are still present (same shape for every file).
@@ -117,10 +118,20 @@ y = -126 + 2(108 - r).
 ## Scoring
 
 Reference implementation `paint_pipeline/scoring.py`, mirrored by `web/src/lib/scoring.ts`;
-parity fixtures `shared/fixtures/scoring.json` (`uv run ptb-fixtures`). Per view
-Dice = 2|P∩T|/(|P|+|T|) with P clipped to `brain` (1.0 if both empty); total =
-floor(100·(d_sag + d_cor + d_ax)/3 + 0.5). Every scheduled puzzle passes the calibration
-checks in `paint_pipeline/calibrate.py` (`reports/calibration.md`).
+parity fixtures `shared/fixtures/scoring.json` (`uv run ptb-fixtures`). Daily Dive scoring v2
+(`view_score`), one view:
+
+- Paint levels 0..3 per cell, paint weight p = 0, 0.6, 0.8, 1.0; paint outside `brain` ignored.
+- Truth weight from `overlay` over the `answer` cells: sort their overlay values ascending into
+  v (n cells), q1 = v[n div 3], q2 = v[2n div 3]; t = 1.0 if overlay >= q2, 0.8 if >= q1, else
+  0.6; non-answer t = 0.
+- Halo = answer dilated twice by a 3x3 square, minus the answer, inside `brain`: p x 0.25.
+- D = 2·Σ(p·t)/(Σp + Σt) (1 if the denominator is 0); points =
+  floor(100·clamp((D − 0.1)/0.6, 0, 1) + 0.5).
+
+Every playable (term, view) passes `calibrate.check_views` (`reports/calibration_per_view.md`).
+The legacy three-view Dice total (`score`) is kept only for `ptb-calibrate`'s projection
+choice and the unpublished single-term schedule (`reports/calibration.md`).
 
 ## Value semantics
 

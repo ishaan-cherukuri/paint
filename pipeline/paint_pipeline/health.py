@@ -2,7 +2,7 @@
 
 Reads ``web/public/dives.json`` and ``web/public/terms`` (what players actually get) and
 re-runs the single-view calibration check (``calibrate.check_views``) on every scheduled
-(term, view) pair's decoded brain/answer bitsets.
+(term, view) pair's decoded brain/answer bitsets and overlay.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import json
 from zoneinfo import ZoneInfo
 
 from paint_pipeline.calibrate import check_views
-from paint_pipeline.encode import decode_bitset
+from paint_pipeline.encode import decode_bitset, decode_uint8
 from paint_pipeline.paths import DIVES_PATH, TERMS_DIR
 from paint_pipeline.project import VIEWS
 
@@ -24,7 +24,11 @@ TZ = ZoneInfo("America/New_York")
 def view_masks(p: dict, v: str):
     g = p["views"][v]
     shape = (g["h"], g["w"])
-    return decode_bitset(g["brain"], shape), decode_bitset(g["answer"], shape)
+    return (
+        decode_bitset(g["brain"], shape),
+        decode_bitset(g["answer"], shape),
+        decode_uint8(g["overlay"], shape),
+    )
 
 
 def main(argv: list[str] | None = None) -> None:

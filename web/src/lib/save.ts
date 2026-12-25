@@ -10,7 +10,7 @@
  * scores for stats and streaks.
  */
 import { diveTotal, PROMPTS_PER_DIVE, type PromptResult } from './dive.ts'
-import { decodeBitset, encodeBitset, VIEWS } from './puzzle.ts'
+import { decodeBitset, decodeUint8, encodeBase64, VIEWS } from './puzzle.ts'
 import { store as defaultStore, type SafeStore } from './storage.ts'
 
 export interface HistoryEntry {
@@ -26,7 +26,7 @@ export type History = Record<string, HistoryEntry>
 export interface CurrentPrompt {
   /** epoch ms when the prompt's 30 s run out */
   deadline: number
-  /** autosaved strokes, base64 bitset of the prompt's view */
+  /** autosaved strokes: the prompt's view as paint levels (encodeView) */
   painting?: string
 }
 
@@ -84,16 +84,23 @@ export function isHistoryEntry(x: unknown): x is HistoryEntry {
   )
 }
 
-/** Encode one view's painting for storage. */
-export const encodeView = (mask: Uint8Array): string => encodeBitset(mask)
+/** Encode one view's painting (paint levels 0..3, one byte per cell) for storage. */
+export const encodeView = (levels: Uint8Array): string => encodeBase64(levels)
 
-/** Decode a stored view painting; null if malformed for `n` cells. */
+/**
+ * Decode a stored view painting; null if malformed for `n` cells. Saves from before paint
+ * levels hold a bitset (ceil(n/8) bytes), read as level 1.
+ */
 export function decodeView(enc: string | undefined, n: number): Uint8Array | null {
   if (!enc) return null
   try {
-    return decodeBitset(enc, n)
+    return decodeUint8(enc, n).map((x) => Math.min(3, x))
   } catch {
-    return null
+    try {
+      return decodeBitset(enc, n)
+    } catch {
+      return null
+    }
   }
 }
 

@@ -9,13 +9,14 @@ built from thousands of published studies (Neurosynth) or predicted by a text-to
 - One puzzle per day for everyone, unlocking at 00:00 America/New_York.
 - Three views: sagittal (side, nose right), coronal (seen from behind, subject's left on your
   left) and axial (from above, nose up). Each view is a projection through the whole brain.
-- Score = Dice overlap per view, averaged, × 100. The answer is the strongest 5% of each view's
+- Score = weighted overlap with the map (darker paint = more sure, a 2-square forgiving
+  halo; `docs/DIVE.md`), 0-100 per prompt. The answer is the strongest 5% of each view's
   projected map.
 - Static site. No accounts, cookies, analytics or third-party requests. Results stay in
   `localStorage` (see `docs/ABOUT_COPY.md`).
 
 Status: localhost MVP (private repo). The Daily Dive (7 terms a day, 30 s each, `docs/DIVE.md`)
-is scheduled for 22 days, from 2026-12-23 to 2027-01-13.
+is scheduled for 37 days, from 2026-12-23 to 2027-01-28.
 
 ## Screenshots
 

@@ -1,7 +1,22 @@
-"""Reference scoring for Paint the Brain (numpy only; mirrored exactly by web/src/lib/scoring.ts).
+"""Reference scoring for Paint the Brain (mirrored exactly by web/src/lib/scoring.ts).
 
-Rules (any change here must be made identically in TypeScript and the parity fixtures
-regenerated with ``ptb-fixtures``):
+Daily Dive scoring v2 (``view_score``; any change here must be made identically in TypeScript
+and the parity fixtures regenerated with ``ptb-fixtures``). One view at a time:
+
+* Paint levels 0..3 per cell (each stroke adds 1), paint weight p = 0, 0.6, 0.8, 1.0. Paint
+  outside the brain silhouette is ignored.
+* Truth weight t of an answer cell from its ``overlay`` value: sort the answer cells' overlay
+  values ascending into v (n cells), q1 = v[n // 3], q2 = v[2n // 3]; t = 1.0 if overlay >= q2,
+  0.8 if >= q1, else 0.6. Non-answer cells t = 0.
+* Halo = answer dilated twice by a 3x3 square (8-connected, 2 cells), minus the answer, inside
+  the brain. Paint weight there is multiplied by 0.25.
+* ``D = 2 sum(p t) / (sum p + sum t)``, 1.0 if the denominator is 0.
+* ``points = floor(100 * clamp((D - 0.10) / 0.60, 0, 1) + 0.5)``.
+* Weights are summed as integers in units of 1/40 (p in {0, 24, 32, 40}, halo {0, 6, 8, 10})
+  with one final division, so Python and TS agree bit for bit.
+
+Legacy three-view Dice rules (``dice``, ``score``; still used by ``ptb-calibrate``'s
+projection choice and the unpublished single-term schedule):
 
 * ``dice(P, T) = 2|P & T| / (|P| + |T|)``; if ``|P| + |T| == 0`` (nothing painted and nothing
   to find) the view scores 1.0, i.e. a perfect match of two empty sets.
@@ -20,8 +35,48 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 
 import numpy as np
+from scipy import ndimage
 
 VIEWS = ("sagittal", "coronal", "axial")
+
+W40 = np.array([0, 24, 32, 40], dtype=np.int64)  # weights 0, 0.6, 0.8, 1.0 in 1/40 units
+HALO_W40 = W40 // 4  # x 0.25
+SQ3 = np.ones((3, 3), dtype=bool)
+
+
+def truth_levels(answer: np.ndarray, overlay: np.ndarray) -> np.ndarray:
+    """Answer cells -> 1/2/3 by overlay tercile (integer rule), 0 elsewhere."""
+    a = np.asarray(answer, dtype=bool)
+    o = np.asarray(overlay)
+    out = np.zeros(a.shape, dtype=np.uint8)
+    v = np.sort(o[a])
+    n = v.size
+    if n:
+        q1, q2 = v[n // 3], v[2 * n // 3]
+        out[a] = np.where(o[a] >= q2, 3, np.where(o[a] >= q1, 2, 1))
+    return out
+
+
+def halo(answer: np.ndarray, brain: np.ndarray) -> np.ndarray:
+    a = np.asarray(answer, dtype=bool)
+    return ndimage.binary_dilation(a, SQ3, iterations=2) & ~a & np.asarray(brain, dtype=bool)
+
+
+def weighted_dice(levels, answer, overlay, brain) -> float:
+    lv = np.where(np.asarray(brain, dtype=bool), np.clip(np.asarray(levels), 0, 3), 0)
+    p = np.where(halo(answer, brain), HALO_W40[lv], W40[lv])
+    t = W40[truth_levels(answer, overlay)]
+    den = 40 * (int(p.sum()) + int(t.sum()))
+    return 1.0 if den == 0 else 2 * int((p * t).sum()) / den
+
+
+def points(d: float) -> int:
+    return int(np.floor(100 * min(1.0, max(0.0, (d - 0.10) / 0.60)) + 0.5))
+
+
+def view_score(levels, answer, overlay, brain) -> dict:
+    d = weighted_dice(levels, answer, overlay, brain)
+    return {"d": d, "points": points(d)}
 
 
 def dice(painted: np.ndarray, answer: np.ndarray) -> float:

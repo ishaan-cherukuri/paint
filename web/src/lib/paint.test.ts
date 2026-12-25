@@ -84,9 +84,62 @@ describe('PaintDoc', () => {
     expect(d.total()).toBe(n - 4)
     d.undo('coronal')
     expect(d.total()).toBe(n)
+    for (let k = 0; k < 2; k++) {
+      d.beginStroke()
+      d.stamp('coronal', 5, 5, 1, 1)
+      d.endStroke()
+    }
     d.beginStroke()
-    d.stamp('coronal', 5, 5, 1, 1) // already painted
+    d.stamp('coronal', 5, 5, 1, 1) // already at level 3
     expect(d.endStroke()).toBe(false)
+  })
+
+  it('raises levels once per stroke, capped at 3', () => {
+    const d = new PaintDoc(fullBrain(), dims)
+    const at = (i: number) => d.masks.coronal[i]
+    d.beginStroke()
+    d.stamp('coronal', 5.5, 5.5, 1, 1)
+    d.line('coronal', 5.5, 5.5, 6.5, 5.5, 1, 1) // back and forth in one stroke
+    d.line('coronal', 6.5, 5.5, 5.5, 5.5, 1, 1)
+    d.endStroke()
+    expect(at(55)).toBe(1)
+    expect(at(56)).toBe(1)
+    for (let k = 0; k < 4; k++) {
+      d.beginStroke()
+      d.stamp('coronal', 5.5, 5.5, 0.5, 1)
+      d.endStroke()
+    }
+    expect(at(55)).toBe(3)
+    expect(at(56)).toBe(1)
+    expect(d.count('coronal')).toBe(8) // painted cells (two 5-cell plus shapes), not levels
+  })
+
+  it('eraser, undo, redo and clear keep levels', () => {
+    const d = new PaintDoc(fullBrain(), dims)
+    const paint = () => {
+      d.beginStroke()
+      d.stamp('coronal', 5.5, 5.5, 0.5, 1)
+      d.endStroke()
+    }
+    paint()
+    paint()
+    expect(d.masks.coronal[55]).toBe(2)
+    d.undo('coronal')
+    expect(d.masks.coronal[55]).toBe(1)
+    d.redo('coronal')
+    expect(d.masks.coronal[55]).toBe(2)
+    d.beginStroke()
+    d.stamp('coronal', 5.5, 5.5, 0.5, 0)
+    d.endStroke()
+    expect(d.masks.coronal[55]).toBe(0)
+    expect(d.count('coronal')).toBe(0)
+    d.undo('coronal')
+    expect(d.masks.coronal[55]).toBe(2)
+    expect(d.count('coronal')).toBe(1)
+    d.clear('coronal')
+    expect(d.masks.coronal[55]).toBe(0)
+    d.undo('coronal')
+    expect(d.masks.coronal[55]).toBe(2)
   })
 
   it('clear wipes one view as a single undoable stroke; redo resets on new strokes', () => {
@@ -124,6 +177,8 @@ describe('PaintDoc', () => {
     const d = new PaintDoc(brain, dims, init)
     expect(d.count('coronal')).toBe(99)
     expect(d.count('axial')).toBe(0)
+    const lv = new PaintDoc(fullBrain(), dims, { ...init, coronal: new Uint8Array(100).fill(7) })
+    expect(lv.masks.coronal[3]).toBe(3) // levels restored, capped at 3
   })
 
   it('notifies listeners with changed cells', () => {

@@ -135,6 +135,11 @@ class ViewData:
     ray_argmax: np.ndarray  # int [h, w], index along collapsed axis of max z
 
 
+def overlay_u8(zmip: np.ndarray, sil: np.ndarray, peak: float) -> np.ndarray:
+    """The term file's ``overlay``: positive MIP z scaled to 0-255 by the map's peak z."""
+    return np.where(sil, np.rint(255.0 * np.clip(zmip / peak, 0.0, 1.0)), 0.0).astype(np.uint8)
+
+
 def project_view(
     z: np.ndarray,
     brain: np.ndarray,

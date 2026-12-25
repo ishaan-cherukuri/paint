@@ -1,5 +1,7 @@
 /**
- * The painting: one Uint8Array per view (1 = painted), edits restricted to in-brain cells, and
+ * The painting: one Uint8Array per view holding paint levels 0..3 (each brush stroke raises the
+ * cells it touches by 1, at most once per stroke; the eraser sets 0), edits restricted to
+ * in-brain cells, and
  * whole-stroke undo/redo kept separately per view (the game edits one view at a time, and undo
  * must never reach a view that is already locked). A "stroke" is everything between
  * beginStroke() and endStroke(); clear(view) is a single stroke too.
@@ -45,7 +47,7 @@ export class PaintDoc {
         const src = initial[v]
         if (src.length !== this.masks[v].length) continue
         const m = this.masks[v]
-        for (let i = 0; i < m.length; i++) m[i] = src[i] && brain[v][i] ? 1 : 0
+        for (let i = 0; i < m.length; i++) m[i] = brain[v][i] ? Math.min(3, src[i]) : 0
       }
     }
     for (const v of VIEWS) this.recount(v)
@@ -64,10 +66,11 @@ export class PaintDoc {
   private recount(v: View) {
     let n = 0
     const m = this.masks[v]
-    for (let i = 0; i < m.length; i++) n += m[i]
+    for (let i = 0; i < m.length; i++) if (m[i]) n++
     this.counts[v] = n
   }
 
+  /** Painted cells (level > 0) in view `v`. */
   count(v: View): number {
     return this.counts[v]
   }
@@ -92,7 +95,10 @@ export class PaintDoc {
     if (!this.pending) this.pending = new Map()
   }
 
-  /** Paint (value 1) or erase (0) a disc. Returns the cells that changed. */
+  /**
+   * Paint (value 1: raise by one level, capped at 3, once per cell per stroke) or erase (0) a
+   * disc. Returns the cells that changed.
+   */
   stamp(view: View, x: number, y: number, radius: number, value: 0 | 1): number[] {
     const { w, h } = this.dims[view]
     const m = this.masks[view]
@@ -114,16 +120,21 @@ export class PaintDoc {
         const dx = c + 0.5 - x
         if (dx * dx + dy * dy > r2) continue
         const i = r * w + c
-        if (!brain[i] || m[i] === value) continue
-        if (rec && !rec.has(i)) rec.set(i, m[i])
-        m[i] = value
+        if (!brain[i]) continue
+        const before = m[i]
+        let next = 0
+        if (value) {
+          if (before >= 3 || rec?.has(i)) continue // already raised by this stroke
+          next = before + 1
+        } else if (!before) continue
+        if (rec && !rec.has(i)) rec.set(i, before)
+        m[i] = next
+        if (!before) this.counts[view]++
+        else if (!next) this.counts[view]--
         changed.push(i)
       }
     }
-    if (changed.length) {
-      this.counts[view] += value ? changed.length : -changed.length
-      this.emit(view, changed)
-    }
+    if (changed.length) this.emit(view, changed)
     return changed
   }
 
@@ -177,8 +188,9 @@ export class PaintDoc {
     const idx: number[] = []
     for (let i = 0; i < m.length; i++) if (m[i]) idx.push(i)
     if (!idx.length) return false
+    const prev = Uint8Array.from(idx, (i) => m[i])
     for (const i of idx) m[i] = 0
-    this.push({ view: v, idx: Int32Array.from(idx), prev: new Uint8Array(idx.length).fill(1), next: new Uint8Array(idx.length) })
+    this.push({ view: v, idx: Int32Array.from(idx), prev, next: new Uint8Array(idx.length) })
     this.counts[v] = 0
     this.emit(v, null)
     return true

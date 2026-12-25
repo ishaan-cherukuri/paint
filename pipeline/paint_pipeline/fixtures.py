@@ -1,8 +1,9 @@
 """``ptb-fixtures``: write ``shared/fixtures/scoring.json``, the Python/TS scoring parity cases.
 
-Every case stores its inputs (per-view dims, ``brain``/``answer``/``painted`` as base64
-bitsets, ``labels`` as base64 uint8, ``regions``) and the outputs of ``scoring.score`` and
-``scoring.largest_missed_region``. ``pipeline/tests/test_scoring.py`` and
+Every case stores its inputs (per-view dims, ``brain``/``answer`` as base64 bitsets,
+``painted`` paint levels 0..3 and ``overlay``/``labels`` as base64 uint8, ``regions``) and the
+outputs of ``scoring.view_score`` (per view: weighted Dice ``d`` and ``points``) and
+``scoring.largest_missed_region`` (on painted > 0). ``pipeline/tests/test_scoring.py`` and
 ``web/src/lib/scoring.test.ts`` both replay the file and must match exactly. Deterministic:
 synthetic cases are hand-built, real-puzzle paintings use fixed RNG seeds.
 """
@@ -18,7 +19,7 @@ from scipy import ndimage
 from paint_pipeline.calibrate import blob_radius, puzzle_seed, random_blobs
 from paint_pipeline.encode import decode_bitset, decode_uint8, encode_bitset, encode_uint8
 from paint_pipeline.paths import REPO_DIR, TERMS_DIR
-from paint_pipeline.scoring import VIEWS, largest_missed_region, score
+from paint_pipeline.scoring import VIEWS, largest_missed_region, truth_levels, view_score
 
 FIXTURE_PATH = REPO_DIR / "shared" / "fixtures" / "scoring.json"
 REAL_PUZZLES = 6
@@ -26,7 +27,14 @@ REAL_PUZZLES = 6
 Grid = dict[str, np.ndarray]
 
 
-def make_case(name, desc, brain: Grid, answer: Grid, painted: Grid, labels=None, regions=None):
+def make_case(
+    name, desc, brain: Grid, answer: Grid, painted: Grid, labels=None, regions=None, overlay=None
+):
+    """``painted``: bool (= level 1) or paint levels 0..3. ``overlay`` defaults to all zeros
+    (every answer cell then has truth weight 1.0)."""
+    painted = {v: np.asarray(painted[v]).astype(np.uint8) for v in VIEWS}
+    if overlay is None:
+        overlay = {v: np.zeros(brain[v].shape, dtype=np.uint8) for v in VIEWS}
     if regions is None:
         regions = ["none", "Region A", "Region B", "Region C"]
     if labels is None:  # default: every answer cell labelled 1
@@ -34,24 +42,26 @@ def make_case(name, desc, brain: Grid, answer: Grid, painted: Grid, labels=None,
     views = {}
     for v in VIEWS:
         h, w = brain[v].shape
-        assert answer[v].shape == painted[v].shape == labels[v].shape == (h, w)
+        assert answer[v].shape == painted[v].shape == labels[v].shape == overlay[v].shape == (h, w)
+        assert painted[v].max(initial=0) <= 3
         assert not (answer[v] & ~brain[v]).any(), "answer must be inside brain"
         views[v] = {
             "w": int(w),
             "h": int(h),
             "brain": encode_bitset(brain[v]),
             "answer": encode_bitset(answer[v]),
-            "painted": encode_bitset(painted[v]),
+            "painted": encode_uint8(painted[v]),
+            "overlay": encode_uint8(np.asarray(overlay[v], dtype=np.uint8)),
             "labels": encode_uint8(np.asarray(labels[v], dtype=np.uint8)),
         }
-    s = score(painted, answer, brain)
-    missed = largest_missed_region(painted, answer, labels, regions)
+    scores = {v: view_score(painted[v], answer[v], overlay[v], brain[v]) for v in VIEWS}
+    missed = largest_missed_region({v: painted[v] > 0 for v in VIEWS}, answer, labels, regions)
     return {
         "name": name,
         "description": desc,
         "regions": list(regions),
         "views": views,
-        "expected": {"views": s["views"], "total": s["total"], "missed": missed},
+        "expected": {"views": scores, "missed": missed},
     }
 
 
@@ -205,6 +215,55 @@ def synthetic_cases() -> list[dict]:
             "missed_none", "everything found -> null", bb, blk, {v: blk[v].copy() for v in VIEWS}
         )
     )
+    # v2: truth terciles, paint levels, halo
+    tb = grids((9, 11), True)
+    ta = grids((9, 11))
+    tov = {v: np.zeros((9, 11), dtype=np.uint8) for v in VIEWS}
+    for v in VIEWS:
+        ta[v][3:5, 3:6] = True  # 6 cells
+    tov["sagittal"][3:5, 3:6] = [[10, 20, 30], [40, 50, 60]]  # q1 = 30, q2 = 50 -> 1 1 2 2 3 3
+    tov["coronal"][3:5, 3:6] = [[7, 7, 7], [7, 7, 9]]  # ties: q1 = q2 = 7 -> all level 3
+    tov["axial"][3:5, 3:6] = [[200, 0, 5], [5, 5, 200]]  # q1 = 5, q2 = 5
+    truth = {v: truth_levels(ta[v], tov[v]) for v in VIEWS}
+
+    def tcase(name, desc, painted, brain=tb):
+        return make_case(name, desc, brain, ta, painted, overlay=tov)
+
+    cases.append(tcase("v2_perfect_shading", "levels == truth levels -> 100", truth))
+    cases.append(tcase("v2_answer_level1", "answer painted once", ta))
+    cases.append(tcase("v2_answer_level3", "answer painted dark", {v: ta[v] * 3 for v in VIEWS}))
+    cases.append(
+        tcase(
+            "v2_inverted_shading",
+            "dark on the weak cells",
+            {v: np.where(ta[v], 4 - truth[v], 0) for v in VIEWS},
+        )
+    )
+    ring1 = {
+        v: ndimage.binary_dilation(ta[v], structure=np.ones((3, 3), dtype=bool)) for v in VIEWS
+    }
+    ring2 = {
+        v: ndimage.binary_dilation(ring1[v], structure=np.ones((3, 3), dtype=bool)) for v in VIEWS
+    }
+    cases.append(tcase("v2_halo1", "answer + 1-cell overpaint (halo, x0.25)", ring1))
+    cases.append(tcase("v2_halo2", "answer + 2-cell overpaint (all halo)", ring2))
+    far = {v: ta[v] | (ndimage.binary_dilation(ring2[v]) & ~ring2[v]) for v in VIEWS}
+    cases.append(tcase("v2_beyond_halo", "answer + a ring 3 cells out (full weight)", far))
+    mixed = {v: np.where(ring2[v], 1, 0) + np.where(ring1[v], 1, 0) + ta[v] for v in VIEWS}
+    cases.append(tcase("v2_mixed_levels", "levels 3 / 2 / 1 from the centre out", mixed))
+    cases.append(tcase("v2_whole_dark", "every cell at level 3", {v: tb[v] * 3 for v in VIEWS}))
+    tround = {v: tb[v].copy() for v in VIEWS}
+    for v in VIEWS:
+        tround[v][0, :] = tround[v][:, 0] = False
+    cases.append(
+        tcase(
+            "v2_levels_outside_brain",
+            "level 3 outside the brain is ignored",
+            {v: np.where(tround[v], truth[v], 3) for v in VIEWS},
+            tround,
+        )
+    )
+
     # non-square, differently sized views
     shapes = {"sagittal": (4, 9), "coronal": (5, 5), "axial": (7, 3)}
     nb = {v: np.ones(s, dtype=bool) for v, s in shapes.items()}
@@ -228,20 +287,25 @@ def real_cases() -> list[dict]:
     for f, kind in zip(picks, kinds, strict=True):
         p = json.loads(f.read_text())
         rng = np.random.default_rng(puzzle_seed(p["id"]) ^ 0xF1C7)
-        brain, answer, labels, painted = {}, {}, {}, {}
+        brain, answer, labels, painted, overlay = {}, {}, {}, {}, {}
         for v in VIEWS:
             g = p["views"][v]
             shape = (g["h"], g["w"])
             brain[v] = decode_bitset(g["brain"], shape)
             answer[v] = decode_bitset(g["answer"], shape)
             labels[v] = decode_uint8(g["labels"], shape)
+            overlay[v] = decode_uint8(g["overlay"], shape)
             a = answer[v]
-            if kind == "dilated":
-                painted[v] = ndimage.binary_dilation(a, structure=np.ones((3, 3), dtype=bool))
+            if kind == "dilated":  # once over a 3-cell margin, the hot core dark
+                sq = np.ones((3, 3), dtype=bool)
+                dil = ndimage.binary_dilation(a, structure=sq, iterations=3) & brain[v]
+                core = truth_levels(a, overlay[v]) == 3
+                painted[v] = np.where(core, 3, dil.astype(np.uint8))
             elif kind == "random_blobs":
                 painted[v] = random_blobs(brain[v], int(a.sum()), blob_radius(a), rng)
             elif kind == "random_cells":
-                painted[v] = rng.random(shape) < 0.08  # includes cells outside the brain
+                # random levels 1..3, includes cells outside the brain
+                painted[v] = (rng.random(shape) < 0.08) * rng.integers(1, 4, shape)
             elif kind == "top_half":
                 painted[v] = a.copy()
                 painted[v][: shape[0] // 2] = False
@@ -260,6 +324,7 @@ def real_cases() -> list[dict]:
                 painted,
                 labels,
                 p["regions"],
+                overlay,
             )
         )
     return cases
@@ -270,7 +335,7 @@ def build() -> dict:
     names = [c["name"] for c in cases]
     assert len(set(names)) == len(names)
     return {
-        "schema": "paint-the-brain scoring parity fixtures v1",
+        "schema": "paint-the-brain scoring parity fixtures v2",
         "generated_by": "cd pipeline && uv run ptb-fixtures",
         "view_order": list(VIEWS),
         "cases": cases,
@@ -286,7 +351,8 @@ def main(argv: list[str] | None = None) -> None:
     print(f"wrote {len(data['cases'])} cases to {FIXTURE_PATH}")
     for c in data["cases"]:
         ex = c["expected"]
-        print(f"  {c['name']}: total {ex['total']}, missed {ex['missed']}")
+        pts = [ex["views"][v]["points"] for v in VIEWS]
+        print(f"  {c['name']}: points {pts}, missed {ex['missed']}")
 
 
 if __name__ == "__main__":

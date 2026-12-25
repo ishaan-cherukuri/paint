@@ -11,7 +11,9 @@ re-projected with ``project.py`` and four synthetic paintings are scored with
    the brain until the cell count equals the answer's, per view; mean total over 20 draws
    with a fixed per-puzzle seed                                 -> must be < 15
 
-The same checks (``check_puzzle``) are the calibration gate in ``ptb-build``.
+The same checks (``check_puzzle``) gate the legacy single-term schedule in ``ptb-build``. The
+Daily Dive gate is ``check_views``: the same four cases per view, scored with the v2 points
+(``scoring.view_score``).
 """
 
 from __future__ import annotations
@@ -26,14 +28,15 @@ from scipy import ndimage
 
 from paint_pipeline import config
 from paint_pipeline.paths import DERIVED_DIR, REPORTS_DIR
-from paint_pipeline.project import VIEWS, project_view
-from paint_pipeline.scoring import dice, score
+from paint_pipeline.project import VIEWS, overlay_u8, project_view
+from paint_pipeline.scoring import score, truth_levels, view_score
 
 METHODS = ("threshold_then_project", "project_then_threshold")
 N_DRAWS = 20
 TARGETS = {"perfect": 100, "dilated": 70, "whole_brain": 25, "random_blobs": 15}
 
-Views = dict[str, tuple[np.ndarray, np.ndarray]]  # view -> (brain, answer), bool [h, w]
+# view -> (brain, answer, overlay): bool, bool, uint8 [h, w]
+Views = dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]]
 
 
 @dataclass
@@ -137,33 +140,32 @@ def _gate(res: CalibResult) -> CalibResult:
     return res
 
 
-def view_total(painted: np.ndarray, answer: np.ndarray, brain: np.ndarray) -> int:
-    """One view's 0-100 score, rounded like ``total_from_dices``."""
-    return int(np.floor(100 * dice(painted & brain, answer) + 0.5))
-
-
 def check_views(pid: str, views: Views) -> dict[str, CalibResult]:
-    """The ``check_puzzle`` cases scored on each view alone (the Daily Dive plays one view).
+    """The Daily Dive gate: each view scored alone with ``scoring.view_score`` (v2 points).
 
-    Same paintings and thresholds; random blobs use a fresh RNG per view seeded by
-    sha256(puzzle id), so a view's result does not depend on the other views.
+    perfect = each answer cell painted at the level of its truth weight (must be 100);
+    dilated = answer dilated once (3x3) painted once (> 70); whole brain painted once (< 25);
+    random blobs (as ``check_puzzle``, painted once; < 15). Random blobs use a fresh RNG per
+    view seeded by sha256(puzzle id), so a view's result does not depend on the other views.
     """
     out = {}
     sq = np.ones((3, 3), dtype=bool)
     for v in VIEWS:
-        brain, answer = views[v]
+        brain, answer, overlay = views[v]
+
+        def pts(levels, answer=answer, overlay=overlay, brain=brain):
+            return view_score(levels.astype(np.uint8), answer, overlay, brain)["points"]
+
         radius = blob_radius(answer)
         rng = np.random.default_rng(puzzle_seed(pid))
         n = int(answer.sum())
-        rand = [
-            view_total(random_blobs(brain, n, radius, rng), answer, brain) for _ in range(N_DRAWS)
-        ]
+        rand = [pts(random_blobs(brain, n, radius, rng)) for _ in range(N_DRAWS)]
         out[v] = _gate(
             CalibResult(
                 pid,
-                view_total(answer, answer, brain),
-                view_total(ndimage.binary_dilation(answer, structure=sq), answer, brain),
-                view_total(brain, answer, brain),
+                pts(truth_levels(answer, overlay)),
+                pts(ndimage.binary_dilation(answer, structure=sq)),
+                pts(brain),
                 round(float(np.mean(rand)), 2),
                 {v: round(radius, 3)},
                 {v: n},
@@ -176,9 +178,10 @@ def project_views(
     z, brain, mask3d, method, min_component: int = config.MIN_ANSWER_COMPONENT
 ) -> Views:
     out = {}
+    peak = float(np.max(np.where(brain, z, -np.inf)))  # as build.puzzle_json
     for v in VIEWS:
         vd = project_view(z, brain, mask3d, v, method, config.TOP_FRACTION, min_component)
-        out[v] = (vd.brain, vd.answer)
+        out[v] = (vd.brain, vd.answer, overlay_u8(vd.zmip, vd.brain, peak))
     return out
 
 

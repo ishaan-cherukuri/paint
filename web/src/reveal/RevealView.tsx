@@ -9,7 +9,7 @@ import { EDGE_NAMES, VIEW_META } from '../lib/views.ts'
 import { ContourLayer, HeatLayer } from './mapRenderer.ts'
 
 /** Overlap (hit) cells: ink hatching, so overlap reads by pattern and not by colour alone. */
-const INK: Palette = { edge: [31, 27, 22], core: [31, 27, 22] }
+const INK: Palette = { shades: [[31, 27, 22], [31, 27, 22], [31, 27, 22]] }
 
 interface Props {
   view: View

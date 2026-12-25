@@ -1,9 +1,11 @@
 /**
- * Draws one view: a faint paper silhouette, then the painting as flat poster paint.
+ * Draws one view: a faint paper silhouette, then the painting as flat poster paint, one shade
+ * per paint level (1 light -> 3 dark).
  *
- * The scored state is the exact cell set (PaintDoc.masks); this is display only. The cell mask
- * is tent-blurred into a field, bilinearly upsampled K times and passed through a smoothstep, so
- * cell staircases render as smooth contours with a brighter core. Updates are dirty-rect: a
+ * The scored state is the exact cell levels (PaintDoc.masks); this is display only. The painted
+ * cells are tent-blurred into a field, bilinearly upsampled K times and passed through a
+ * smoothstep, so cell staircases render as smooth contours; the local mean paint level is
+ * upsampled the same way and picks the shade. Updates are dirty-rect: a
  * stamp recomputes only the affected cells' pixels. Each view redraws only when it changed
  * (see scheduleDraw). With `hatch`, the paint is drawn as diagonal ink stripes instead (the
  * reveal's overlap layer, so overlap reads by pattern and not by colour alone).
@@ -13,14 +15,15 @@ import type { View } from '../lib/puzzle.ts'
 
 const K = 4 // hi-res paint pixels per cell
 
-/** Colours of a painted blob: contour edge -> core (a slightly lighter, thicker middle). */
+type RGB = readonly [number, number, number]
+
+/** Core colour of paint levels 1, 2, 3; contour edges are drawn a little darker. */
 export interface Palette {
-  edge: readonly [number, number, number]
-  core: readonly [number, number, number]
+  shades: readonly [RGB, RGB, RGB]
 }
 
-// cobalt poster paint (--paint in styles.css)
-export const PAINT_PALETTE: Palette = { edge: [26, 62, 168], core: [40, 84, 200] }
+// cobalt poster paint: level 2 is --paint in styles.css, 1 a light wash, 3 a dark coat
+export const PAINT_PALETTE: Palette = { shades: [[118, 148, 228], [40, 84, 200], [20, 40, 128]] }
 
 export interface RendererOptions {
   /** draw the glassy silhouette under the blob (default true) */
@@ -58,6 +61,8 @@ export class ViewRenderer {
   private readonly ctx: CanvasRenderingContext2D
 
   private readonly field: Float32Array
+  /** mean paint level (1..3) of the painted cells around each cell */
+  private readonly level: Float32Array
   private readonly hi: HTMLCanvasElement
   private readonly hiCtx: CanvasRenderingContext2D
   private readonly hiImg: ImageData
@@ -88,6 +93,7 @@ export class ViewRenderer {
     this.brain = brain
     this.doc = doc
     this.field = new Float32Array(w * h)
+    this.level = new Float32Array(w * h).fill(1)
     this.hi = makeCanvas(w * K, h * K)
     this.hiCtx = ctx2d(this.hi)
     this.hiImg = this.hiCtx.createImageData(w * K, h * K)
@@ -127,24 +133,38 @@ export class ViewRenderer {
     const d = this.dirty
     if (!d) return
     this.dirty = null
-    const { w, h, field } = this
+    const { w, h, field, level } = this
     const m = this.doc.masks[this.view]
-    const { edge: EDGE, core: CORE } = this.palette
-    // field: 3x3 tent blur of the mask ([1 2 1] x [1 2 1] / 16), over dirty rect grown by 1
+    const [S1, S2, S3] = this.palette.shades
+    // field: 3x3 tent blur of painted cells ([1 2 1] x [1 2 1] / 16), over dirty rect grown by
+    // 1; level: the same blur of the levels divided by the blur of painted cells
     const fc0 = Math.max(0, d.c0 - 1)
     const fc1 = Math.min(w - 1, d.c1 + 1)
     const fr0 = Math.max(0, d.r0 - 1)
     const fr1 = Math.min(h - 1, d.r1 + 1)
-    const at = (r: number, c: number) => (r < 0 || r >= h || c < 0 || c >= w ? 0 : m[r * w + c])
+    const TENT = [1, 2, 1]
     for (let r = fr0; r <= fr1; r++) {
       for (let c = fc0; c <= fc1; c++) {
-        const s =
-          at(r - 1, c - 1) + 2 * at(r - 1, c) + at(r - 1, c + 1) +
-          2 * at(r, c - 1) + 4 * at(r, c) + 2 * at(r, c + 1) +
-          at(r + 1, c - 1) + 2 * at(r + 1, c) + at(r + 1, c + 1)
+        let s = 0
+        let sl = 0
+        for (let dr = -1; dr <= 1; dr++) {
+          const rr = r + dr
+          if (rr < 0 || rr >= h) continue
+          for (let dc = -1; dc <= 1; dc++) {
+            const cc = c + dc
+            if (cc < 0 || cc >= w) continue
+            const lv = m[rr * w + cc]
+            if (!lv) continue
+            const k = TENT[dr + 1] * TENT[dc + 1]
+            s += k
+            sl += k * lv
+          }
+        }
         // keep painted cells solidly inside the contour
         const v = s / 16
-        field[r * w + c] = m[r * w + c] ? Math.max(v, 0.62) : v
+        const i = r * w + c
+        field[i] = m[i] ? Math.max(v, 0.62) : v
+        level[i] = s ? sl / s : 1
       }
     }
 
@@ -177,11 +197,18 @@ export class ViewRenderer {
           out[py * W + px] = 0
           continue
         }
-        const t = smooth(0.5, 1, f) // core brightness
-        const R = EDGE[0] + (CORE[0] - EDGE[0]) * t
-        const G = EDGE[1] + (CORE[1] - EDGE[1]) * t
-        const B = EDGE[2] + (CORE[2] - EDGE[2]) * t
-        const A = 255 * a * (0.9 + 0.1 * t) // matte: nearly opaque, no bright core
+        const lv =
+          (level[ra * w + ca] * (1 - fx) + level[ra * w + cb] * fx) * (1 - fy) +
+          (level[rb * w + ca] * (1 - fx) + level[rb * w + cb] * fx) * fy
+        // shade by level: smoothstep within each step so levels read as distinct coats
+        const lo = lv < 2 ? S1 : S2
+        const hi = lv < 2 ? S2 : S3
+        const mix = smooth(0.3, 0.7, lv < 2 ? lv - 1 : lv - 2)
+        const e = 0.86 + 0.14 * smooth(0.5, 1, f) // contour edge a little darker
+        const R = (lo[0] + (hi[0] - lo[0]) * mix) * e
+        const G = (lo[1] + (hi[1] - lo[1]) * mix) * e
+        const B = (lo[2] + (hi[2] - lo[2]) * mix) * e
+        const A = 255 * a * 0.97 // matte: nearly opaque
         out[py * W + px] = ((A & 255) << 24) | ((B & 255) << 16) | ((G & 255) << 8) | (R & 255)
       }
     }

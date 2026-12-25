@@ -12,7 +12,7 @@ import {
   peakPhrase,
   regionPhrase,
 } from './reveal.ts'
-import { dice, largestMissedRegion } from './scoring.ts'
+import { largestMissedRegion } from './scoring.ts'
 import type { Masks } from './puzzle.ts'
 
 // 4x3 grid
@@ -27,11 +27,10 @@ const labels = Uint8Array.from([0, 1, 2, 0, 0, 1, 1, 0, 0, 0, 0, 0])
 const regions = ['none', 'Left Amygdala', 'Right Amygdala']
 
 describe('analyzeView', () => {
-  it('counts the clipped painting, the answer and the overlap like scoring does', () => {
+  it('counts the clipped painting, the answer and the overlap', () => {
     const a = analyzeView('coronal', painted, answer, brain, overlay, labels, regions)
     expect(a).toMatchObject({ painted: 2, truth: 4, overlap: 1, peakCell: 2, peakRegion: 'Right Amygdala' })
-    const clipped = painted.map((v, i) => v & brain[i])
-    expect(a.dice).toBeCloseTo(dice(clipped, answer))
+    expect(a.dice).toBeCloseTo((2 * 1) / (2 + 4)) // plain overlap Dice of painted > 0
   })
   it('handles a missing painting and an empty answer', () => {
     const a = analyzeView('axial', null, answer, brain, overlay, labels, regions)

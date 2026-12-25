@@ -8,9 +8,22 @@ The format that replaces the old one-term-a-day game. Background is in `docs/KRI
 - **30 seconds per prompt.**
   - Paint where the term lights up, then press **Dive**.
   - When time runs out, whatever is painted is submitted automatically. An empty view scores 0.
-- **Each prompt scores 0–100:** Dice on that one view, `floor(100 × dice + 0.5)`, the same rounding as today.
+- **Each prompt scores 0–100** on that one view (scoring v2, below). An empty view scores 0.
+- **Paint levels.** Each stroke raises every brain cell it touches by one level (at most once per stroke), up to 3: light, medium, dark. The eraser sets cells back to 0.
 - **The day scores 0–700.** Every point sinks you 0.1 mm into the head, so a perfect 700 = 70 mm, which reaches the deep core.
 - **One dive per day. No second chances.**
+
+## Scoring v2
+
+Reference `pipeline/paint_pipeline/scoring.py` (`view_score`), mirrored exactly by `web/src/lib/scoring.ts` and parity-tested with `shared/fixtures/scoring.json`.
+
+1. Paint weight by level: p = 0, 0.6, 0.8, 1.0 for levels 0–3. Paint outside the brain silhouette is ignored.
+2. Truth weight from the term's `overlay`: sort the answer cells' overlay values ascending into v (n cells), q1 = v[⌊n/3⌋], q2 = v[⌊2n/3⌋]. An answer cell has t = 1.0 if overlay ≥ q2, 0.8 if ≥ q1, else 0.6. Other cells t = 0.
+3. Forgiving halo: the answer dilated twice by a 3×3 square (2 cells, 8-connected), minus the answer, inside the brain. Paint weight there × 0.25.
+4. D = 2·Σ(p·t) / (Σp + Σt), 1 if the denominator is 0.
+5. points = ⌊100 · clamp((D − 0.10) / 0.60, 0, 1) + 0.5⌋.
+
+Typical points on the published views: the exact answer painted once 98, perfect shading (each answer cell at its truth level) 100, the answer spilled one cell past every edge 81–94 (median 89), the whole brain 0, random blobs about 1 (max 12).
 
 ## Flow
 
@@ -46,7 +59,7 @@ The format that replaces the old one-term-a-day game. Background is in `docs/KRI
 
 ## Data
 
-- **Calibration is per view.** A (term, view) pair is playable only if that single view passes the gate: perfect = 100, dilated > 70, whole brain < 25, random blobs < 15.
+- **Calibration is per view.** A (term, view) pair is playable only if that single view passes the gate, scored with v2 points: perfect shading = 100, answer dilated once painted once > 70, whole brain painted once < 25, random blobs painted once < 15.
 - **Term files:** the pipeline writes `web/public/terms/<id>.json` for every eligible term. The JSON is the existing puzzle shape without `date` or `number`.
 - **Schedule:** the pipeline writes `web/public/dives.json`: `[{date, number, prompts: [{id, view}] × 7}]`.
 - **Schedule rules:**

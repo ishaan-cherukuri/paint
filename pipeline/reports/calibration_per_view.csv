@@ -1,265 +1,265 @@
 id,term,view,perfect,dilated,whole_brain,random_blobs,passed,failures
-action-observation,action observation,sagittal,100,72,10,4.4,1,
-action-observation,action observation,coronal,100,70,10,5.15,0,dilated 70 <= 70
-action-observation,action observation,axial,100,70,10,4.8,0,dilated 70 <= 70
-addiction,addiction,sagittal,100,69,10,2.3,0,dilated 69 <= 70
-addiction,addiction,coronal,100,78,10,6.85,1,
-addiction,addiction,axial,100,77,10,3.95,1,
-alcohol,alcohol,sagittal,100,58,10,5.05,0,dilated 58 <= 70
-alcohol,alcohol,coronal,100,55,10,4.55,0,dilated 55 <= 70
-alcohol,alcohol,axial,100,59,10,5.65,0,dilated 59 <= 70
-anger,anger,sagittal,100,71,10,6.4,1,
-anger,anger,coronal,100,70,10,9.1,0,dilated 70 <= 70
-anger,anger,axial,100,68,10,5.0,0,dilated 68 <= 70
-arithmetic,arithmetic,sagittal,100,77,10,2.2,1,
-arithmetic,arithmetic,coronal,100,75,10,5.0,1,
-arithmetic,arithmetic,axial,100,78,10,2.55,1,
-attention,attention,sagittal,100,73,10,3.3,1,
-attention,attention,coronal,100,73,10,4.25,1,
-attention,attention,axial,100,70,10,7.25,0,dilated 70 <= 70
-autobiographical-memory,autobiographical memory,sagittal,100,74,10,4.95,1,
-autobiographical-memory,autobiographical memory,coronal,100,70,10,7.45,0,dilated 70 <= 70
-autobiographical-memory,autobiographical memory,axial,100,73,10,3.05,1,
-balance,balance,sagittal,100,63,10,7.55,0,dilated 63 <= 70
-balance,balance,coronal,100,61,10,6.25,0,dilated 61 <= 70
-balance,balance,axial,100,64,10,4.55,0,dilated 64 <= 70
-body,body,sagittal,100,69,10,5.15,0,dilated 69 <= 70
-body,body,coronal,100,70,10,2.55,0,dilated 70 <= 70
-body,body,axial,100,72,10,3.45,1,
-color,color,sagittal,100,73,10,4.95,1,
-color,color,coronal,100,68,10,3.5,0,dilated 68 <= 70
-color,color,axial,100,67,10,4.05,0,dilated 67 <= 70
-conflict,conflict,sagittal,100,80,10,4.65,1,
-conflict,conflict,coronal,100,79,10,3.1,1,
-conflict,conflict,axial,100,80,10,4.0,1,
-consciousness,consciousness,sagittal,100,60,10,3.25,0,dilated 60 <= 70
-consciousness,consciousness,coronal,100,61,10,7.35,0,dilated 61 <= 70
-consciousness,consciousness,axial,100,60,10,3.9,0,dilated 60 <= 70
-cooperation,cooperation,sagittal,100,82,10,2.7,1,
-cooperation,cooperation,coronal,100,75,10,6.05,1,
-cooperation,cooperation,axial,100,69,10,6.25,0,dilated 69 <= 70
-craving,craving,sagittal,100,64,10,5.1,0,dilated 64 <= 70
-craving,craving,coronal,100,66,10,6.6,0,dilated 66 <= 70
-craving,craving,axial,100,65,10,2.7,0,dilated 65 <= 70
-creativity,creativity,sagittal,100,81,10,6.4,1,
-creativity,creativity,coronal,100,79,10,2.95,1,
-creativity,creativity,axial,100,80,10,6.05,1,
-curiosity,curiosity,sagittal,100,68,10,6.6,0,dilated 68 <= 70
-curiosity,curiosity,coronal,100,65,10,3.75,0,dilated 65 <= 70
-curiosity,curiosity,axial,100,66,10,6.1,0,dilated 66 <= 70
-dance,dance,sagittal,100,79,10,7.7,1,
-dance,dance,coronal,100,75,10,4.65,1,
-dance,dance,axial,100,73,10,7.15,1,
-decision-making,decision making,sagittal,100,71,10,6.45,1,
-decision-making,decision making,coronal,100,76,10,4.9,1,
-decision-making,decision making,axial,100,71,10,1.85,1,
-disgust,disgust,sagittal,100,76,10,3.35,1,
-disgust,disgust,coronal,100,77,10,8.05,1,
-disgust,disgust,axial,100,72,10,8.4,1,
-drawing,drawing,sagittal,100,83,10,8.25,1,
-drawing,drawing,coronal,100,78,10,6.75,1,
-drawing,drawing,axial,100,77,10,5.0,1,
-emotion,emotion,sagittal,100,74,10,4.3,1,
-emotion,emotion,coronal,100,81,10,6.8,1,
-emotion,emotion,axial,100,82,10,7.2,1,
-empathy,empathy,sagittal,100,65,10,4.85,0,dilated 65 <= 70
-empathy,empathy,coronal,100,68,10,4.9,0,dilated 68 <= 70
-empathy,empathy,axial,100,66,10,6.4,0,dilated 66 <= 70
-error,error,sagittal,100,74,10,6.15,1,
-error,error,coronal,100,69,10,7.5,0,dilated 69 <= 70
-error,error,axial,100,70,10,5.15,0,dilated 70 <= 70
-eye-movements,eye movements,sagittal,100,77,10,2.85,1,
-eye-movements,eye movements,coronal,100,73,10,3.8,1,
-eye-movements,eye movements,axial,100,71,10,8.5,1,
-faces,faces,sagittal,100,79,10,6.9,1,
-faces,faces,coronal,100,75,10,5.6,1,
-faces,faces,axial,100,73,10,4.2,1,
-familiarity,familiarity,sagittal,100,65,10,4.35,0,dilated 65 <= 70
-familiarity,familiarity,coronal,100,60,10,5.7,0,dilated 60 <= 70
-familiarity,familiarity,axial,100,62,10,3.5,0,dilated 62 <= 70
-fear,fear,sagittal,100,75,10,5.25,1,
-fear,fear,coronal,100,81,10,3.95,1,
-fear,fear,axial,100,82,10,5.55,1,
-food,food,sagittal,100,71,10,4.3,1,
-food,food,coronal,100,73,10,4.65,1,
-food,food,axial,100,65,10,9.25,0,dilated 65 <= 70
-foot,foot,sagittal,100,85,10,1.5,1,
-foot,foot,coronal,100,84,10,3.25,1,
-foot,foot,axial,100,84,10,12.2,1,
-gambling,gambling,sagittal,100,74,10,7.3,1,
-gambling,gambling,coronal,100,78,10,10.15,1,
-gambling,gambling,axial,100,73,10,4.9,1,
-grasping,grasping,sagittal,100,80,10,3.35,1,
-grasping,grasping,coronal,100,78,10,4.45,1,
-grasping,grasping,axial,100,75,10,2.25,1,
-guilt,guilt,sagittal,100,76,10,5.25,1,
-guilt,guilt,coronal,100,71,10,1.65,1,
-guilt,guilt,axial,100,71,10,6.1,1,
-happy,happy,sagittal,100,71,10,4.95,1,
-happy,happy,coronal,100,80,10,11.0,1,
-happy,happy,axial,100,81,10,3.9,1,
-humor,humor,sagittal,100,71,10,5.45,1,
-humor,humor,coronal,100,78,10,7.95,1,
-humor,humor,axial,100,74,10,6.9,1,
-hunger,hunger,sagittal,100,85,10,3.35,1,
-hunger,hunger,coronal,100,75,10,3.1,1,
-hunger,hunger,axial,100,75,10,2.8,1,
-hypnosis,hypnosis,sagittal,100,68,10,4.75,0,dilated 68 <= 70
-hypnosis,hypnosis,coronal,100,67,10,4.15,0,dilated 67 <= 70
-hypnosis,hypnosis,axial,100,68,10,6.25,0,dilated 68 <= 70
-imagery,imagery,sagittal,100,71,10,5.55,1,
-imagery,imagery,coronal,100,72,10,4.0,1,
-imagery,imagery,axial,100,74,10,5.35,1,
-imitation,imitation,sagittal,100,63,10,5.9,0,dilated 63 <= 70
-imitation,imitation,coronal,100,62,10,6.95,0,dilated 62 <= 70
-imitation,imitation,axial,100,61,10,5.85,0,dilated 61 <= 70
-interoceptive,interoceptive,sagittal,100,63,10,5.95,0,dilated 63 <= 70
-interoceptive,interoceptive,coronal,100,61,10,3.35,0,dilated 61 <= 70
-interoceptive,interoceptive,axial,100,64,10,4.0,0,dilated 64 <= 70
-language,language,sagittal,100,80,10,4.25,1,
-language,language,coronal,100,81,10,4.0,1,
-language,language,axial,100,81,10,8.4,1,
-learning,learning,sagittal,100,69,10,5.7,0,dilated 69 <= 70
-learning,learning,coronal,100,74,10,5.95,1,
-learning,learning,axial,100,72,10,3.5,1,
-letters,letters,sagittal,100,68,10,4.1,0,dilated 68 <= 70
-letters,letters,coronal,100,69,10,4.8,0,dilated 69 <= 70
-letters,letters,axial,100,68,10,6.35,0,dilated 68 <= 70
-loneliness,loneliness,sagittal,100,69,10,6.05,0,dilated 69 <= 70
-loneliness,loneliness,coronal,100,68,10,6.4,0,dilated 68 <= 70
-loneliness,loneliness,axial,100,68,10,4.85,0,dilated 68 <= 70
-memory,memory,sagittal,100,77,10,3.5,1,
-memory,memory,coronal,100,73,10,5.05,1,
-memory,memory,axial,100,75,10,6.6,1,
-mental-imagery,mental imagery,sagittal,100,65,10,3.6,0,dilated 65 <= 70
-mental-imagery,mental imagery,coronal,100,62,10,5.1,0,dilated 62 <= 70
-mental-imagery,mental imagery,axial,100,63,10,7.55,0,dilated 63 <= 70
-mental-rotation,mental rotation,sagittal,100,80,10,9.65,1,
-mental-rotation,mental rotation,coronal,100,77,10,5.45,1,
-mental-rotation,mental rotation,axial,100,77,10,6.45,1,
-money,money,sagittal,100,77,10,5.95,1,
-money,money,coronal,100,82,10,4.1,1,
-money,money,axial,100,77,10,3.2,1,
-moral,moral,sagittal,100,73,10,4.6,1,
-moral,moral,coronal,100,69,10,4.6,0,dilated 69 <= 70
-moral,moral,axial,100,71,10,5.9,1,
-motion,motion,sagittal,100,82,10,4.65,1,
-motion,motion,coronal,100,81,10,1.95,1,
-motion,motion,axial,100,85,10,1.1,1,
-motor,motor,sagittal,100,83,10,3.15,1,
-motor,motor,coronal,100,78,10,6.5,1,
-motor,motor,axial,100,78,10,8.2,1,
-music,music,sagittal,100,80,10,6.55,1,
-music,music,coronal,100,80,10,5.1,1,
-music,music,axial,100,79,10,2.0,1,
-naming,naming,sagittal,100,67,10,6.55,0,dilated 67 <= 70
-naming,naming,coronal,100,67,10,4.75,0,dilated 67 <= 70
-naming,naming,axial,100,68,10,7.45,0,dilated 68 <= 70
-navigation,navigation,sagittal,100,78,10,1.3,1,
-navigation,navigation,coronal,100,74,10,4.25,1,
-navigation,navigation,axial,100,77,10,6.15,1,
-novelty,novelty,sagittal,100,62,10,4.85,0,dilated 62 <= 70
-novelty,novelty,coronal,100,61,10,5.6,0,dilated 61 <= 70
-novelty,novelty,axial,100,59,10,3.9,0,dilated 59 <= 70
-olfactory,olfactory,sagittal,100,78,10,3.4,1,
-olfactory,olfactory,coronal,100,77,10,3.0,1,
-olfactory,olfactory,axial,100,71,10,6.1,1,
-pain,pain,sagittal,100,75,10,4.3,1,
-pain,pain,coronal,100,70,10,5.1,0,dilated 70 <= 70
-pain,pain,axial,100,70,10,5.15,0,dilated 70 <= 70
-planning,planning,sagittal,100,70,10,6.25,0,dilated 70 <= 70
-planning,planning,coronal,100,70,10,5.35,0,dilated 70 <= 70
-planning,planning,axial,100,66,10,7.85,0,dilated 66 <= 70
-pleasant,pleasant,sagittal,100,74,10,4.25,1,
-pleasant,pleasant,coronal,100,74,10,1.5,1,
-pleasant,pleasant,axial,100,74,10,6.05,1,
-punishment,punishment,sagittal,100,81,10,6.75,1,
-punishment,punishment,coronal,100,78,10,4.25,1,
-punishment,punishment,axial,100,83,10,2.75,1,
-reading,reading,sagittal,100,74,10,6.8,1,
-reading,reading,coronal,100,78,10,3.05,1,
-reading,reading,axial,100,78,10,1.8,1,
-reasoning,reasoning,sagittal,100,65,10,7.5,0,dilated 65 <= 70
-reasoning,reasoning,coronal,100,65,10,2.5,0,dilated 65 <= 70
-reasoning,reasoning,axial,100,64,10,4.9,0,dilated 64 <= 70
-recognition,recognition,sagittal,100,81,10,9.9,1,
-recognition,recognition,coronal,100,77,10,6.55,1,
-recognition,recognition,axial,100,78,10,3.3,1,
-response-inhibition,response inhibition,sagittal,100,70,10,3.5,0,dilated 70 <= 70
-response-inhibition,response inhibition,coronal,100,69,10,3.5,0,dilated 69 <= 70
-response-inhibition,response inhibition,axial,100,68,10,4.0,0,dilated 68 <= 70
-reward,reward,sagittal,100,82,10,4.9,1,
-reward,reward,coronal,100,83,10,1.5,1,
-reward,reward,axial,100,83,10,2.75,1,
-rhythm,rhythm,sagittal,100,67,10,1.65,0,dilated 67 <= 70
-rhythm,rhythm,coronal,100,64,10,3.6,0,dilated 64 <= 70
-rhythm,rhythm,axial,100,65,10,5.5,0,dilated 65 <= 70
-sad,sad,sagittal,100,64,10,4.6,0,dilated 64 <= 70
-sad,sad,coronal,100,75,10,3.7,1,
-sad,sad,axial,100,71,10,1.6,1,
-sadness,sadness,sagittal,100,74,10,7.8,1,
-sadness,sadness,coronal,100,72,10,6.1,1,
-sadness,sadness,axial,100,72,10,9.1,1,
-scenes,scenes,sagittal,100,76,10,7.85,1,
-scenes,scenes,coronal,100,76,10,5.65,1,
-scenes,scenes,axial,100,76,10,4.25,1,
-self,self,sagittal,100,77,10,3.0,1,
-self,self,coronal,100,81,10,3.65,1,
-self,self,axial,100,77,10,6.55,1,
-shame,shame,sagittal,100,70,10,3.85,0,dilated 70 <= 70
-shame,shame,coronal,100,65,10,4.0,0,dilated 65 <= 70
-shame,shame,axial,100,70,10,4.2,0,dilated 70 <= 70
-sleep,sleep,sagittal,100,70,10,6.1,0,dilated 70 <= 70
-sleep,sleep,coronal,100,64,10,4.25,0,dilated 64 <= 70
-sleep,sleep,axial,100,70,10,5.1,0,dilated 70 <= 70
-smell,smell,sagittal,100,72,10,9.0,1,
-smell,smell,coronal,100,70,10,5.35,0,dilated 70 <= 70
-smell,smell,axial,100,70,10,8.6,0,dilated 70 <= 70
-smiling,smiling,sagittal,100,79,10,3.7,1,
-smiling,smiling,coronal,100,74,10,6.05,1,
-smiling,smiling,axial,100,76,10,5.4,1,
-smoking,smoking,sagittal,100,64,10,4.35,0,dilated 64 <= 70
-smoking,smoking,coronal,100,64,10,6.5,0,dilated 64 <= 70
-smoking,smoking,axial,100,65,10,6.1,0,dilated 65 <= 70
-social,social,sagittal,100,70,10,6.35,0,dilated 70 <= 70
-social,social,coronal,100,66,10,5.2,0,dilated 66 <= 70
-social,social,axial,100,67,10,4.7,0,dilated 67 <= 70
-speech-production,speech production,sagittal,100,76,10,4.0,1,
-speech-production,speech production,coronal,100,66,10,4.5,0,dilated 66 <= 70
-speech-production,speech production,axial,100,74,10,2.55,1,
-stress,stress,sagittal,100,64,10,3.85,0,dilated 64 <= 70
-stress,stress,coronal,100,67,10,4.5,0,dilated 67 <= 70
-stress,stress,axial,100,65,10,7.3,0,dilated 65 <= 70
-swallowing,swallowing,sagittal,100,78,10,4.05,1,
-swallowing,swallowing,coronal,100,74,10,7.0,1,
-swallowing,swallowing,axial,100,74,10,5.5,1,
-taste,taste,sagittal,100,70,10,5.3,0,dilated 70 <= 70
-taste,taste,coronal,100,65,10,3.75,0,dilated 65 <= 70
-taste,taste,axial,100,66,10,3.6,0,dilated 66 <= 70
-timing,timing,sagittal,100,64,10,2.95,0,dilated 64 <= 70
-timing,timing,coronal,100,66,10,5.65,0,dilated 66 <= 70
-timing,timing,axial,100,60,10,6.55,0,dilated 60 <= 70
-tongue,tongue,sagittal,100,73,10,3.75,1,
-tongue,tongue,coronal,100,78,10,4.15,1,
-tongue,tongue,axial,100,78,10,8.75,1,
-tools,tools,sagittal,100,73,10,7.05,1,
-tools,tools,coronal,100,73,10,3.45,1,
-tools,tools,axial,100,72,10,2.7,1,
-touch,touch,sagittal,100,79,10,3.45,1,
-touch,touch,coronal,100,75,10,6.25,1,
-touch,touch,axial,100,78,10,6.25,1,
-trust,trust,sagittal,100,79,10,3.15,1,
-trust,trust,coronal,100,80,10,4.1,1,
-trust,trust,axial,100,77,10,4.9,1,
-uncertainty,uncertainty,sagittal,100,59,10,5.1,0,dilated 59 <= 70
-uncertainty,uncertainty,coronal,100,61,10,5.2,0,dilated 61 <= 70
-uncertainty,uncertainty,axial,100,64,10,9.05,0,dilated 64 <= 70
-visual,visual,sagittal,100,83,10,9.25,1,
-visual,visual,coronal,100,79,10,8.25,1,
-visual,visual,axial,100,80,10,4.9,1,
-walking,walking,sagittal,100,71,10,2.2,1,
-walking,walking,coronal,100,69,10,3.8,0,dilated 69 <= 70
-walking,walking,axial,100,71,10,3.2,1,
-working-memory,working memory,sagittal,100,74,10,6.55,1,
-working-memory,working memory,coronal,100,71,10,3.5,1,
-working-memory,working memory,axial,100,70,10,4.7,0,dilated 70 <= 70
+action-observation,action observation,sagittal,100,89,0,0.3,1,
+action-observation,action observation,coronal,100,88,0,0.25,1,
+action-observation,action observation,axial,100,88,0,0.4,1,
+addiction,addiction,sagittal,100,88,0,0.5,1,
+addiction,addiction,coronal,100,91,0,5.1,1,
+addiction,addiction,axial,100,91,0,1.8,1,
+alcohol,alcohol,sagittal,100,82,0,0.1,1,
+alcohol,alcohol,coronal,100,81,0,0.0,1,
+alcohol,alcohol,axial,100,83,0,0.0,1,
+anger,anger,sagittal,100,88,0,3.05,1,
+anger,anger,coronal,100,88,0,5.0,1,
+anger,anger,axial,100,87,0,2.2,1,
+arithmetic,arithmetic,sagittal,100,91,0,0.1,1,
+arithmetic,arithmetic,coronal,100,90,0,1.85,1,
+arithmetic,arithmetic,axial,100,91,0,0.55,1,
+attention,attention,sagittal,100,90,0,2.55,1,
+attention,attention,coronal,100,89,0,3.3,1,
+attention,attention,axial,100,88,0,2.4,1,
+autobiographical-memory,autobiographical memory,sagittal,100,90,0,1.5,1,
+autobiographical-memory,autobiographical memory,coronal,100,88,0,1.95,1,
+autobiographical-memory,autobiographical memory,axial,100,89,0,0.0,1,
+balance,balance,sagittal,100,85,0,2.0,1,
+balance,balance,coronal,100,84,0,0.25,1,
+balance,balance,axial,100,85,0,0.55,1,
+body,body,sagittal,100,88,0,0.9,1,
+body,body,coronal,100,88,0,0.0,1,
+body,body,axial,100,89,0,0.65,1,
+color,color,sagittal,100,90,0,1.55,1,
+color,color,coronal,100,88,0,0.8,1,
+color,color,axial,100,88,0,0.1,1,
+conflict,conflict,sagittal,100,92,0,2.2,1,
+conflict,conflict,coronal,100,92,0,0.3,1,
+conflict,conflict,axial,100,92,0,2.65,1,
+consciousness,consciousness,sagittal,100,84,0,0.55,1,
+consciousness,consciousness,coronal,100,84,0,2.3,1,
+consciousness,consciousness,axial,100,84,0,0.1,1,
+cooperation,cooperation,sagittal,100,92,0,1.05,1,
+cooperation,cooperation,coronal,100,90,0,1.95,1,
+cooperation,cooperation,axial,100,88,0,0.75,1,
+craving,craving,sagittal,100,86,0,0.05,1,
+craving,craving,coronal,100,86,0,0.95,1,
+craving,craving,axial,100,86,0,0.1,1,
+creativity,creativity,sagittal,100,93,0,4.7,1,
+creativity,creativity,coronal,100,92,0,2.15,1,
+creativity,creativity,axial,100,92,0,4.3,1,
+curiosity,curiosity,sagittal,100,87,0,2.0,1,
+curiosity,curiosity,coronal,100,86,0,0.75,1,
+curiosity,curiosity,axial,100,87,0,1.15,1,
+dance,dance,sagittal,100,91,0,6.4,1,
+dance,dance,coronal,100,90,0,1.7,1,
+dance,dance,axial,100,90,0,4.45,1,
+decision-making,decision making,sagittal,100,89,0,2.85,1,
+decision-making,decision making,coronal,100,90,0,2.55,1,
+decision-making,decision making,axial,100,88,0,0.1,1,
+disgust,disgust,sagittal,100,91,0,0.65,1,
+disgust,disgust,coronal,100,91,0,4.9,1,
+disgust,disgust,axial,100,89,0,4.7,1,
+drawing,drawing,sagittal,100,93,0,5.85,1,
+drawing,drawing,coronal,100,91,0,4.0,1,
+drawing,drawing,axial,100,91,0,1.85,1,
+emotion,emotion,sagittal,100,90,0,2.35,1,
+emotion,emotion,coronal,100,92,0,3.85,1,
+emotion,emotion,axial,100,93,0,3.65,1,
+empathy,empathy,sagittal,100,86,0,0.5,1,
+empathy,empathy,coronal,100,88,0,0.3,1,
+empathy,empathy,axial,100,87,0,0.6,1,
+error,error,sagittal,100,90,0,2.8,1,
+error,error,coronal,100,88,0,2.35,1,
+error,error,axial,100,89,0,1.2,1,
+eye-movements,eye movements,sagittal,100,91,0,0.15,1,
+eye-movements,eye movements,coronal,100,90,0,1.15,1,
+eye-movements,eye movements,axial,100,89,0,2.5,1,
+faces,faces,sagittal,100,92,0,3.65,1,
+faces,faces,coronal,100,90,0,1.25,1,
+faces,faces,axial,100,89,0,0.1,1,
+familiarity,familiarity,sagittal,100,86,0,1.45,1,
+familiarity,familiarity,coronal,100,84,0,0.3,1,
+familiarity,familiarity,axial,100,84,0,0.1,1,
+fear,fear,sagittal,100,90,0,2.9,1,
+fear,fear,coronal,100,92,0,1.55,1,
+fear,fear,axial,100,93,0,2.3,1,
+food,food,sagittal,100,89,0,1.75,1,
+food,food,coronal,100,90,0,2.2,1,
+food,food,axial,100,86,0,3.0,1,
+foot,foot,sagittal,100,94,0,0.45,1,
+foot,foot,coronal,100,93,0,1.1,1,
+foot,foot,axial,100,93,0,12.0,1,
+gambling,gambling,sagittal,100,90,0,4.6,1,
+gambling,gambling,coronal,100,91,0,7.15,1,
+gambling,gambling,axial,100,90,0,3.6,1,
+grasping,grasping,sagittal,100,92,0,2.65,1,
+grasping,grasping,coronal,100,92,0,1.2,1,
+grasping,grasping,axial,100,90,0,0.8,1,
+guilt,guilt,sagittal,100,91,0,3.65,1,
+guilt,guilt,coronal,100,89,0,0.2,1,
+guilt,guilt,axial,100,89,0,1.9,1,
+happy,happy,sagittal,100,89,0,1.55,1,
+happy,happy,coronal,100,92,0,5.45,1,
+happy,happy,axial,100,92,0,1.85,1,
+humor,humor,sagittal,100,89,0,2.15,1,
+humor,humor,coronal,100,91,0,5.75,1,
+humor,humor,axial,100,90,0,2.1,1,
+hunger,hunger,sagittal,100,94,0,2.7,1,
+hunger,hunger,coronal,100,90,0,0.75,1,
+hunger,hunger,axial,100,90,0,0.1,1,
+hypnosis,hypnosis,sagittal,100,87,0,1.2,1,
+hypnosis,hypnosis,coronal,100,87,0,0.0,1,
+hypnosis,hypnosis,axial,100,88,0,0.65,1,
+imagery,imagery,sagittal,100,89,0,2.3,1,
+imagery,imagery,coronal,100,89,0,0.7,1,
+imagery,imagery,axial,100,90,0,1.95,1,
+imitation,imitation,sagittal,100,85,0,0.75,1,
+imitation,imitation,coronal,100,85,0,1.25,1,
+imitation,imitation,axial,100,84,0,0.65,1,
+interoceptive,interoceptive,sagittal,100,86,0,1.95,1,
+interoceptive,interoceptive,coronal,100,84,0,0.0,1,
+interoceptive,interoceptive,axial,100,86,0,0.5,1,
+language,language,sagittal,100,92,0,1.75,1,
+language,language,coronal,100,93,0,3.5,1,
+language,language,axial,100,92,0,5.35,1,
+learning,learning,sagittal,100,88,0,2.75,1,
+learning,learning,coronal,100,90,0,1.1,1,
+learning,learning,axial,100,89,0,0.5,1,
+letters,letters,sagittal,100,87,0,1.8,1,
+letters,letters,coronal,100,88,0,0.8,1,
+letters,letters,axial,100,87,0,1.55,1,
+loneliness,loneliness,sagittal,100,88,0,1.15,1,
+loneliness,loneliness,coronal,100,87,0,1.95,1,
+loneliness,loneliness,axial,100,87,0,0.0,1,
+memory,memory,sagittal,100,91,0,0.55,1,
+memory,memory,coronal,100,90,0,0.5,1,
+memory,memory,axial,100,90,0,1.85,1,
+mental-imagery,mental imagery,sagittal,100,86,0,0.0,1,
+mental-imagery,mental imagery,coronal,100,85,0,0.35,1,
+mental-imagery,mental imagery,axial,100,85,0,1.9,1,
+mental-rotation,mental rotation,sagittal,100,92,0,6.45,1,
+mental-rotation,mental rotation,coronal,100,91,0,2.65,1,
+mental-rotation,mental rotation,axial,100,91,0,3.25,1,
+money,money,sagittal,100,91,0,4.15,1,
+money,money,coronal,100,93,0,3.55,1,
+money,money,axial,100,91,0,1.05,1,
+moral,moral,sagittal,100,89,0,0.7,1,
+moral,moral,coronal,100,88,0,0.1,1,
+moral,moral,axial,100,89,0,1.15,1,
+motion,motion,sagittal,100,93,0,2.25,1,
+motion,motion,coronal,100,92,0,0.75,1,
+motion,motion,axial,100,93,0,0.0,1,
+motor,motor,sagittal,100,93,0,1.45,1,
+motor,motor,coronal,100,91,0,3.9,1,
+motor,motor,axial,100,91,0,2.8,1,
+music,music,sagittal,100,92,0,3.45,1,
+music,music,coronal,100,92,0,2.9,1,
+music,music,axial,100,92,0,0.45,1,
+naming,naming,sagittal,100,87,0,2.1,1,
+naming,naming,coronal,100,87,0,0.3,1,
+naming,naming,axial,100,87,0,1.4,1,
+navigation,navigation,sagittal,100,91,0,0.0,1,
+navigation,navigation,coronal,100,90,0,0.65,1,
+navigation,navigation,axial,100,91,0,2.95,1,
+novelty,novelty,sagittal,100,84,0,0.2,1,
+novelty,novelty,coronal,100,84,0,0.85,1,
+novelty,novelty,axial,100,84,0,0.0,1,
+olfactory,olfactory,sagittal,100,91,0,2.5,1,
+olfactory,olfactory,coronal,100,91,0,2.0,1,
+olfactory,olfactory,axial,100,89,0,0.4,1,
+pain,pain,sagittal,100,90,0,0.8,1,
+pain,pain,coronal,100,88,0,0.55,1,
+pain,pain,axial,100,88,0,0.7,1,
+planning,planning,sagittal,100,88,0,2.7,1,
+planning,planning,coronal,100,88,0,0.75,1,
+planning,planning,axial,100,87,0,2.45,1,
+pleasant,pleasant,sagittal,100,90,0,1.85,1,
+pleasant,pleasant,coronal,100,90,0,0.0,1,
+pleasant,pleasant,axial,100,90,0,2.15,1,
+punishment,punishment,sagittal,100,92,0,3.1,1,
+punishment,punishment,coronal,100,91,0,2.2,1,
+punishment,punishment,axial,100,93,0,0.9,1,
+reading,reading,sagittal,100,90,0,1.85,1,
+reading,reading,coronal,100,92,0,0.45,1,
+reading,reading,axial,100,91,0,0.35,1,
+reasoning,reasoning,sagittal,100,86,0,2.35,1,
+reasoning,reasoning,coronal,100,86,0,0.05,1,
+reasoning,reasoning,axial,100,86,0,0.7,1,
+recognition,recognition,sagittal,100,93,0,6.8,1,
+recognition,recognition,coronal,100,91,0,2.45,1,
+recognition,recognition,axial,100,91,0,1.1,1,
+response-inhibition,response inhibition,sagittal,100,88,0,0.8,1,
+response-inhibition,response inhibition,coronal,100,88,0,0.15,1,
+response-inhibition,response inhibition,axial,100,87,0,0.7,1,
+reward,reward,sagittal,100,93,0,2.35,1,
+reward,reward,coronal,100,93,0,0.3,1,
+reward,reward,axial,100,93,0,1.2,1,
+rhythm,rhythm,sagittal,100,87,0,0.0,1,
+rhythm,rhythm,coronal,100,86,0,0.4,1,
+rhythm,rhythm,axial,100,87,0,1.6,1,
+sad,sad,sagittal,100,85,0,1.65,1,
+sad,sad,coronal,100,90,0,1.45,1,
+sad,sad,axial,100,89,0,0.0,1,
+sadness,sadness,sagittal,100,90,0,4.1,1,
+sadness,sadness,coronal,100,89,0,2.2,1,
+sadness,sadness,axial,100,89,0,2.75,1,
+scenes,scenes,sagittal,100,90,0,5.15,1,
+scenes,scenes,coronal,100,91,0,1.6,1,
+scenes,scenes,axial,100,91,0,2.05,1,
+self,self,sagittal,100,91,0,1.1,1,
+self,self,coronal,100,92,0,1.6,1,
+self,self,axial,100,91,0,2.5,1,
+shame,shame,sagittal,100,88,0,0.1,1,
+shame,shame,coronal,100,86,0,0.25,1,
+shame,shame,axial,100,88,0,0.5,1,
+sleep,sleep,sagittal,100,88,0,1.95,1,
+sleep,sleep,coronal,100,85,0,0.2,1,
+sleep,sleep,axial,100,88,0,3.85,1,
+smell,smell,sagittal,100,89,0,7.1,1,
+smell,smell,coronal,100,88,0,1.5,1,
+smell,smell,axial,100,88,0,3.75,1,
+smiling,smiling,sagittal,100,91,0,1.7,1,
+smiling,smiling,coronal,100,90,0,1.7,1,
+smiling,smiling,axial,100,91,0,1.1,1,
+smoking,smoking,sagittal,100,86,0,0.8,1,
+smoking,smoking,coronal,100,85,0,1.9,1,
+smoking,smoking,axial,100,86,0,1.15,1,
+social,social,sagittal,100,88,0,1.3,1,
+social,social,coronal,100,86,0,1.55,1,
+social,social,axial,100,87,0,0.8,1,
+speech-production,speech production,sagittal,100,91,0,1.6,1,
+speech-production,speech production,coronal,100,87,0,0.05,1,
+speech-production,speech production,axial,100,90,0,0.75,1,
+stress,stress,sagittal,100,86,0,0.2,1,
+stress,stress,coronal,100,87,0,2.2,1,
+stress,stress,axial,100,86,0,2.8,1,
+swallowing,swallowing,sagittal,100,91,0,1.85,1,
+swallowing,swallowing,coronal,100,90,0,1.25,1,
+swallowing,swallowing,axial,100,90,0,1.75,1,
+taste,taste,sagittal,100,88,0,2.2,1,
+taste,taste,coronal,100,86,0,0.2,1,
+taste,taste,axial,100,86,0,0.0,1,
+timing,timing,sagittal,100,86,0,0.3,1,
+timing,timing,coronal,100,87,0,0.65,1,
+timing,timing,axial,100,84,0,1.95,1,
+tongue,tongue,sagittal,100,89,0,1.85,1,
+tongue,tongue,coronal,100,91,0,1.4,1,
+tongue,tongue,axial,100,91,0,4.15,1,
+tools,tools,sagittal,100,90,0,3.15,1,
+tools,tools,coronal,100,89,0,0.35,1,
+tools,tools,axial,100,89,0,0.0,1,
+touch,touch,sagittal,100,91,0,1.55,1,
+touch,touch,coronal,100,90,0,2.35,1,
+touch,touch,axial,100,91,0,2.4,1,
+trust,trust,sagittal,100,92,0,1.2,1,
+trust,trust,coronal,100,92,0,1.1,1,
+trust,trust,axial,100,91,0,0.95,1,
+uncertainty,uncertainty,sagittal,100,83,0,0.8,1,
+uncertainty,uncertainty,coronal,100,84,0,0.9,1,
+uncertainty,uncertainty,axial,100,86,0,1.95,1,
+visual,visual,sagittal,100,93,0,7.95,1,
+visual,visual,coronal,100,92,0,4.6,1,
+visual,visual,axial,100,92,0,1.45,1,
+walking,walking,sagittal,100,89,0,0.0,1,
+walking,walking,coronal,100,88,0,0.85,1,
+walking,walking,axial,100,88,0,0.1,1,
+working-memory,working memory,sagittal,100,90,0,2.2,1,
+working-memory,working memory,coronal,100,89,0,0.55,1,
+working-memory,working memory,axial,100,88,0,0.15,1,

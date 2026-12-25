@@ -193,25 +193,37 @@ export function HowToPlay() {
       </Section>
 
       <Section n="03" id="how-score" title="Scoring">
-        <p>For each word, we measure how much your painting overlaps the answer in its view:</p>
+        <p>Each word scores 0 to 100 on its one view. In plain words:</p>
+        <ul class="ip-list">
+          <li>
+            <strong>Paint over a spot again to make it darker.</strong> One stroke is light, a second stroke
+            over it is medium, a third is dark. Going back and forth inside one stroke still counts once.
+          </li>
+          <li>
+            <strong>Darker means more sure.</strong> The real map has a hot core and a cooler rim. Dark paint
+            on the hottest part scores the most; light paint is a cheaper guess.
+          </li>
+          <li>
+            <strong>A little outside is forgiven.</strong> Paint up to 2 squares past the edge of the answer
+            costs only a quarter as much as paint further away.
+          </li>
+          <li>
+            <strong>Painting everywhere scores 0.</strong> Paint far from the answer counts against you, so
+            more isn’t safer.
+          </li>
+        </ul>
         <p class="ip-formula">
-          <span class="ipf-l">overlap score</span>
+          <span class="ipf-l">match</span>
           <span class="ipf-eq">=</span>
           <span class="ipf-frac">
-            <span>2 × (squares in both your painting and the answer)</span>
-            <span>your squares + answer squares</span>
+            <span>2 × (your paint × the map’s heat, square by square)</span>
+            <span>all your paint + all the map’s heat</span>
           </span>
         </p>
         <p>
-          That gives 1 for a perfect match and 0 for no overlap. Each word scores the overlap × 100, rounded,
-          so 0 to 100. An empty view scores 0. The seven words add up to a dive score out of 700.
+          A match of 0.1 or less scores 0 and a match of 0.7 or more scores 100, with a straight line in
+          between. An empty view scores 0. The seven words add up to a dive score out of 700.
         </p>
-        <div class="ip-example">
-          <p>
-            <strong>Example.</strong> The answer has 20 squares. You paint 30 squares, and 15 of them are in
-            the answer. That word scores 2 × 15 ÷ (30 + 20) = 0.6 × 100 = <strong class="num">60</strong>.
-          </p>
-        </div>
         <h3>The descent</h3>
         <p>
           Every point sinks you 0.1 mm into the head: through the scalp, the skull, the fluid around the
@@ -219,7 +231,7 @@ export function HowToPlay() {
           deep core. The depth gauge shows how far you’ve come.
         </p>
         <h3>What’s a good score?</h3>
-        <p class="ip-small">Every scheduled word and view is checked so that, on that one view:</p>
+        <p class="ip-small">Typical scores on one view (every scheduled word and view is checked):</p>
         <table class="ip-table ip-scores">
           <thead>
             <tr>
@@ -229,30 +241,31 @@ export function HowToPlay() {
           </thead>
           <tbody>
             <tr>
-              <td>paint random blobs</td>
-              <td>
-                under <span class="num">15</span>
-              </td>
+              <td>paint the whole brain, light or dark</td>
+              <td class="num">0</td>
             </tr>
             <tr>
-              <td>paint the whole brain</td>
+              <td>paint random blobs</td>
               <td>
-                under <span class="num">25</span>
+                under <span class="num">15</span>, usually <span class="num">0</span>
               </td>
             </tr>
             <tr>
               <td>nail the shape but spill one square past every edge</td>
               <td>
-                over <span class="num">70</span>
+                over <span class="num">80</span>
               </td>
             </tr>
             <tr>
-              <td>match the answer perfectly</td>
+              <td>paint exactly the answer, one stroke</td>
+              <td class="num">98</td>
+            </tr>
+            <tr>
+              <td>paint the answer darkest where it’s hottest</td>
               <td class="num">100</td>
             </tr>
           </tbody>
         </table>
-        <p>Painting more isn’t safer. Extra squares count against you.</p>
       </Section>
 
       <Section n="04" id="how-controls" title="Controls">
@@ -262,7 +275,8 @@ export function HowToPlay() {
             out, whatever you’ve painted is submitted for you.
           </li>
           <li>
-            <strong>Mouse, pen or finger:</strong> drag on the view to paint.
+            <strong>Mouse, pen or finger:</strong> drag on the view to paint. Drag over the same spot again
+            (up to three strokes) to make it darker; the eraser wipes it back to nothing.
           </li>
           <li>
             <strong>Brush sizes and eraser.</strong> The three dots pick a small, medium or large brush; the

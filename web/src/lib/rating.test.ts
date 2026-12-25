@@ -18,7 +18,7 @@ describe('rating bands', () => {
   })
   it('puts the calibration anchors where expected', () => {
     expect(bandFor(RANDOM_SCORE).name).toBe('Static')
-    expect(bandFor(NEAR_PERFECT_SCORE).name).toBe('Sharp')
+    expect(bandFor(NEAR_PERFECT_SCORE).name).toBe('Bullseye')
     expect(bandRange(BANDS[2])).toBe('40–59')
   })
 })

@@ -1,18 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { depthMm, diveState, diveTotal, formatDepth, LAYERS, layerAt, MAX_TOTAL, PROMPT_MS, promptPoints, remainingMs } from './dive.ts'
-import { dice } from './scoring.ts'
+import { viewScore } from './scoring.ts'
 
 describe('dive scoring', () => {
-  it('scores a prompt as floor(100 × dice + 0.5), empty = 0', () => {
+  it('scores a prompt on the v2 curve of weighted Dice, empty = 0', () => {
     expect(promptPoints(1, 10)).toBe(100)
-    expect(promptPoints(0.625, 10)).toBe(63)
-    expect(promptPoints(0.624, 10)).toBe(62)
-    expect(promptPoints(0.005, 10)).toBe(1)
+    expect(promptPoints(0.7, 10)).toBe(100)
+    expect(promptPoints(0.4, 10)).toBe(50)
+    expect(promptPoints(0.1, 10)).toBe(0)
+    expect(promptPoints(0.1031, 10)).toBe(1)
     expect(promptPoints(0.5, 0)).toBe(0)
     expect(promptPoints(Number.NaN, 3)).toBe(0)
-    // dice() of an empty painting against an empty answer is 1, but an empty view still scores 0
+    // D of an empty painting against an empty answer is 1, but an empty view still scores 0
     const empty = new Uint8Array(4)
-    expect(promptPoints(dice(empty, empty), 0)).toBe(0)
+    expect(promptPoints(viewScore(empty, empty, empty, empty, { w: 2, h: 2 }).d, 0)).toBe(0)
   })
 
   it('totals 7 prompts out of 700', () => {

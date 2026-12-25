@@ -4,7 +4,7 @@ import { loadTerm } from '../lib/load.ts'
 import { PaintDoc } from '../lib/paint.ts'
 import { dimsOf, oneView, viewField, type DecodedPuzzle, type DiveEntry, type View } from '../lib/puzzle.ts'
 import { decodeView, encodeView, save } from '../lib/save.ts'
-import { clipToBrain, dice } from '../lib/scoring.ts'
+import { clipToBrain, viewScore } from '../lib/scoring.ts'
 import { VIEW_META } from '../lib/views.ts'
 import { PromptReveal } from '../reveal/PromptReveal.tsx'
 import { DepthGauge } from '../ui/DepthGauge.tsx'
@@ -146,7 +146,7 @@ function Prompt({ puzzle, view, k, date, dateLabel, number, points, depth, onSub
     submitted.current = true
     if (doc.inStroke) doc.endStroke()
     const painted = clipToBrain(doc.masks[view], data.brain)
-    const d = dice(painted, data.answer)
+    const { d } = viewScore(painted, data.answer, data.overlay, data.brain, data)
     const result: PromptResult = {
       id: meta.id,
       term: meta.prompt.term,

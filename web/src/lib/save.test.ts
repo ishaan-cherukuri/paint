@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { PromptResult } from './dive.ts'
+import { encodeBitset } from './puzzle.ts'
 import { createSave, decodeView, encodeView, scoresByDate } from './save.ts'
 import { createStore, PREFIX, type KV } from './storage.ts'
 
@@ -37,8 +38,11 @@ function playAll(s: ReturnType<typeof createSave>, date: string, points: number[
 }
 
 describe('save (Daily Dive)', () => {
-  it('round-trips a painting bitset', () => {
+  it('round-trips a painting with paint levels, and reads old bitset saves as level 1', () => {
     expect(decodeView(encodeView(mask), mask.length)).toEqual(mask)
+    const levels = Uint8Array.from([0, 1, 2, 3, 3, 0, 2, 1, 0, 0, 0, 0, 0, 0, 3])
+    expect(decodeView(encodeView(levels), levels.length)).toEqual(levels)
+    expect(decodeView(encodeBitset(mask), mask.length)).toEqual(mask)
     expect(decodeView(encodeView(mask), 99)).toBeNull()
     expect(decodeView('!!', 15)).toBeNull()
     expect(decodeView(undefined, 15)).toBeNull()

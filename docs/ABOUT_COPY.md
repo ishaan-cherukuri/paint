@@ -42,27 +42,31 @@ dropped.
 
 #### Scoring
 
-For each view, we measure how much your painting overlaps the answer:
+Each word scores 0 to 100 on its one view. In plain words:
 
-> overlap score = 2 × (squares in both your painting and the answer) ÷ (your squares + answer squares)
+- **Paint over a spot again to make it darker.** One stroke is light, a second stroke over it is
+  medium, a third is dark. Going back and forth inside one stroke still counts once.
+- **Darker means more sure.** The real map has a hot core and a cooler rim. Dark paint on the
+  hottest part scores the most; light paint is a cheaper guess.
+- **A little outside is forgiven.** Paint up to 2 squares past the edge of the answer costs only
+  a quarter as much as paint further away.
+- **Painting everywhere scores 0.** Paint far from the answer counts against you, so more isn't
+  safer.
 
-That gives 1 for a perfect match and 0 for no overlap. Your score is the average of the three
-views × 100, rounded.
+> match = 2 × (your paint × the map's heat, square by square) ÷ (all your paint + all the map's heat)
 
-**Example.** In one view the answer has 20 squares. You paint 30 squares, and 15 of them are in
-the answer. That view scores 2 × 15 ÷ (30 + 20) = 0.6. If your other two views score 0.8 and 0.4,
-your total is (0.6 + 0.8 + 0.4) ÷ 3 × 100 = **60**.
+A match of 0.1 or less scores 0 and a match of 0.7 or more scores 100, with a straight line in
+between. An empty view scores 0. The seven words add up to a dive score out of 700.
 
-**What's a good score?** Measured on our first 40 puzzles:
+**What's a good score?** Typical scores on one view (every scheduled word and view is checked):
 
 | If you... | You'd score about |
 |---|---|
-| paint random blobs | 5 |
-| paint the whole brain | 10 (always exactly 10) |
-| nail the shape but spill one square past every edge | 75 |
-| match the answer perfectly | 100 |
-
-Painting more isn't safer. Extra squares count against you.
+| paint the whole brain, light or dark | 0 |
+| paint random blobs | under 15, usually 0 |
+| nail the shape but spill one square past every edge | over 80 |
+| paint exactly the answer, one stroke | 98 |
+| paint the answer darkest where it's hottest | 100 |
 
 #### Controls
 
